@@ -57,9 +57,15 @@ impl Alvo {
         }
     }
 
+    /// Insiste porque o receptor só devolve a vaga quando a thread da conexão anterior termina.
     fn conectar(&self) -> CanalDoEmissor {
-        let tcp = TcpStream::connect(("127.0.0.1", PORTA)).unwrap();
-        canal::conectar(tcp, self.bilhete.pino, PRAZO).unwrap()
+        let mut canal = None;
+        esperar_ate(PRAZO, || {
+            let tcp = TcpStream::connect(("127.0.0.1", PORTA)).unwrap();
+            canal = canal::conectar(tcp, self.bilhete.pino, PRAZO).ok();
+            canal.is_some()
+        });
+        canal.unwrap()
     }
 
     fn autorizar(&self) -> CanalDoEmissor {
@@ -447,11 +453,6 @@ fn conexao_acima_do_teto_e_fechada_sem_resposta() {
     assert_eq!(excedente.read(&mut [0]).unwrap(), 0);
 
     drop(canais);
-    let tentar = || {
-        let tcp = TcpStream::connect(("127.0.0.1", PORTA)).unwrap();
-        canal::conectar(tcp, alvo.bilhete.pino, PRAZO).is_ok()
-    };
-    esperar_ate(PRAZO, tentar);
     alvo.entregar("depois.bin", b"cabe");
 }
 
