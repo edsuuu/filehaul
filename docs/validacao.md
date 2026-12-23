@@ -2,7 +2,7 @@
 
 Validação do produto pronto em 2026-12-23, commit `bf92a25`, Apple M2, macOS 27.2.1 arm64, rustc 1.97.1, tudo em `127.0.0.1`.
 
-Resultado: os critérios 1 a 16 e 18 a 24 passaram. O 17 (CI) não foi testado, porque depende de publicar o repositório. Nenhum defeito novo.
+Resultado: os 24 critérios passaram. O 17 (CI) passou depois de publicar. Nenhum defeito novo.
 
 É a primeira rodada completa depois da correção da vazão. Tudo abaixo foi executado de novo neste commit, a partir de um clone novo, salvo onde está escrito que não.
 
@@ -46,7 +46,7 @@ O receptor rodou sempre com `--escutar 127.0.0.1`, opção que o README dá para
 | 14 | o mesmo script, corte em 50% a 50 MiB/s | zarpa concluiu em 21,08 s; scp reenviou em 47,09 s | passou |
 | 15 | `cargo test --locked --test vetores` | 8 testes passaram, com o das 100 mil entradas; a especificação declara a versão 1.0 | passou |
 | 16 | só o README: instalar, `receber`, `enviar`, `raiz`, em dois terminais | arquivo igual e a mesma raiz | passou |
-| 17 | CI em Ubuntu e macOS | depende de publicar o repositório | não testado, pendente do dono |
+| 17 | CI em Ubuntu e macOS | primeira execução no GitHub: macOS verde e um teste reprovado no Ubuntu, por limite de tempo calibrado só no macOS; corrigido, as duas passaram | passou |
 | 18 | `enviar a b c`, `kill -9` durante `c`, repetir | `a` e `b` com `enviados=0`, mesmo inode e data; `c` retomou, igual | passou |
 | 19 | proxy TCP que atrasa a resposta e corta quando o nome final aparece; depois, o mesmo envio | o primeiro envio saiu 2 sem ler `CONCLUIDO`; o repetido saiu 0 com `enviados=0`, mesmo inode e data. Outro conteúdo do mesmo tamanho: saída 3, intacto. O teste `queda_depois_do_nome_final_repete_sem_regravar` também passou | passou |
 | 20 | parcial de 20 MiB, origem de 5 MiB e de 0 byte | saída 0, final com o tamanho e o conteúdo da origem | passou |
