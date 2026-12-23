@@ -31,7 +31,7 @@ filehaul envia um arquivo grande de uma máquina para outra, cifrado, conferido 
 
 Uso:
   filehaul receber DIR [--escutar IP:PORTA] [--anunciar HOST[:PORTA]] [--novo-bilhete]
-                    [--sobrescrever] [--max-tamanho N]
+                       [--sobrescrever] [--max-tamanho N]
   filehaul enviar BILHETE|- ARQUIVO... [--conexoes N] [--limite TAXA] [--nome NOME] [--espera SEGUNDOS]
   filehaul raiz ARQUIVO
 

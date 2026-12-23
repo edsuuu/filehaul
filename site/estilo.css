@@ -129,7 +129,7 @@ figure { margin: 0; }
 .volumes i { height: 13px; border: 1px solid var(--tinta); background: var(--tinta); }
 .volumes.antes i, .volumes i.antes { background: var(--amarelo); }
 .volumes i.vazio { background: transparent; border-color: var(--tinta-2); }
-.volumes i.estragado { background: repeating-linear-gradient(45deg, var(--tinta) 0 3px, var(--amarelo) 3px 7px); }
+.volumes i.estragado { background: repeating-linear-gradient(45deg, var(--marinho) 0 3px, var(--amarelo) 3px 7px); }
 
 .legenda { display: flex; flex-wrap: wrap; gap: var(--e2) var(--e5); margin: var(--e4) 0 0; padding: 0;
   list-style: none; font-size: 15px; }
