@@ -1,0 +1,340 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>zarpa: envia arquivo grande pelo terminal e retoma de onde parou</title>
+<meta name="description" content="Envia um arquivo grande de uma máquina para outra pelo terminal, com TLS 1.3, integridade conferida e retomada. Sem conta SSH no destino.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath fill='%232456a6' d='M0 0h16v16H0z'/%3E%3Cpath fill='%23f5f7fa' d='M5 5h6v6H5z'/%3E%3C/svg%3E">
+<link rel="preload" href="fontes/big-shoulders-display-800.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<svg class="sprite" aria-hidden="true" focusable="false">
+  <symbol id="f-p" viewBox="0 0 60 48"><path class="pano-azul" d="M0 0h60v48H0z"/><path class="pano-branco" d="M20 16h20v16H20z"/></symbol>
+  <symbol id="f-x" viewBox="0 0 60 48"><path class="pano-branco" d="M0 0h60v48H0z"/><path class="pano-azul" d="M24 0h12v48H24zM0 18h60v12H0z"/></symbol>
+  <symbol id="f-k" viewBox="0 0 60 48"><path class="pano-amarelo" d="M0 0h30v48H0z"/><path class="pano-azul" d="M30 0h30v48H30z"/></symbol>
+  <symbol id="f-q" viewBox="0 0 60 48"><path class="pano-amarelo" d="M0 0h60v48H0z"/></symbol>
+</svg>
+
+<a class="pular" href="#conteudo">Pular para o conteúdo</a>
+
+<header class="topo faixa-marinho">
+  <a class="marca" href="#conteudo"><svg class="bandeira pequena" aria-hidden="true"><use href="#f-p"/></svg>zarpa</a>
+  <nav aria-label="Seções">
+    <a href="#uso">Uso</a>
+    <a href="#retomada">Retomada</a>
+    <a href="#comparacao">Comparação</a>
+    <a href="#seguranca">Segurança</a>
+    <a href="https://github.com/edsuuu/zarpa">Código</a>
+  </nav>
+</header>
+
+<main id="conteudo">
+<div class="ponte faixa-marinho">
+  <div class="chamada">
+    <h1>Caiu no meio? <em>Repita o comando.</em></h1>
+    <p>zarpa envia um arquivo grande de uma máquina para outra pelo terminal, sem conta SSH no destino e sem serviço de terceiros. Canal TLS 1.3, cada bloco conferido, retomada de onde parou.</p>
+    <p><a href="#uso">Instalar e enviar o primeiro arquivo</a></p>
+  </div>
+
+  <figure class="conves">
+    <div class="conves-topo">
+      <svg class="bandeira" role="img" aria-label="Bandeira de sinalização Q"><use href="#f-q"/></svg>
+      <p class="sinal"><b>Conferido</b><span>Bandeira Q: minha embarcação está sã</span></p>
+      <button class="botao" type="button" hidden>Repetir</button>
+    </div>
+    <div class="conves-corpo">
+      <div class="blocos" role="img" aria-label="Arquivo em blocos: a primeira metade chegou antes da queda, a segunda depois">
+        <i class="antes"></i><i class="antes"></i><i class="antes"></i><i class="antes"></i><i class="antes"></i><i class="antes"></i><i class="antes"></i><i class="antes"></i><i class="antes"></i><i class="antes"></i><i class="antes"></i><i class="antes"></i><i class="antes"></i><i class="antes"></i><i class="antes"></i><i class="antes"></i><i class="antes"></i><i class="antes"></i><i class="antes"></i><i class="antes"></i><i class="depois"></i><i class="depois"></i><i class="depois"></i><i class="depois"></i><i class="depois"></i><i class="depois"></i><i class="depois"></i><i class="depois"></i><i class="depois"></i><i class="depois"></i><i class="depois"></i><i class="depois"></i><i class="depois"></i><i class="depois"></i><i class="depois"></i><i class="depois"></i><i class="depois"></i><i class="depois"></i><i class="depois"></i><i class="depois"></i>
+      </div>
+      <ul class="legenda">
+        <li><span class="blocos" aria-hidden="true"><i class="antes"></i></span>chegou antes da queda</li>
+        <li><span class="blocos" aria-hidden="true"><i class="depois"></i></span>enviado depois</li>
+      </ul>
+      <pre tabindex="0" role="region" aria-label="Sessão gravada no terminal"><code><!-- sessao:inicio --><span data-bandeira="P">$ zarpa enviar - video.mkv --limite 50M &lt; bilhete.txt</span>
+<span data-bandeira="P" data-quadros="[[0.0, &quot;  0%  8.0 MiB de 1.0 GiB  20.0 MiB/s  resta 0:00:51&quot;], [0.2, &quot;  1%  20.0 MiB de 1.0 GiB  39.5 MiB/s  resta 0:00:26&quot;], [0.4, &quot;  2%  28.0 MiB de 1.0 GiB  39.6 MiB/s  resta 0:00:26&quot;], [0.61, &quot;  3%  40.0 MiB de 1.0 GiB  44.6 MiB/s  resta 0:00:23&quot;], [0.81, &quot;  5%  52.0 MiB de 1.0 GiB  47.4 MiB/s  resta 0:00:21&quot;], [1.01, &quot;  5%  60.0 MiB de 1.0 GiB  46.1 MiB/s  resta 0:00:21&quot;], [1.22, &quot;  7%  72.0 MiB de 1.0 GiB  47.9 MiB/s  resta 0:00:20&quot;], [1.42, &quot;  7%  80.0 MiB de 1.0 GiB  46.9 MiB/s  resta 0:00:21&quot;], [1.62, &quot;  8%  92.0 MiB de 1.0 GiB  48.2 MiB/s  resta 0:00:20&quot;], [1.83, &quot;  9%  100.0 MiB de 1.0 GiB  47.3 MiB/s  resta 0:00:20&quot;], [2.03, &quot; 10%  112.0 MiB de 1.0 GiB  48.3 MiB/s  resta 0:00:19&quot;], [2.24, &quot; 11%  120.0 MiB de 1.0 GiB  47.6 MiB/s  resta 0:00:20&quot;], [2.44, &quot; 12%  132.0 MiB de 1.0 GiB  48.4 MiB/s  resta 0:00:19&quot;], [2.64, &quot; 13%  140.0 MiB de 1.0 GiB  47.8 MiB/s  resta 0:00:19&quot;], [2.85, &quot; 14%  152.0 MiB de 1.0 GiB  48.5 MiB/s  resta 0:00:18&quot;], [3.05, &quot; 16%  164.0 MiB de 1.0 GiB  49.1 MiB/s  resta 0:00:18&quot;], [3.26, &quot; 16%  172.0 MiB de 1.0 GiB  48.6 MiB/s  resta 0:00:18&quot;], [3.46, &quot; 17%  184.0 MiB de 1.0 GiB  49.1 MiB/s  resta 0:00:18&quot;], [3.67, &quot; 18%  192.0 MiB de 1.0 GiB  48.6 MiB/s  resta 0:00:18&quot;], [3.87, &quot; 19%  204.0 MiB de 1.0 GiB  49.1 MiB/s  resta 0:00:17&quot;], [4.08, &quot; 20%  212.0 MiB de 1.0 GiB  48.6 MiB/s  resta 0:00:17&quot;], [4.28, &quot; 21%  224.0 MiB de 1.0 GiB  49.1 MiB/s  resta 0:00:17&quot;], [4.49, &quot; 23%  236.0 MiB de 1.0 GiB  49.5 MiB/s  resta 0:00:16&quot;], [4.69, &quot; 23%  244.0 MiB de 1.0 GiB  49.1 MiB/s  resta 0:00:16&quot;], [4.89, &quot; 25%  256.0 MiB de 1.0 GiB  49.4 MiB/s  resta 0:00:16&quot;], [5.1, &quot; 25%  264.0 MiB de 1.0 GiB  49.1 MiB/s  resta 0:00:16&quot;], [5.31, &quot; 26%  276.0 MiB de 1.0 GiB  49.4 MiB/s  resta 0:00:16&quot;], [5.52, &quot; 27%  284.0 MiB de 1.0 GiB  49.0 MiB/s  resta 0:00:16&quot;], [5.73, &quot; 28%  296.0 MiB de 1.0 GiB  49.3 MiB/s  resta 0:00:15&quot;], [5.94, &quot; 30%  308.0 MiB de 1.0 GiB  49.6 MiB/s  resta 0:00:15&quot;], [6.14, &quot; 30%  316.0 MiB de 1.0 GiB  49.2 MiB/s  resta 0:00:15&quot;], [6.34, &quot; 32%  328.0 MiB de 1.0 GiB  49.5 MiB/s  resta 0:00:15&quot;], [6.54, &quot; 32%  336.0 MiB de 1.0 GiB  49.2 MiB/s  resta 0:00:14&quot;], [6.74, &quot; 33%  348.0 MiB de 1.0 GiB  49.5 MiB/s  resta 0:00:14&quot;], [6.95, &quot; 34%  356.0 MiB de 1.0 GiB  49.2 MiB/s  resta 0:00:14&quot;], [7.15, &quot; 35%  368.0 MiB de 1.0 GiB  49.5 MiB/s  resta 0:00:14&quot;], [7.36, &quot; 36%  376.0 MiB de 1.0 GiB  49.2 MiB/s  resta 0:00:14&quot;], [7.57, &quot; 37%  388.0 MiB de 1.0 GiB  49.4 MiB/s  resta 0:00:13&quot;], [7.77, &quot; 38%  396.0 MiB de 1.0 GiB  49.2 MiB/s  resta 0:00:13&quot;], [7.97, &quot; 39%  408.0 MiB de 1.0 GiB  49.4 MiB/s  resta 0:00:13&quot;], [8.18, &quot; 41%  420.0 MiB de 1.0 GiB  49.7 MiB/s  resta 0:00:13&quot;], [8.38, &quot; 41%  428.0 MiB de 1.0 GiB  49.4 MiB/s  resta 0:00:13&quot;], [8.58, &quot; 42%  440.0 MiB de 1.0 GiB  49.6 MiB/s  resta 0:00:12&quot;], [8.79, &quot; 43%  448.0 MiB de 1.0 GiB  49.4 MiB/s  resta 0:00:12&quot;], [8.99, &quot; 44%  460.0 MiB de 1.0 GiB  49.6 MiB/s  resta 0:00:12&quot;], [9.2, &quot; 45%  468.0 MiB de 1.0 GiB  49.4 MiB/s  resta 0:00:12&quot;], [9.4, &quot; 46%  480.0 MiB de 1.0 GiB  49.6 MiB/s  resta 0:00:11&quot;], [9.61, &quot; 48%  492.0 MiB de 1.0 GiB  49.7 MiB/s  resta 0:00:11&quot;], [9.81, &quot; 48%  500.0 MiB de 1.0 GiB  49.5 MiB/s  resta 0:00:11&quot;], [9.82, &quot; 50%  512.0 MiB de 1.0 GiB  49.7 MiB/s  resta 0:00:11                     ^C&quot;]]"> 50%  512.0 MiB de 1.0 GiB  49.7 MiB/s  resta 0:00:11                     ^C</span>
+<span data-bandeira="K">$ zarpa enviar - video.mkv --limite 50M &lt; bilhete.txt</span>
+<span data-bandeira="K" data-quadros="[[0.0, &quot;  4%  44.0 MiB de 1.0 GiB&quot;], [0.2, &quot; 50%  516.0 MiB de 1.0 GiB&quot;], [0.41, &quot; 51%  528.0 MiB de 1.0 GiB  29.5 MiB/s  resta 0:00:17&quot;], [0.61, &quot; 52%  536.0 MiB de 1.0 GiB  32.8 MiB/s  resta 0:00:15&quot;], [0.81, &quot; 53%  548.0 MiB de 1.0 GiB  39.4 MiB/s  resta 0:00:13&quot;], [1.02, &quot; 54%  556.0 MiB de 1.0 GiB  39.4 MiB/s  resta 0:00:12&quot;], [1.22, &quot; 55%  568.0 MiB de 1.0 GiB  42.6 MiB/s  resta 0:00:11&quot;], [1.43, &quot; 56%  580.0 MiB de 1.0 GiB  44.9 MiB/s  resta 0:00:10&quot;], [1.64, &quot; 57%  588.0 MiB de 1.0 GiB  44.0 MiB/s  resta 0:00:10&quot;], [1.84, &quot; 58%  600.0 MiB de 1.0 GiB  45.7 MiB/s  resta 0:00:10&quot;], [2.04, &quot; 59%  608.0 MiB de 1.0 GiB  45.0 MiB/s  resta 0:00:10&quot;], [2.24, &quot; 60%  620.0 MiB de 1.0 GiB  46.4 MiB/s  resta 0:00:09&quot;], [2.45, &quot; 61%  628.0 MiB de 1.0 GiB  45.8 MiB/s  resta 0:00:09&quot;], [2.66, &quot; 62%  640.0 MiB de 1.0 GiB  46.7 MiB/s  resta 0:00:09&quot;], [2.86, &quot; 63%  648.0 MiB de 1.0 GiB  46.1 MiB/s  resta 0:00:09&quot;], [3.06, &quot; 64%  660.0 MiB de 1.0 GiB  47.0 MiB/s  resta 0:00:08&quot;], [3.26, &quot; 65%  672.0 MiB de 1.0 GiB  47.8 MiB/s  resta 0:00:08&quot;], [3.46, &quot; 66%  680.0 MiB de 1.0 GiB  47.3 MiB/s  resta 0:00:08&quot;], [3.67, &quot; 67%  692.0 MiB de 1.0 GiB  48.0 MiB/s  resta 0:00:07&quot;], [3.88, &quot; 68%  700.0 MiB de 1.0 GiB  47.5 MiB/s  resta 0:00:07&quot;], [4.09, &quot; 69%  712.0 MiB de 1.0 GiB  48.0 MiB/s  resta 0:00:07&quot;], [4.29, &quot; 70%  720.0 MiB de 1.0 GiB  47.5 MiB/s  resta 0:00:07&quot;], [4.5, &quot; 71%  732.0 MiB de 1.0 GiB  48.1 MiB/s  resta 0:00:07&quot;], [4.71, &quot; 72%  744.0 MiB de 1.0 GiB  48.5 MiB/s  resta 0:00:06&quot;], [4.91, &quot; 73%  752.0 MiB de 1.0 GiB  48.1 MiB/s  resta 0:00:06&quot;], [5.12, &quot; 74%  764.0 MiB de 1.0 GiB  48.5 MiB/s  resta 0:00:06&quot;], [5.32, &quot; 75%  772.0 MiB de 1.0 GiB  48.1 MiB/s  resta 0:00:06&quot;], [5.52, &quot; 76%  784.0 MiB de 1.0 GiB  48.5 MiB/s  resta 0:00:05&quot;], [5.72, &quot; 77%  792.0 MiB de 1.0 GiB  48.2 MiB/s  resta 0:00:05&quot;], [5.93, &quot; 78%  804.0 MiB de 1.0 GiB  48.6 MiB/s  resta 0:00:05&quot;], [6.13, &quot; 79%  812.0 MiB de 1.0 GiB  48.3 MiB/s  resta 0:00:05&quot;], [6.33, &quot; 80%  824.0 MiB de 1.0 GiB  48.6 MiB/s  resta 0:00:05&quot;], [6.54, &quot; 81%  832.0 MiB de 1.0 GiB  48.3 MiB/s  resta 0:00:04&quot;], [6.74, &quot; 82%  844.0 MiB de 1.0 GiB  48.6 MiB/s  resta 0:00:04&quot;], [6.95, &quot; 83%  856.0 MiB de 1.0 GiB  48.9 MiB/s  resta 0:00:04&quot;], [7.15, &quot; 84%  864.0 MiB de 1.0 GiB  48.7 MiB/s  resta 0:00:04&quot;], [7.35, &quot; 85%  876.0 MiB de 1.0 GiB  49.0 MiB/s  resta 0:00:04&quot;], [7.55, &quot; 86%  884.0 MiB de 1.0 GiB  48.7 MiB/s  resta 0:00:03&quot;], [7.76, &quot; 87%  896.0 MiB de 1.0 GiB  49.0 MiB/s  resta 0:00:03&quot;], [7.96, &quot; 88%  904.0 MiB de 1.0 GiB  48.7 MiB/s  resta 0:00:03&quot;], [8.16, &quot; 89%  916.0 MiB de 1.0 GiB  49.0 MiB/s  resta 0:00:03&quot;], [8.37, &quot; 90%  924.0 MiB de 1.0 GiB  48.8 MiB/s  resta 0:00:03&quot;], [8.57, &quot; 91%  936.0 MiB de 1.0 GiB  49.0 MiB/s  resta 0:00:02&quot;], [8.77, &quot; 92%  944.0 MiB de 1.0 GiB  48.8 MiB/s  resta 0:00:02&quot;], [8.98, &quot; 93%  956.0 MiB de 1.0 GiB  49.0 MiB/s  resta 0:00:02&quot;], [9.19, &quot; 94%  964.0 MiB de 1.0 GiB  48.8 MiB/s  resta 0:00:02&quot;], [9.4, &quot; 95%  976.0 MiB de 1.0 GiB  49.0 MiB/s  resta 0:00:01&quot;], [9.6, &quot; 96%  988.0 MiB de 1.0 GiB  49.2 MiB/s  resta 0:00:01&quot;], [9.8, &quot; 97%  996.0 MiB de 1.0 GiB  49.0 MiB/s  resta 0:00:01&quot;], [10.01, &quot; 98%  1008.0 MiB de 1.0 GiB  49.2 MiB/s  resta 0:00:01&quot;], [10.19, &quot; 99%  1016.0 MiB de 1.0 GiB  49.0 MiB/s  resta 0:00:01&quot;]]">concluido nome=video.mkv bytes=1073741824 enviados=536870912 reaproveitados=536870912 segundos=10.600 raiz=2b66c9fe55447352c3962d7f7ca69076d20f4bf45794cf77ec6baf94883ac72a</span>
+<span data-bandeira="Q">$ zarpa raiz recebidos/video.mkv</span>
+<span data-bandeira="Q">2b66c9fe55447352c3962d7f7ca69076d20f4bf45794cf77ec6baf94883ac72a</span>
+<span data-bandeira="Q">$</span><!-- sessao:fim --></code></pre>
+    </div>
+    <figcaption>Sessão real gravada no terminal: arquivo de 1 GiB, limitado a 50 MiB/s, origem e destino no mesmo computador.</figcaption>
+  </figure>
+
+  <div class="regata">
+    <h2>Depois de uma queda em 50% de 2 GiB</h2>
+    <ul class="raias">
+      <li class="nosso">
+        <span class="nome">zarpa, reaproveita o parcial</span>
+        <span class="pista" style="--v: 21.85"><span></span></span>
+        <span class="tempo"><span data-medido>21,85</span> s</span>
+      </li>
+      <li>
+        <span class="nome">rsync --partial --append</span>
+        <span class="pista" style="--v: 26.72"><span></span></span>
+        <span class="tempo"><span data-medido>26,72</span> s</span>
+      </li>
+      <li>
+        <span class="nome">scp, reenvia tudo</span>
+        <span class="pista" style="--v: 54.39"><span></span></span>
+        <span class="tempo"><span data-medido>54,39</span> s</span>
+      </li>
+    </ul>
+    <p>Tempo da queda até concluir, todos limitados a 50 MiB/s. Mediana de 5 rodadas, Apple M2, macOS <span data-medido>27.2.1</span>, loopback, <span data-medido>2026-12-23</span>. <a href="#comparacao">Método e tabela</a>.</p>
+  </div>
+</div>
+
+<section id="uso" aria-labelledby="t-uso">
+  <h2 id="t-uso">Dois terminais, um bilhete</h2>
+  <p class="abre">O destino mostra um bilhete de uma linha. A origem envia com ele. As duas máquinas precisam se alcançar por rede: LAN, VPN ou IP com porta aberta.</p>
+
+  <div class="travessia">
+    <div class="porto">
+      <h3><svg class="bandeira pequena" aria-hidden="true"><use href="#f-k"/></svg>No destino</h3>
+      <pre class="comando">zarpa receber ~/recebidos</pre>
+      <p>Fica no ar, gravando um envio depois do outro, até Ctrl-C.</p>
+    </div>
+    <p class="bilhete">bilhete<br>zarpa1://…</p>
+    <div class="porto">
+      <h3><svg class="bandeira pequena" aria-hidden="true"><use href="#f-p"/></svg>Na origem</h3>
+      <pre class="comando">zarpa enviar 'zarpa1://…' video.mkv</pre>
+      <p>Mostra porcentagem, vazão e tempo restante. No fim, os dois lados imprimem a mesma raiz de integridade.</p>
+    </div>
+  </div>
+
+  <div class="instalar">
+    <h3>Instalar nas duas máquinas</h3>
+    <pre class="comando">git clone https://github.com/edsuuu/zarpa
+cd zarpa
+cargo install --path . --locked</pre>
+    <p>Precisa de Rust 1.91 ou mais novo e de um compilador C.</p>
+  </div>
+</section>
+
+<section id="retomada" aria-labelledby="t-retomada">
+  <h2 id="t-retomada">Só vai o que falta</h2>
+  <p class="abre">Não existe diário nem arquivo de estado. O que está no disco do destino é conferido pelo conteúdo, bloco por bloco.</p>
+
+  <div class="esquema">
+    <h3>No disco do destino, depois da queda</h3>
+    <div class="blocos" role="img" aria-label="Esquema: quinze dos 32 blocos chegaram, um deles estragado; os outros 17 faltam">
+      <i class="antes"></i><i class="antes"></i><i class="antes"></i><i class="antes"></i><i class="antes"></i><i class="antes"></i><i class="antes"></i><i class="antes"></i><i class="estragado"></i><i class="antes"></i><i class="antes"></i><i class="antes"></i><i class="antes"></i><i class="antes"></i><i class="antes"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+    </div>
+    <h3>O que atravessa a rede quando você repete</h3>
+    <div class="blocos" role="img" aria-label="Esquema: atravessam a rede só o bloco estragado e os 17 que faltavam">
+      <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="depois"></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="depois"></i><i class="depois"></i><i class="depois"></i><i class="depois"></i><i class="depois"></i><i class="depois"></i><i class="depois"></i><i class="depois"></i><i class="depois"></i><i class="depois"></i><i class="depois"></i><i class="depois"></i><i class="depois"></i><i class="depois"></i><i class="depois"></i><i class="depois"></i><i class="depois"></i>
+    </div>
+    <ul class="legenda">
+      <li><span class="blocos" aria-hidden="true"><i class="antes"></i></span>íntegro no destino</li>
+      <li><span class="blocos" aria-hidden="true"><i class="estragado"></i></span>estragado</li>
+      <li><span class="blocos" aria-hidden="true"><i class="depois"></i></span>enviado</li>
+      <li><span class="blocos" aria-hidden="true"><i></i></span>nada a fazer ou ainda por chegar</li>
+    </ul>
+  </div>
+
+  <ol class="passos">
+    <li>
+      <svg class="bandeira" aria-hidden="true"><use href="#f-x"/></svg>
+      <div>
+        <h3>Caiu</h3>
+        <p>O que chegou fica em <code>video.mkv.zarpa-parcial</code>. O nome final ainda não existe.</p>
+      </div>
+    </li>
+    <li>
+      <svg class="bandeira" aria-hidden="true"><use href="#f-k"/></svg>
+      <div>
+        <h3>Conversa</h3>
+        <p>O destino relê o parcial e devolve o hash BLAKE3 de cada bloco de 4 MiB. Queda de rede o emissor resolve sozinho; se ele parou, repita o comando.</p>
+      </div>
+    </li>
+    <li>
+      <svg class="bandeira" aria-hidden="true"><use href="#f-q"/></svg>
+      <div>
+        <h3>Confere</h3>
+        <p>Vai só o bloco que falta ou não bate. O nome final aparece depois que a raiz do arquivo inteiro confere.</p>
+      </div>
+    </li>
+  </ol>
+</section>
+
+<section id="gravacao" aria-labelledby="t-gravacao">
+  <h2 id="t-gravacao">A queda, gravada</h2>
+  <p class="abre">Envio, Ctrl-C na metade, o mesmo comando de novo e a raiz conferida no destino.</p>
+  <div class="video">
+    <video controls preload="none" poster="midia/conferido.png" width="1280" height="720" aria-label="Vídeo da sessão: envio interrompido e retomado">
+      <source src="midia/demo.mp4" type="video/mp4">
+      <a href="midia/demo.mp4">Baixar o vídeo</a>
+    </video>
+  </div>
+  <div class="prints">
+    <figure>
+      <a href="midia/queda.png"><img src="midia/queda.png" width="1280" height="241" loading="lazy" alt="Terminal com o envio interrompido por Ctrl-C na metade, sob a bandeira X"></a>
+      <figcaption>Interrompido na metade.</figcaption>
+    </figure>
+    <figure>
+      <a href="midia/retomada.png"><img src="midia/retomada.png" width="1280" height="306" loading="lazy" alt="Terminal retomando o envio com o mesmo comando, sob a bandeira K"></a>
+      <figcaption>O mesmo comando, continuando.</figcaption>
+    </figure>
+  </div>
+  <p><a href="midia/demo.cast" download>Baixar a gravação em formato asciinema</a></p>
+</section>
+
+<section id="comparacao" class="faixa-amarela" aria-labelledby="t-comparacao">
+  <h2 id="t-comparacao">Medido contra scp e rsync</h2>
+  <p class="abre">Arquivo de 2048 MiB de bytes aleatórios, mediana de 5 rodadas, num Apple M2 com macOS <span data-medido>27.2.1</span>, tudo em <code>127.0.0.1</code>, em <span data-medido>2026-12-23</span>.</p>
+
+  <table>
+    <caption>Arquivo inteiro</caption>
+    <thead><tr><th scope="col">Ferramenta</th><th scope="col">Tempo</th><th scope="col">Vazão</th></tr></thead>
+    <tbody>
+      <tr class="destaque"><th scope="row">zarpa</th><td class="numero"><span data-medido>2,70</span> <span class="unidade">s</span></td><td class="numero"><span data-medido>759</span> <span class="unidade">MiB/s</span></td></tr>
+      <tr><th scope="row">scp</th><td class="numero"><span data-medido>12,94</span> <span class="unidade">s</span></td><td class="numero"><span data-medido>158</span> <span class="unidade">MiB/s</span></td></tr>
+      <tr><th scope="row">rsync</th><td class="numero"><span data-medido>17,45</span> <span class="unidade">s</span></td><td class="numero"><span data-medido>117</span> <span class="unidade">MiB/s</span></td></tr>
+    </tbody>
+  </table>
+
+  <p>O tempo do zarpa inclui o <code>fsync</code> no destino; <code>scp</code> e <code>rsync</code> não fazem por padrão. Loopback mede processador, disco e o custo do protocolo, não a rede: numa rede mais lenta que isso, a diferença no arquivo inteiro tende a sumir. A máquina estava dividida com outros trabalhos.</p>
+  <p><a href="https://github.com/edsuuu/zarpa/blob/main/docs/comparacao.md">Método, versões, faixa entre rodadas e o que a medição não cobre</a></p>
+</section>
+
+<section id="seguranca" aria-labelledby="t-seguranca">
+  <h2 id="t-seguranca">Quem tenta o quê, e o que impede</h2>
+  <p class="abre">O bilhete leva o endereço, a impressão do certificado do destino e um token. É um segredo: quem o tem grava arquivos novos na pasta do destino.</p>
+  <dl class="defesas">
+    <dt>Ler o arquivo na rede</dt>
+    <dd>TLS 1.3, e só ele: versões anteriores nem são compiladas.</dd>
+    <dt>Passar-se pelo destino</dt>
+    <dd>A origem só fala com o certificado cuja impressão está no bilhete, e exige a assinatura feita com a chave dele.</dd>
+    <dt>Gravar sem o bilhete</dt>
+    <dd>Antes do token, o destino só aceita um quadro de 16 bytes e não cria arquivo. Há teto de conexões e prazo para se identificar.</dd>
+    <dt>Escapar da pasta</dt>
+    <dd>Nome com caminho é recusado, link simbólico não é seguido e arquivo existente não é sobrescrito sem <code>--sobrescrever</code>.</dd>
+    <dt>Copiar o bilhete da máquina</dt>
+    <dd><code>zarpa enviar - video.mkv</code> lê o bilhete da entrada padrão, fora do <code>ps</code> e do histórico. <code>--novo-bilhete</code> invalida o anterior.</dd>
+  </dl>
+  <p>Fora do modelo: máquina já comprometida, análise de tráfego, inundação de rede e bilhete vazado.</p>
+</section>
+
+<section class="limites" aria-labelledby="t-limites">
+  <h2 id="t-limites">Antes de usar</h2>
+  <ul>
+    <li>Um arquivo por vez. Para uma pasta, empacote com <code>tar</code>.</li>
+    <li>Não atravessa NAT nem descobre máquinas na rede.</li>
+    <li>Windows não é suportado.</li>
+    <li>Retomar relê, nos dois lados, o que já foi transferido.</li>
+    <li>Em volume exFAT ou FAT o destino precisa de <code>--sobrescrever</code>.</li>
+  </ul>
+  <p><a href="https://github.com/edsuuu/zarpa/blob/main/README.md#limites-conhecidos">Todos os limites conhecidos</a></p>
+</section>
+
+<section aria-labelledby="t-aberto">
+  <h2 id="t-aberto">Protocolo aberto</h2>
+  <p class="abre">A especificação não depende desta implementação e vem com vetores de teste, para escrever o zarpa em outra linguagem.</p>
+  <p><a href="https://github.com/edsuuu/zarpa/blob/main/spec/zarpa-1.md">Especificação zarpa/1</a></p>
+  <p><a href="https://github.com/edsuuu/zarpa/tree/main/spec/vetores">Vetores de teste</a></p>
+  <p><a href="https://github.com/edsuuu/zarpa/blob/main/CONTRIBUTING.md">Como contribuir</a> e <a href="https://github.com/edsuuu/zarpa/blob/main/docs/primeiras-tarefas.md">primeiras tarefas</a></p>
+</section>
+</main>
+
+<footer class="rodape faixa-marinho">
+  <p>zarpa, licença <a href="https://github.com/edsuuu/zarpa/blob/main/LICENSE">Apache-2.0</a>.</p>
+  <p>Fonte Big Shoulders, <a href="fontes/OFL.txt">SIL OFL 1.1</a>.</p>
+</footer>
+
+<script>
+// Repete a sessão gravada. Sem JavaScript ou com movimento reduzido, a página já mostra o estado final.
+(() => {
+  const conves = document.querySelector('.conves');
+  const botao = conves.querySelector('button');
+  const linhas = [...conves.querySelectorAll('pre span')];
+  const movimento = matchMedia('(prefers-reduced-motion: reduce)');
+  if (movimento.matches || !linhas.length) return;
+
+  const blocos = [...conves.querySelectorAll('.conves-corpo > .blocos i')];
+  const finais = linhas.map((linha) => linha.textContent);
+  const sinais = {
+    P: ['Enviando', 'Bandeira P: a embarcação vai partir'],
+    X: ['Interrompido', 'Bandeira X: suspendam a manobra'],
+    K: ['Retomando', 'Bandeira K: quero falar com você'],
+    Q: ['Conferido', 'Bandeira Q: minha embarcação está sã'],
+  };
+  let vez = 0;
+  let corte = 0;
+
+  const esperar = (segundos) => new Promise((pronto) => setTimeout(pronto, segundos * 1000));
+
+  function sinalizar(letra) {
+    conves.querySelector('.bandeira use').setAttribute('href', '#f-' + letra.toLowerCase());
+    conves.querySelector('.bandeira').setAttribute('aria-label', 'Bandeira de sinalização ' + letra);
+    conves.querySelector('.sinal b').textContent = sinais[letra][0];
+    conves.querySelector('.sinal span').textContent = sinais[letra][1];
+  }
+
+  // Bloco que já estava no destino continua amarelo; o que chega depois da queda fica branco.
+  function encher(porcento, retomando) {
+    const cheios = Math.round((porcento / 100) * blocos.length);
+    if (!retomando) corte = cheios;
+    blocos.forEach((bloco, i) => {
+      bloco.className = i < corte ? 'antes' : retomando && i < cheios ? 'depois' : '';
+    });
+  }
+
+  function mostrarTudo() {
+    vez++;
+    linhas.forEach((linha, i) => {
+      linha.textContent = finais[i];
+      linha.classList.remove('por-vir');
+    });
+    corte = blocos.length / 2;
+    encher(100, true);
+    sinalizar('Q');
+    botao.textContent = 'Repetir';
+  }
+
+  async function repetir() {
+    const esta = ++vez;
+    botao.textContent = 'Parar';
+    corte = 0;
+    encher(0, false);
+    linhas.forEach((linha) => linha.classList.add('por-vir'));
+    for (const [i, linha] of linhas.entries()) {
+      const letra = linha.dataset.bandeira;
+      sinalizar(letra);
+      let anterior = 0;
+      for (const [segundos, texto] of JSON.parse(linha.dataset.quadros || '[]')) {
+        await esperar(segundos - anterior);
+        if (esta !== vez) return;
+        anterior = segundos;
+        linha.textContent = texto;
+        linha.classList.remove('por-vir');
+        const porcento = texto.match(/(\d+)%/);
+        if (porcento) encher(Number(porcento[1]), letra === 'K');
+      }
+      linha.textContent = finais[i];
+      linha.classList.remove('por-vir');
+      let pausa = 0.7;
+      if (finais[i].endsWith('^C')) {
+        sinalizar('X');
+        pausa = 2;
+      } else if (finais[i].startsWith('concluido')) {
+        encher(100, true);
+        sinalizar('Q');
+      }
+      await esperar(pausa);
+      if (esta !== vez) return;
+    }
+    mostrarTudo();
+  }
+
+  const tela = conves.querySelector('pre');
+  tela.style.minHeight = tela.offsetHeight + 'px';
+  botao.hidden = false;
+  botao.addEventListener('click', () => (botao.textContent === 'Parar' ? mostrarTudo() : repetir()));
+  movimento.addEventListener('change', mostrarTudo);
+  repetir();
+})();
+</script>
+</body>
+</html>

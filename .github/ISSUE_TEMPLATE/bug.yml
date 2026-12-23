@@ -1,0 +1,33 @@
+name: Defeito
+description: Algo não funciona como o README diz
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: "Falha de segurança não vai aqui: veja SECURITY.md. Nunca cole um bilhete (zarpa1://...)."
+  - type: textarea
+    id: aconteceu
+    attributes:
+      label: O que aconteceu e o que você esperava
+    validations:
+      required: true
+  - type: textarea
+    id: passos
+    attributes:
+      label: Comandos, na ordem, e a saída deles
+      description: Troque o bilhete por zarpa1://... e tire caminhos que você não quer publicar.
+      render: text
+    validations:
+      required: true
+  - type: input
+    id: ambiente
+    attributes:
+      label: Sistema, sistema de arquivos do destino e commit do zarpa
+      placeholder: macOS 15 ARM64, APFS, 0123abc
+    validations:
+      required: true
+  - type: input
+    id: rede
+    attributes:
+      label: Como as duas máquinas se alcançam
+      placeholder: mesma máquina, LAN, VPN, porta redirecionada

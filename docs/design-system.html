@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>zarpa: design system</title>
+<link rel="stylesheet" href="../site/estilo.css">
+<style>
+  main { padding: var(--e6) var(--margem); }
+  main > section { padding: var(--e6) 0 0; }
+  .amostras { display: flex; flex-wrap: wrap; gap: var(--e4); padding: 0; list-style: none; }
+  .amostras li { width: 150px; font: 13px/1.4 var(--fonte-mono); }
+  .amostras span { display: block; height: 56px; border: 1px solid var(--linha); background: var(--c); }
+  .linha { display: flex; flex-wrap: wrap; align-items: center; gap: var(--e4); padding: var(--e5); }
+  .temas { display: grid; gap: var(--e4); grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); }
+  .temas > div { background: var(--fundo); color: var(--texto); border: 1px solid var(--linha); padding: var(--e4); }
+</style>
+</head>
+<body>
+<svg class="sprite" aria-hidden="true">
+  <symbol id="f-p" viewBox="0 0 60 48"><path class="pano-azul" d="M0 0h60v48H0z"/><path class="pano-branco" d="M20 16h20v16H20z"/></symbol>
+  <symbol id="f-x" viewBox="0 0 60 48"><path class="pano-branco" d="M0 0h60v48H0z"/><path class="pano-azul" d="M24 0h12v48H24zM0 18h60v12H0z"/></symbol>
+  <symbol id="f-k" viewBox="0 0 60 48"><path class="pano-amarelo" d="M0 0h30v48H0z"/><path class="pano-azul" d="M30 0h30v48H30z"/></symbol>
+  <symbol id="f-q" viewBox="0 0 60 48"><path class="pano-amarelo" d="M0 0h60v48H0z"/></symbol>
+</svg>
+<main>
+  <h1>zarpa</h1>
+  <p>Bandeiras de sinalização náutica: marinho, amarelo e branco neutro. Tudo aqui usa o mesmo <code>site/estilo.css</code> da página. Movimento: a repetição da sessão gravada, na primeira dobra de <a href="../site/index.html">site/index.html</a>.</p>
+
+  <section>
+    <h2>Cores</h2>
+    <ul class="amostras">
+      <li><span style="--c: var(--marinho)"></span>--marinho</li>
+      <li><span style="--c: var(--amarelo)"></span>--amarelo</li>
+      <li><span style="--c: var(--branco)"></span>--branco</li>
+      <li><span style="--c: var(--azul)"></span>--azul (pano)</li>
+      <li><span style="--c: var(--nevoa)"></span>--nevoa</li>
+      <li><span style="--c: var(--tela)"></span>--tela</li>
+    </ul>
+    <div class="temas">
+      <div style="color-scheme: light"><p>Claro: texto, <a href="#">link</a>.</p><p style="color: var(--texto-2)">Texto secundário.</p></div>
+      <div style="color-scheme: dark"><p>Escuro: texto, <a href="#">link</a>.</p><p style="color: var(--texto-2)">Texto secundário.</p></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Tipografia</h2>
+    <h1>Título Big Shoulders 800</h1>
+    <h3>Subtítulo</h3>
+    <p>Texto corrido na fonte do sistema. <code>Terminal e números em monoespaçada.</code></p>
+    <p>Espaços: 4, 8, 12, 16, 24, 40, 64, 96. Raio de 2 px. Transição de 160 ms ease-out.</p>
+  </section>
+
+  <section>
+    <h2>Bandeiras e estados</h2>
+    <div class="linha conves">
+      <svg class="bandeira" aria-hidden="true"><use href="#f-p"/></svg><p class="sinal"><b>Enviando</b><span>P</span></p>
+      <svg class="bandeira" aria-hidden="true"><use href="#f-x"/></svg><p class="sinal"><b>Interrompido</b><span>X</span></p>
+      <svg class="bandeira" aria-hidden="true"><use href="#f-k"/></svg><p class="sinal"><b>Retomando</b><span>K</span></p>
+      <svg class="bandeira" aria-hidden="true"><use href="#f-q"/></svg><p class="sinal"><b>Conferido</b><span>Q</span></p>
+    </div>
+  </section>
+
+  <section>
+    <h2>Componentes</h2>
+    <div class="linha faixa-marinho">
+      <button class="botao" type="button">Normal (passe o mouse, use Tab)</button>
+      <button class="botao" type="button" disabled>Desativado</button>
+      <a href="#">Link sobre marinho</a>
+    </div>
+    <pre class="comando">zarpa receber ~/recebidos
+<span class="nota"># nota sobre o comando</span></pre>
+    <div class="linha conves">
+      <div class="blocos" style="--colunas: 4; width: 160px"><i class="antes"></i><i class="depois"></i><i class="estragado"></i><i></i></div>
+      <span>antes da queda, enviado, estragado, vazio</span>
+    </div>
+    <p class="bilhete">bilhete<br>zarpa1://…</p>
+  </section>
+</main>
+</body>
+</html>

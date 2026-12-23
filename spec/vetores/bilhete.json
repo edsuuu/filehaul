@@ -1,0 +1,141 @@
+{
+  "validos": [
+    {
+      "texto": "zarpa1://127.0.0.1:4210/0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef00112233445566778899aabbccddeeff",
+      "host": "127.0.0.1",
+      "porta": 4210,
+      "pino": "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef",
+      "token": "00112233445566778899aabbccddeeff"
+    },
+    {
+      "texto": "zarpa1://casa-1.exemplo:65535/0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef00112233445566778899aabbccddeeff",
+      "host": "casa-1.exemplo",
+      "porta": 65535,
+      "pino": "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef",
+      "token": "00112233445566778899aabbccddeeff"
+    },
+    {
+      "texto": "zarpa1://a:1/0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef00112233445566778899aabbccddeeff",
+      "host": "a",
+      "porta": 1,
+      "pino": "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef",
+      "token": "00112233445566778899aabbccddeeff"
+    },
+    {
+      "texto": "zarpa1://[::1]:4210/0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef00112233445566778899aabbccddeeff",
+      "host": "::1",
+      "porta": 4210,
+      "pino": "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef",
+      "token": "00112233445566778899aabbccddeeff"
+    },
+    {
+      "texto": "zarpa1://[2001:db8::a:1]:4210/0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef00112233445566778899aabbccddeeff",
+      "host": "2001:db8::a:1",
+      "porta": 4210,
+      "pino": "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef",
+      "token": "00112233445566778899aabbccddeeff"
+    }
+  ],
+  "invalidos": [
+    {
+      "caso": "vazio",
+      "texto": ""
+    },
+    {
+      "caso": "sem prefixo",
+      "texto": "a:1/0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef00112233445566778899aabbccddeeff"
+    },
+    {
+      "caso": "outra vers\u00e3o",
+      "texto": "zarpa2://a:1/0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef00112233445566778899aabbccddeeff"
+    },
+    {
+      "caso": "prefixo em mai\u00fasculas",
+      "texto": "ZARPA1://a:1/0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef00112233445566778899aabbccddeeff"
+    },
+    {
+      "caso": "sem porta",
+      "texto": "zarpa1://a/0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef00112233445566778899aabbccddeeff"
+    },
+    {
+      "caso": "porta vazia",
+      "texto": "zarpa1://a:/0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef00112233445566778899aabbccddeeff"
+    },
+    {
+      "caso": "porta 0",
+      "texto": "zarpa1://a:0/0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef00112233445566778899aabbccddeeff"
+    },
+    {
+      "caso": "porta 65536",
+      "texto": "zarpa1://a:65536/0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef00112233445566778899aabbccddeeff"
+    },
+    {
+      "caso": "porta com zero \u00e0 esquerda",
+      "texto": "zarpa1://a:01/0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef00112233445566778899aabbccddeeff"
+    },
+    {
+      "caso": "porta com sinal",
+      "texto": "zarpa1://a:+1/0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef00112233445566778899aabbccddeeff"
+    },
+    {
+      "caso": "sem host",
+      "texto": "zarpa1://:1/0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef00112233445566778899aabbccddeeff"
+    },
+    {
+      "caso": "IPv6 sem colchetes",
+      "texto": "zarpa1://::1:1/0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef00112233445566778899aabbccddeeff"
+    },
+    {
+      "caso": "IPv6 com zona",
+      "texto": "zarpa1://[fe80::1%en0]:1/0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef00112233445566778899aabbccddeeff"
+    },
+    {
+      "caso": "colchetes sem IPv6",
+      "texto": "zarpa1://[a]:1/0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef00112233445566778899aabbccddeeff"
+    },
+    {
+      "caso": "host com espa\u00e7o",
+      "texto": "zarpa1://a b:1/0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef00112233445566778899aabbccddeeff"
+    },
+    {
+      "caso": "host com acento",
+      "texto": "zarpa1://caf\u00e9:1/0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef00112233445566778899aabbccddeeff"
+    },
+    {
+      "caso": "host com usu\u00e1rio",
+      "texto": "zarpa1://u@a:1/0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef00112233445566778899aabbccddeeff"
+    },
+    {
+      "caso": "hex em mai\u00fasculas",
+      "texto": "zarpa1://a:1/0123456789ABCDEF0123456789ABCDEF0123456789ABCDEF0123456789ABCDEF00112233445566778899AABBCCDDEEFF"
+    },
+    {
+      "caso": "segredo com 95 d\u00edgitos",
+      "texto": "zarpa1://a:1/123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef00112233445566778899aabbccddeeff"
+    },
+    {
+      "caso": "segredo com 94 d\u00edgitos",
+      "texto": "zarpa1://a:1/23456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef00112233445566778899aabbccddeeff"
+    },
+    {
+      "caso": "segredo com 98 d\u00edgitos",
+      "texto": "zarpa1://a:1/0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef00112233445566778899aabbccddeeff00"
+    },
+    {
+      "caso": "d\u00edgito que n\u00e3o \u00e9 hex",
+      "texto": "zarpa1://a:1/g123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef00112233445566778899aabbccddeeff"
+    },
+    {
+      "caso": "espa\u00e7o no fim",
+      "texto": "zarpa1://a:1/0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef00112233445566778899aabbccddeeff "
+    },
+    {
+      "caso": "quebra de linha no fim",
+      "texto": "zarpa1://a:1/0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef00112233445566778899aabbccddeeff\n"
+    },
+    {
+      "caso": "consulta depois do segredo",
+      "texto": "zarpa1://a:1/0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef00112233445566778899aabbccddeeff?x"
+    }
+  ]
+}

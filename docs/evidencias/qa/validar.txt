@@ -1,0 +1,202 @@
+== Instalação (README)
+    Finished `release` profile [optimized] target(s) in 1.18s
+  Installing inst/bin/zarpa
+   Installed package `zarpa v0.1.0 (.)` (executable `zarpa`)
+warning: be sure to add `inst/bin` to your PATH to be able to run the installed binaries
+    commit 6beb9e7, rustc 1.97.1 (8bab26f4f 2026-07-14), macOS 27.2.1 arm64
+== Critério 16: o caminho do README, com HOME temporário
+CRITERIO 16 PASSOU: cargo install, receber e enviar entre dois processos; concluido nome=video.mkv bytes=209715200 enviados=209715200 reaproveitados=0 segundos=0.269 raiz=569d609ec5a66b7718e8e0d18a7c0c3eec41e33e1f396a835a5cf71d64e7a3ca
+== Critério 1: 1 GiB e um segundo arquivo no mesmo receptor
+    emissor:  concluido nome=g1.bin bytes=1073741824 enviados=1073741824 reaproveitados=0 segundos=1.412 raiz=4ad28c8acc45834d2c2830410df81aad26fb4a97848d4bf2441e2b3222e7a7f7
+    receptor: concluido nome=g1.bin bytes=1073741824 enviados=1073741824 reaproveitados=0 segundos=1.375 raiz=4ad28c8acc45834d2c2830410df81aad26fb4a97848d4bf2441e2b3222e7a7f7
+    zarpa raiz: 4ad28c8acc45834d2c2830410df81aad26fb4a97848d4bf2441e2b3222e7a7f7
+CRITERIO 1 PASSOU: saídas 0 e 0, cmp igual nos dois, três raízes iguais
+== Critério 2: só o parcial existe até concluir
+    conteúdo visto no destino, por amostra:  1 ; 30 c2.bin.zarpa-parcial ;
+    FIM com raiz errada: ERRO 9; destino: c2.bin vazio.bin.zarpa-parcial 
+CRITERIO 2 PASSOU: antes do fim só <nome>.zarpa-parcial; raiz errada não cria o nome final
+== Critério 3: origem muda durante o envio
+    data: saída 1, erro: c3data.bin mudou durante o envio; repita o comando para enviar a versão atual
+    tamanho: saída 1, erro: c3tamanho.bin mudou durante o envio; repita o comando para enviar a versão atual
+CRITERIO 3 PASSOU: data e tamanho mudados dão saída diferente de 0, mensagem e nenhum arquivo final
+== Critério 5: token errado
+    saída 3, erro: o destino recusou: bilhete não autorizado (código 1)
+CRITERIO 5 PASSOU: receptor responde ERRO 1 e o destino fica vazio
+== Critério 4: pino trocado em 1 bit
+    pino certo: bytes de aplicação recebidos=51, saída do emissor=143
+    pino trocado: bytes de aplicação recebidos=0, saída do emissor=1
+    erro: quem respondeu nesse endereço não é o dono do bilhete; nada foi enviado. Copie o bilhete atual do destino
+test pino_trocado_e_chave_errada_falham_antes_de_byte_de_aplicacao ... ok
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 8 filtered out; finished in 0.64s
+CRITERIO 4 PASSOU: pino trocado: nenhum byte de aplicação; certificado sem a chave: teste pino_trocado_e_chave_errada
+== Critério 24: bilhete pela entrada padrão
+    ps -o args=: zarpa enviar - c24.bin --limite 50M
+CRITERIO 24 PASSOU: saída 0, o bilhete não aparece nos argumentos
+== Critério 6: versões de TLS
+    -tls1_2: saída 1, alert protocol version
+alert number 
+    -tls1_3:  Protocol : TLSv1.3, ALPN protocol: zarpa/1
+CRITERIO 6 PASSOU: 1.2 falha no handshake; 1.3 com zarpa/1 fecha
+== Critério 7: nomes de spec/vetores/nomes.json
+    inválidos: 47, recusados com ERRO 2: 47; arquivos criados: 0
+    válidos: 21, chegaram iguais: 21
+    pela linha de comando, --nome ../fora: saída 1, erro: o nome tem caractere de controle ou um de / \ : * ? " < > |; escolha outro com --nome
+CRITERIO 7 PASSOU: 47 inválidos recusados pelo receptor, 21 de 21 válidos aceitos
+== Critério 8: destino plantado
+    l_final: saída 3 erro: o destino recusou: já existe outro arquivo com esse nome no destino (código 3)
+    l_parcial: saída 3 erro: o destino recusou: o parcial no destino não é um arquivo comum (código 12)
+    h: saída 0 
+    menor: saída 3 erro: o destino recusou: já existe outro arquivo com esse nome no destino (código 3)
+    igual_no_tamanho: saída 3 erro: o destino recusou: já existe outro arquivo com esse nome no destino (código 3)
+CRITERIO 8 PASSOU: symlinks e arquivos diferentes recusados e intactos; hard link no parcial não toca o arquivo de fora
+== Critério 9: entrada hostil e memória
+    comprimento acima do limite antes do token: ERRO 7
+    OFERTA antes do token: ERRO 7
+    OLA de 17 bytes: ERRO 7
+    comprimento acima do limite depois do token: ERRO 7
+    bloco com índice fora da faixa: ERRO 8
+    bloco com hash errado: ERRO 8
+    oferta de 2^64-1 bytes: ERRO 5
+    oferta de 2^20+1 blocos: ERRO 5
+    oferta de 2^50 bytes: ERRO 5
+    transferência válida depois dos ataques: saída 0
+    memória residente máxima do receptor: 21 MiB
+CRITERIO 9 PASSOU: todo caso hostil termina em ERRO, o receptor segue atendendo e fica abaixo de 300 MiB
+== Critério 23: volume exFAT, sem hard link
+    saída 1, bytes em stdout=0: erro: vol/destino não aceita hard link, e sem ele não dá para garantir que nada é sobrescrito. Escolha uma pasta em outro volume, ou use --sobrescrever para aceitar que um arquivo de mesmo nome seja trocado (Operation not supported (os error 45))
+    com --sobrescrever: saída 0 (envio e cmp)
+CRITERIO 23 PASSOU: recusa antes do bilhete, com motivo e saída; com --sobrescrever o arquivo chega igual
+== Critério 10: kill -9 no emissor
+    kill -9 com o parcial em 322961408 de 1073741824 bytes
+    concluido nome=g1.bin bytes=1073741824 enviados=750780416 reaproveitados=322961408 segundos=8.667 raiz=4ad28c8acc45834d2c2830410df81aad26fb4a97848d4bf2441e2b3222e7a7f7
+CRITERIO 10 PASSOU: retomou com reaproveitados=322961408 (mínimo 268435456)
+== Critério 11: kill -9 no receptor
+    avisos do emissor: o destino fechou a conexão; tentando de novo em 1 s ninguém está recebendo no endereço do bilhete; tentando de novo em 2 s 
+    concluido nome=g1.bin bytes=1073741824 enviados=746586112 reaproveitados=327155712 segundos=14.608 raiz=4ad28c8acc45834d2c2830410df81aad26fb4a97848d4bf2441e2b3222e7a7f7
+CRITERIO 11 PASSOU: receptor reiniciado depois de 3 s; o mesmo emissor reconectou e saiu com 0
+== Critério 12: byte estragado no parcial
+    concluido nome=g1.bin bytes=1073741824 enviados=750780416 reaproveitados=322961408 segundos=1.285 raiz=4ad28c8acc45834d2c2830410df81aad26fb4a97848d4bf2441e2b3222e7a7f7
+CRITERIO 12 PASSOU: byte 1000 invertido no parcial; o arquivo final chegou igual
+== Critério 18: três arquivos, kill -9 no terceiro
+    concluido nome=a.bin bytes=10485760 enviados=0 reaproveitados=10485760 segundos=0.084 raiz=51200aefeb276ee939d2f03bf0b1333f730c75d4feef7dd9b0120ec970aa9bad
+    concluido nome=b.bin bytes=10485760 enviados=0 reaproveitados=10485760 segundos=0.024 raiz=44ae5ba1b67abd6f617495b889c32cd9bb6411496fdc81887a7af47a589bfae0
+    concluido nome=c.bin bytes=314572800 enviados=209715200 reaproveitados=104857600 segundos=0.315 raiz=e2d5b93b8610836359afa3b1d2584ce3d355809535170ffe4caa43f6d5f2c6d6
+    inode e data de a e b antes: 50792728 1798011468.216910759 destino/a.bin;50792743 1798011468.342436174 destino/b.bin;
+    depois: 50792728 1798011468.216910759 destino/a.bin;50792743 1798011468.342436174 destino/b.bin;
+CRITERIO 18 PASSOU: a e b conferidos sem regravar, c retomado e igual
+== Critério 20: parcial maior que a origem, e origem vazia
+    parcial de 25165824 bytes, origem de 5242880: saída 0, final de 5242880 bytes
+    parcial de 20971520 bytes, origem de 0: saída 0, final de 0 bytes
+CRITERIO 20 PASSOU: o arquivo final tem o tamanho e o conteúdo da origem
+== Critério 15: especificação e vetores
+test ofertas_seguem_os_limites ... ok
+test quadro_incompleto_e_conexao_caida ... ok
+test nomes ... ok
+test bilhetes ... ok
+test quadros_validos_vao_e_voltam ... ok
+test quadros_invalidos_sao_recusados_com_o_codigo_certo ... ok
+test raizes ... ok
+test cem_mil_entradas_pseudoaleatorias_nao_derrubam_o_decodificador ... ok
+test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.20s
+    Versão 1.0 deste documento. Descreve a versão 1 do protocolo, a que se anuncia como `zarpa/1`.
+CRITERIO 15 PASSOU: cargo test --locked --test vetores
+== Critérios 19, 21 e 22: cargo test --locked --test retomada
+running 15 tests
+test emissor_morto_retoma_ao_repetir_o_comando ... ok
+test destino_que_para_de_ler_estoura_o_prazo_de_escrita ... ok
+test espera_estourada_sai_com_2_na_rede_e_3_no_destino_ocupado ... ok
+test mesmo_tamanho_com_outro_conteudo_e_trocado_com_sobrescrever ... ok
+test emissor_recusa_declaracao_que_nao_fecha ... ok
+test emissor_envia_so_o_que_o_destino_nao_declarou_igual ... ok
+test mesmo_tamanho_com_outro_conteudo_fica_intacto ... ok
+test origem_que_muda_avisa_o_destino_com_erro_11 ... ok
+test com_prazo_de_1_segundo_o_sinal_de_vida_segura_a_conexao ... ok
+test origem_que_muda_sai_com_1_e_nao_cria_o_nome_final ... ok
+test queda_depois_do_nome_final_repete_sem_regravar ... ok
+test receptor_declara_o_parcial_em_varios_quadros ... ok
+test receptor_morto_e_reiniciado_o_emissor_conclui_sozinho ... ok
+test so_o_bloco_que_nao_confere_e_reenviado ... ok
+test result: ok. 15 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 30.19s
+CRITERIO 19 PASSOU: teste queda_depois_do_nome_final_repete_sem_regravar
+CRITERIO 21 PASSOU: teste com_prazo_de_1_segundo_o_sinal_de_vida_segura_a_conexao
+CRITERIO 22 PASSOU: teste com_prazo_de_1_segundo_o_sinal_de_vida_segura_a_conexao
+== Critérios 13 e 14: bench/comparar.py com o mesmo binário
+inteiro 1/5 zarpa: 3.28 s
+inteiro 1/5 scp: 19.13 s
+inteiro 1/5 rsync: 27.48 s
+inteiro 2/5 zarpa: 3.36 s
+inteiro 2/5 scp: 18.29 s
+inteiro 2/5 rsync: 24.47 s
+inteiro 3/5 zarpa: 5.46 s
+inteiro 3/5 scp: 28.84 s
+inteiro 3/5 rsync: 33.29 s
+inteiro 4/5 zarpa: 3.88 s
+inteiro 4/5 scp: 26.67 s
+inteiro 4/5 rsync: 26.92 s
+inteiro 5/5 zarpa: 4.42 s
+inteiro 5/5 scp: 32.26 s
+inteiro 5/5 rsync: 41.42 s
+corte 1/5 zarpa: 21.26 s
+corte 1/5 scp: 47.67 s
+corte 1/5 rsync: 25.57 s
+corte 2/5 zarpa: 21.39 s
+corte 2/5 scp: 47.94 s
+corte 2/5 rsync: 25.08 s
+corte 3/5 zarpa: 21.41 s
+corte 3/5 scp: 53.90 s
+corte 3/5 rsync: 31.26 s
+corte 4/5 zarpa: 21.32 s
+corte 4/5 scp: 50.53 s
+corte 4/5 rsync: 39.55 s
+corte 5/5 zarpa: 21.86 s
+corte 5/5 scp: 48.74 s
+corte 5/5 rsync: 25.55 s
+Critério 13, scp: a vazão do zarpa foi 6,87 vezes a do scp (mínimo 1,3). Atingido.
+Critério 13, rsync: a vazão do zarpa foi 7,08 vezes a do rsync (mínimo 2,0). Atingido.
+Critério 14: o zarpa concluiu a partir da queda em 21,39 s, e o scp reenviou o arquivo inteiro em 48,74 s. Atingido.
+## Máquina e versões
+
+- Máquina: Apple M2, 8 núcleos, 24 GB, arm64
+- Sistema: macOS 27.2.1
+- zarpa: release, commit 6beb9e7, 4 conexões
+- ssh, scp e sshd: OpenSSH_10.5p1, LibreSSL 3.3.6
+- rsync: openrsync: protocol version 29, rsync version 2.6.9 compatible
+- Cifra negociada pelo ssh: chacha20-poly1305@openssh.com
+- Carga média da máquina (1 min) no começo e no fim: 9,09 e 14,59
+
+## Método
+## Arquivo inteiro
+
+Mediana de 5 rodadas, sem limite de velocidade.
+
+| Ferramenta | Tempo | Vazão | Menor a maior |
+| --- | --- | --- | --- |
+| zarpa | 3,88 s | 528 MiB/s | 3,28 a 5,46 s |
+| scp | 26,67 s | 77 MiB/s | 18,29 a 32,26 s |
+| rsync | 27,48 s | 75 MiB/s | 24,47 a 41,42 s |
+
+## Corte em 50%
+
+Todos limitados a 50 MiB/s, cada um pela própria opção. O emissor e o `ssh` dele levam `SIGKILL` quando o destino chega à metade, e o mesmo comando é repetido. O tempo vai da queda até o fim. Para `scp` e `rsync`, a espera pelo processo antigo parar de gravar no destino ficou fora da conta. O limite de cada programa não é exato: no reenvio, o `scp` andou a 42 MiB/s. Mediana de 5 rodadas.
+
+| Ferramenta | Depois da queda | Tempo até concluir | Menor a maior |
+| --- | --- | --- | --- |
+| zarpa | reaproveita o parcial (mediana de 1024 MiB) | 21,39 s | 21,26 a 21,86 s |
+| scp | não retoma: reenvia o arquivo inteiro | 48,74 s | 47,67 a 53,90 s |
+| rsync | `--partial --append` | 25,57 s | 25,08 a 39,55 s |
+
+## Critérios
+
+- Critério 13, scp: a vazão do zarpa foi 6,87 vezes a do scp (mínimo 1,3). Atingido.
+- Critério 13, rsync: a vazão do zarpa foi 7,08 vezes a do rsync (mínimo 2,0). Atingido.
+- Critério 14: o zarpa concluiu a partir da queda em 21,39 s, e o scp reenviou o arquivo inteiro em 48,74 s. Atingido.
+
+## O que esta medição não cobre
+CRITERIO 13 PASSOU: bench/comparar.py, binário idêntico ao instalado
+CRITERIO 14 PASSOU: bench/comparar.py, binário idêntico ao instalado
+== Fim
+Critério 17 (CI): não testado, depende de publicar o repositório.
+Todos os critérios executados passaram.
+40.133333
+site conferido
+PROVA saiu=0

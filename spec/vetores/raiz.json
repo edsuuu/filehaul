@@ -1,0 +1,107 @@
+{
+  "casos": [
+    {
+      "caso": "0 byte",
+      "tamanho": "0",
+      "bloco": 65536,
+      "hashes": [],
+      "entrada_da_raiz": "000000000000000000010000",
+      "raiz": "aa78f7b897002c259dbe1c802ba880a3e4829a4fc8b70d60580ffac2d816d4db"
+    },
+    {
+      "caso": "0 byte em blocos de 4 MiB",
+      "tamanho": "0",
+      "bloco": 4194304,
+      "hashes": [],
+      "entrada_da_raiz": "000000000000000000400000",
+      "raiz": "193d314cada461fdc807db1afcd0de64e9ee925583bc41a7282a8b7ed21c9cfc"
+    },
+    {
+      "caso": "1 byte",
+      "tamanho": "1",
+      "bloco": 65536,
+      "hashes": [
+        "2d3adedff11b61f14c886e35afa036736dcd87a74d27b5c1510225d0f592e213"
+      ],
+      "entrada_da_raiz": "0000000000000001000100002d3adedff11b61f14c886e35afa036736dcd87a74d27b5c1510225d0f592e213",
+      "raiz": "106f41c896edf59269cce14bd687287df515acd2688846afb312bbc019ef1719"
+    },
+    {
+      "caso": "1 byte em blocos de 4 MiB",
+      "tamanho": "1",
+      "bloco": 4194304,
+      "hashes": [
+        "2d3adedff11b61f14c886e35afa036736dcd87a74d27b5c1510225d0f592e213"
+      ],
+      "entrada_da_raiz": "0000000000000001004000002d3adedff11b61f14c886e35afa036736dcd87a74d27b5c1510225d0f592e213",
+      "raiz": "b4b7c42eab1aa8ae636b6c2b8e7e29c58fca7f7ea358066b3bcee705c4a3e1ec"
+    },
+    {
+      "caso": "um bloco exato",
+      "tamanho": "65536",
+      "bloco": 65536,
+      "hashes": [
+        "68d647e619a930e7b1082f74f334b0c65a315725569bdc123f0ee11881717bfe"
+      ],
+      "entrada_da_raiz": "00000000000100000001000068d647e619a930e7b1082f74f334b0c65a315725569bdc123f0ee11881717bfe",
+      "raiz": "04920451d5bba7a76aaa0c915dcd4a28d2cfd67d55e980cb2a2c752e53920ff3"
+    },
+    {
+      "caso": "um bloco mais 1 byte",
+      "tamanho": "65537",
+      "bloco": 65536,
+      "hashes": [
+        "68d647e619a930e7b1082f74f334b0c65a315725569bdc123f0ee11881717bfe",
+        "9afe024fa1eebd24fc3aef5773fd6f0dacd4e1f2584321b786c93253eacbbf73"
+      ],
+      "entrada_da_raiz": "00000000000100010001000068d647e619a930e7b1082f74f334b0c65a315725569bdc123f0ee11881717bfe9afe024fa1eebd24fc3aef5773fd6f0dacd4e1f2584321b786c93253eacbbf73",
+      "raiz": "2b217297b4745cb7878ac6d531f6000cd8914d56bf3556e6e10f4fd4843b347e"
+    },
+    {
+      "caso": "3 blocos",
+      "tamanho": "196608",
+      "bloco": 65536,
+      "hashes": [
+        "68d647e619a930e7b1082f74f334b0c65a315725569bdc123f0ee11881717bfe",
+        "85c2238f2e3741d5680d17da00a43708a4c354c8d4a065469ef6e2e4edafe40d",
+        "9929a5abf54cf0add5b5543d37d40b511897b02346198d6e31b2230cda0d81f3"
+      ],
+      "entrada_da_raiz": "00000000000300000001000068d647e619a930e7b1082f74f334b0c65a315725569bdc123f0ee11881717bfe85c2238f2e3741d5680d17da00a43708a4c354c8d4a065469ef6e2e4edafe40d9929a5abf54cf0add5b5543d37d40b511897b02346198d6e31b2230cda0d81f3",
+      "raiz": "73919adf7d9bab9e8802ed4709759b7f0f31b09732fe0671f6c5c4ddcd206718"
+    }
+  ],
+  "bloco_padrao": [
+    {
+      "tamanho": "0",
+      "bloco": 4194304
+    },
+    {
+      "tamanho": "4398046511104",
+      "bloco": 4194304
+    },
+    {
+      "tamanho": "4398046511105",
+      "bloco": 8388608
+    },
+    {
+      "tamanho": "8796093022208",
+      "bloco": 8388608
+    },
+    {
+      "tamanho": "8796093022209",
+      "bloco": 16777216
+    },
+    {
+      "tamanho": "17592186044416",
+      "bloco": 16777216
+    },
+    {
+      "tamanho": "17592186044417",
+      "bloco": null
+    },
+    {
+      "tamanho": "18446744073709551615",
+      "bloco": null
+    }
+  ]
+}

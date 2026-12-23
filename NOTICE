@@ -1,0 +1,10 @@
+zarpa
+Copyright 2026 Autores do zarpa
+
+Este produto é distribuído sob a licença Apache, versão 2.0 (arquivo LICENSE).
+
+Componentes de terceiros mantêm a licença deles:
+
+- Fonte Big Shoulders (site/fontes/), Copyright 2019 The Big Shoulders Project Authors
+  (https://github.com/xotypeco/big_shoulders), SIL Open Font License 1.1 (site/fontes/OFL.txt).
+- As dependências Rust estão listadas em Cargo.toml e Cargo.lock, cada uma com a própria licença.

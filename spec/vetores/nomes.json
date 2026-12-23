@@ -1,0 +1,278 @@
+{
+  "validos": [
+    {
+      "caso": "comum",
+      "nome": "video.mkv"
+    },
+    {
+      "caso": "acento e espa\u00e7o no meio",
+      "nome": "f\u00e9rias de ver\u00e3o.tar.gz"
+    },
+    {
+      "caso": "um caractere",
+      "nome": "a"
+    },
+    {
+      "caso": "241 bytes",
+      "nome": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    },
+    {
+      "caso": "241 bytes com letras de 2 bytes",
+      "nome": "\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9b"
+    },
+    {
+      "caso": "fora do plano b\u00e1sico",
+      "nome": "\ud83d\udea2.txt"
+    },
+    {
+      "caso": "ideogramas",
+      "nome": "\u8239.txt"
+    },
+    {
+      "caso": "ponto no meio",
+      "nome": "x..y"
+    },
+    {
+      "caso": "h\u00edfen no come\u00e7o",
+      "nome": "-x"
+    },
+    {
+      "caso": "espa\u00e7o no come\u00e7o",
+      "nome": " x"
+    },
+    {
+      "caso": "til no come\u00e7o",
+      "nome": "~x"
+    },
+    {
+      "caso": "parece reservado: mais letras",
+      "nome": "console"
+    },
+    {
+      "caso": "parece reservado: COM10",
+      "nome": "com10.txt"
+    },
+    {
+      "caso": "parece reservado: COM0",
+      "nome": "COM0"
+    },
+    {
+      "caso": "parece reservado: depois do ponto",
+      "nome": "x.con"
+    },
+    {
+      "caso": "parece o sufixo: falta o ponto",
+      "nome": "xzarpa-parcial"
+    },
+    {
+      "caso": "parece o sufixo: no meio",
+      "nome": "x.zarpa-parcial.txt"
+    },
+    {
+      "caso": "U+200A, vizinho da faixa proibida",
+      "nome": "x\u200ay"
+    },
+    {
+      "caso": "U+202F, vizinho da faixa proibida",
+      "nome": "x\u202fy"
+    },
+    {
+      "caso": "U+206A, vizinho da faixa proibida",
+      "nome": "x\u206ay"
+    },
+    {
+      "caso": "U+00A0, vizinho da faixa proibida",
+      "nome": "x\u00a0y"
+    }
+  ],
+  "invalidos": [
+    {
+      "caso": "vazio",
+      "nome": ""
+    },
+    {
+      "caso": "242 bytes",
+      "nome": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    },
+    {
+      "caso": "242 bytes com letras de 2 bytes",
+      "nome": "\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9"
+    },
+    {
+      "caso": "sobe de pasta",
+      "nome": "../x"
+    },
+    {
+      "caso": "caminho absoluto",
+      "nome": "/etc/passwd"
+    },
+    {
+      "caso": "barra invertida",
+      "nome": "..\\x"
+    },
+    {
+      "caso": "barra no meio",
+      "nome": "a/b"
+    },
+    {
+      "caso": "dois-pontos",
+      "nome": "a:b"
+    },
+    {
+      "caso": "asterisco",
+      "nome": "a*b"
+    },
+    {
+      "caso": "interroga\u00e7\u00e3o",
+      "nome": "a?b"
+    },
+    {
+      "caso": "aspas",
+      "nome": "a\"b"
+    },
+    {
+      "caso": "menor que",
+      "nome": "a<b"
+    },
+    {
+      "caso": "maior que",
+      "nome": "a>b"
+    },
+    {
+      "caso": "barra vertical",
+      "nome": "a|b"
+    },
+    {
+      "caso": "NUL",
+      "nome": "a\u0000b"
+    },
+    {
+      "caso": "quebra de linha",
+      "nome": "a\nb"
+    },
+    {
+      "caso": "ESC",
+      "nome": "a\u001b[31mb"
+    },
+    {
+      "caso": "U+001F",
+      "nome": "a\u001fb"
+    },
+    {
+      "caso": "U+007F",
+      "nome": "a\u007fb"
+    },
+    {
+      "caso": "U+0080",
+      "nome": "a\u0080b"
+    },
+    {
+      "caso": "U+009F",
+      "nome": "a\u009fb"
+    },
+    {
+      "caso": "U+061C",
+      "nome": "a\u061cb"
+    },
+    {
+      "caso": "U+200B",
+      "nome": "a\u200bb"
+    },
+    {
+      "caso": "U+200F",
+      "nome": "a\u200fb"
+    },
+    {
+      "caso": "U+2028",
+      "nome": "a\u2028b"
+    },
+    {
+      "caso": "U+202A",
+      "nome": "a\u202ab"
+    },
+    {
+      "caso": "U+202E",
+      "nome": "a\u202eb"
+    },
+    {
+      "caso": "U+2060",
+      "nome": "a\u2060b"
+    },
+    {
+      "caso": "U+2069",
+      "nome": "a\u2069b"
+    },
+    {
+      "caso": "U+FEFF",
+      "nome": "\ufeffa"
+    },
+    {
+      "caso": "ponto",
+      "nome": "."
+    },
+    {
+      "caso": "dois pontos seguidos",
+      "nome": ".."
+    },
+    {
+      "caso": "oculto",
+      "nome": ".zshrc"
+    },
+    {
+      "caso": "termina com espa\u00e7o",
+      "nome": "a "
+    },
+    {
+      "caso": "termina com ponto",
+      "nome": "a."
+    },
+    {
+      "caso": "sufixo reservado",
+      "nome": "x.zarpa-parcial"
+    },
+    {
+      "caso": "sufixo reservado em mai\u00fasculas",
+      "nome": "x.ZARPA-PARCIAL"
+    },
+    {
+      "caso": "sufixo reservado misto",
+      "nome": "x.Zarpa-Parcial"
+    },
+    {
+      "caso": "CON",
+      "nome": "CON"
+    },
+    {
+      "caso": "con em min\u00fasculas",
+      "nome": "con"
+    },
+    {
+      "caso": "PRN",
+      "nome": "prn.txt"
+    },
+    {
+      "caso": "AUX",
+      "nome": "Aux"
+    },
+    {
+      "caso": "NUL do Windows com duas extens\u00f5es",
+      "nome": "nul.tar.gz"
+    },
+    {
+      "caso": "COM1",
+      "nome": "COM1"
+    },
+    {
+      "caso": "COM9",
+      "nome": "com9.txt"
+    },
+    {
+      "caso": "LPT1",
+      "nome": "LPT1.a"
+    },
+    {
+      "caso": "LPT9",
+      "nome": "lpt9"
+    }
+  ]
+}

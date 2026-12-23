@@ -1,0 +1,20 @@
+name: Ideia
+description: Uma melhoria ou algo que falta
+labels: [enhancement]
+body:
+  - type: textarea
+    id: problema
+    attributes:
+      label: O que você está tentando fazer e não consegue
+    validations:
+      required: true
+  - type: textarea
+    id: proposta
+    attributes:
+      label: O que você propõe
+  - type: checkboxes
+    id: protocolo
+    attributes:
+      label: Protocolo
+      options:
+        - label: A ideia muda os bytes ou as regras de spec/zarpa-1.md
