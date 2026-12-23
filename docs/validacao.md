@@ -5,7 +5,7 @@ Validação do produto pronto em 2026-12-23, Apple M2, macOS 27.2.1 arm64, rustc
 Resultado: os 24 critérios passaram. Há duas rodadas:
 
 - **Depois da troca de nome**, commit `a10360f`: `qa/validar.sh` inteiro, com saída 0. Cobre todos os critérios, menos o 17. A saída completa está em [evidencias/qa/validar.txt](evidencias/qa/validar.txt), e os números da tabela abaixo são dela, salvo onde está escrito que não.
-- **Antes da troca**, com o mesmo código e o nome antigo: a validação à mão, a partir de um clone novo, com os cenários de proxy e o CI no GitHub. O CI ainda não rodou com o nome novo.
+- **Antes da troca**, com o mesmo código e o nome antigo: a validação à mão, a partir de um clone novo, com os cenários de proxy.
 
 ## Como repetir
 
@@ -45,7 +45,7 @@ O receptor rodou sempre com `--escutar 127.0.0.1`, opção que o README dá para
 | 14 | o mesmo script, corte em 50% a 50 MiB/s | filehaul concluiu em 21,32 s; scp reenviou em 47,31 s | passou |
 | 15 | `cargo test --locked --test vetores` | 8 testes passaram, com o das 100 mil entradas; a especificação declara a versão 1.0 | passou |
 | 16 | só o README: instalar, `receber`, `enviar`, `raiz`, em dois terminais | arquivo igual e a mesma raiz | passou |
-| 17 | CI em Ubuntu e macOS | primeira execução no GitHub: macOS verde e um teste reprovado no Ubuntu, por limite de tempo calibrado só no macOS; corrigido, as duas passaram. Antes da troca de nome | passou |
+| 17 | CI em Ubuntu e macOS | primeira execução no GitHub: macOS verde e um teste reprovado no Ubuntu, por limite de tempo calibrado só no macOS; corrigido, as duas passaram. Com o nome novo, no commit `eb5c4ba`, as duas passaram | passou |
 | 18 | `enviar a b c`, `kill -9` durante `c`, repetir | `a` e `b` com `enviados=0`, mesmo inode e data; `c` retomou, igual | passou |
 | 19 | antes da troca de nome, proxy TCP que atrasa a resposta e corta quando o nome final aparece; depois, o mesmo envio | o primeiro envio saiu 2 sem ler `CONCLUIDO`; o repetido saiu 0 com `enviados=0`, mesmo inode e data. Outro conteúdo do mesmo tamanho: saída 3, intacto. O teste `queda_depois_do_nome_final_repete_sem_regravar` também passou, nas duas rodadas | passou |
 | 20 | parcial de 20 MiB, origem de 5 MiB e de 0 byte | saída 0, final com o tamanho e o conteúdo da origem | passou |
@@ -86,7 +86,7 @@ Aberta num Chrome sem janela em 375, 768 e 1440 px, claro e escuro. Imagens em [
 
 ## Não testado
 
-Linux fora da suíte que roda no CI, duas máquinas, rede com perda ou queda de Wi-Fi, firewall, `receber` escutando em todas as interfaces (o padrão), volume FAT, Rust 1.91, máquina sem Rust instalado, Safari, Firefox e leitor de tela. A publicação e o CI com o nome novo.
+Linux fora da suíte que roda no CI, duas máquinas, rede com perda ou queda de Wi-Fi, firewall, `receber` escutando em todas as interfaces (o padrão), volume FAT, Rust 1.91, máquina sem Rust instalado, Safari, Firefox e leitor de tela.
 
 ## Defeitos da rodada anterior e o que foi feito
 
