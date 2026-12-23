@@ -26,4 +26,4 @@ The ticket is a secret: anyone holding it can write new files into the destinati
 
 On volumes without hard links (exFAT, FAT) the receiver needs `--sobrescrever`, which replaces an existing file with the same name.
 
-Tested only on macOS ARM64 over loopback. Linux, real networks and Windows are not covered. The protocol is specified in [spec/zarpa-1.md](spec/zarpa-1.md) (Portuguese).
+Used and measured on macOS ARM64 over loopback; on Linux only the test suite runs, in CI. Real networks and Windows are not covered. The protocol is specified in [spec/zarpa-1.md](spec/zarpa-1.md) (Portuguese).

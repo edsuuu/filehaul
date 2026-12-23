@@ -100,12 +100,12 @@ Sem `--sobrescrever`, em qualquer volume, arquivo de mesmo nome com outro conte�
 
 ## Limites conhecidos
 
-- Testado em macOS ARM64, em loopback. Linux, rede de verdade (com perda, latência ou queda de Wi-Fi) e firewall não foram testados. FAT não foi testado; o exFAT foi, numa imagem de disco.
+- Usado e medido em macOS ARM64, em loopback. No Linux, só a suíte de testes roda, no CI (Ubuntu). Rede de verdade (com perda, latência ou queda de Wi-Fi) e firewall não foram testados. FAT não foi testado; o exFAT foi, numa imagem de disco.
 - Loopback mede CPU, disco e o custo do protocolo, não a rede.
 - Um arquivo por vez. Pastas, sincronização, compressão, permissões e datas ficam de fora: para uma pasta, empacote com `tar`.
 - Não atravessa NAT nem descobre máquinas na rede. Windows não é suportado.
 - Retomar custa ler de novo, nos dois lados, o que já foi transferido, inclusive os arquivos já concluídos de um comando repetido.
-- Depois de uma queda de rede sem aviso, o destino leva até 60 s para soltar a sessão antiga, e o emissor espera sozinho. Se a queda pegar o destino relendo um parcial grande, pode levar mais.
+- Depois de uma queda de rede sem aviso, o destino leva até 60 s para soltar a sessão antiga, e o emissor espera sozinho. No Linux, o emissor pode levar perto de três minutos para notar que o destino parou de ler. Se a queda pegar o destino relendo um parcial grande, pode levar mais.
 - Rede abaixo de cerca de 280 bytes por segundo cai.
 - Nome de arquivo de até 241 bytes; arquivo de até 16 TiB.
 - Quem tem o bilhete consegue fazer o receptor usar cerca de 3 GiB de memória (64 conexões, cada uma com uma sessão no tamanho máximo).

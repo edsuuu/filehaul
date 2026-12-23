@@ -82,7 +82,7 @@ Página servida em `127.0.0.1` e aberta num Chrome sem janela em 375, 768 e 1440
 
 ## Não testado
 
-Linux, duas máquinas, rede com perda ou queda de Wi-Fi, firewall, `receber` escutando em todas as interfaces (o padrão), volume FAT, Rust 1.91, máquina sem Rust instalado, Safari, Firefox e leitor de tela.
+Linux fora da suíte que roda no CI, duas máquinas, rede com perda ou queda de Wi-Fi, firewall, `receber` escutando em todas as interfaces (o padrão), volume FAT, Rust 1.91, máquina sem Rust instalado, Safari, Firefox e leitor de tela.
 
 ## Defeitos da rodada anterior e o que foi feito
 
@@ -108,6 +108,6 @@ O primeiro bloco fica fora da conta, então a vazão se aproxima do valor certo 
 
 `segundos` difere, porque cada lado mede o próprio tempo. O README agora diz isso, e que o andamento aparece só no terminal da origem. O teste `concluido_e_raiz_iguais_nas_tres_fontes` confere que todos os outros campos são iguais.
 
-### 3. Caminho da máquina do autor em dois documentos: corrigido nos arquivos, aberto no histórico
+### 3. Caminho da máquina do autor em dois documentos: corrigido
 
 `docs/plano.md` e `docs/prototipo/LEIAME.md` usam caminho relativo.

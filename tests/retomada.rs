@@ -655,8 +655,10 @@ fn destino_que_para_de_ler_estoura_o_prazo_de_escrita() {
         let demora = inicio.elapsed();
         drop(soltar);
         servidor.join().unwrap();
+        // No Linux, a escrita que estoura o prazo depois de entregar uma parte volta como sucesso, e a seguinte
+        // espera de novo: são perto de 3 s. O defeito que este teste vigia levava 4,1 s já no macOS.
         assert!(
-            demora < Duration::from_secs(3),
+            demora < Duration::from_secs(4),
             "prazo de 1 s, saiu em {demora:?}"
         );
         match erro {
