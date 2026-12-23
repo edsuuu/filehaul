@@ -15,9 +15,10 @@ PARES = [
     ("link", "fundo"), ("link", "fundo-2"),
     ("branco", "marinho"), ("nevoa", "marinho"), ("amarelo", "marinho"),
     ("tela-texto", "tela"), ("tela-fraco", "tela"), ("amarelo", "tela"),
-    ("marinho", "amarelo"), ("marinho", "branco"),
+    ("tela-texto", "marinho"), ("marinho", "amarelo"),
+    ("campo-texto", "campo"), ("campo-realce", "campo"), ("tinta", "papel"), ("tinta-2", "papel"),
 ]
-REPOSITORIO = "https://github.com/edsuuu/zarpa/"
+REPOSITORIO = "https://github.com/edsuuu/filehaul/"
 # Atributos que fazem o navegador buscar alguma coisa.
 CARREGA = {("link", "href"), ("script", "src"), ("img", "src"), ("video", "src"), ("video", "poster"),
            ("source", "src"), ("source", "srcset"), ("img", "srcset"), ("iframe", "src"), ("use", "href")}
