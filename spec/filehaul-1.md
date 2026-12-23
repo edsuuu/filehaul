@@ -1,10 +1,10 @@
-# Protocolo zarpa/1
+# Protocolo filehaul/1
 
-Versão 1.0 deste documento. Descreve a versão 1 do protocolo, a que se anuncia como `zarpa/1`.
+Versão 1.0 deste documento. Descreve a versão 1 do protocolo, a que se anuncia como `filehaul/1`.
 
 ## 1. Escopo
 
-O zarpa/1 leva um arquivo de uma máquina para outra por uma conexão cifrada, com integridade conferida por bloco e retomada pelo conteúdo. Este documento basta para escrever qualquer uma das duas pontas.
+O filehaul/1 leva um arquivo de uma máquina para outra por uma conexão cifrada, com integridade conferida por bloco e retomada pelo conteúdo. Este documento basta para escrever qualquer uma das duas pontas.
 
 Ficam fora: diretórios, permissões e datas de arquivo, compressão, descoberta de máquinas e travessia de NAT.
 
@@ -13,7 +13,7 @@ Ficam fora: diretórios, permissões e datas de arquivo, compressão, descoberta
 - **DEVE** e **NÃO DEVE** são obrigação. **PODE** é opcional, e o outro lado tem de funcionar com as duas escolhas.
 - **Receptor**: escuta, é o servidor TLS e grava o arquivo.
 - **Emissor**: conecta, é o cliente TLS e envia o arquivo.
-- **Nome final**: o nome do arquivo entregue. **Parcial**: o arquivo em recebimento, `<nome final>.zarpa-parcial`, na mesma pasta.
+- **Nome final**: o nome do arquivo entregue. **Parcial**: o arquivo em recebimento, `<nome final>.filehaul-parcial`, na mesma pasta.
 - **Sessão**: uma tentativa de transferir um arquivo. Tem uma conexão **principal** e zero ou mais conexões **extras**.
 - **Conexão caída**: erro de rede ou de TLS, prazo estourado ou fim da conexão no meio de um quadro.
 - `‖` é concatenação. KiB, MiB, GiB e TiB são potências de 2. Inteiros são sem sinal e em big-endian.
@@ -21,7 +21,7 @@ Ficam fora: diretórios, permissões e datas de arquivo, compressão, descoberta
 ## 2. Canal
 
 - TCP com TLS 1.3. Nenhuma versão anterior é aceita.
-- ALPN `zarpa/1`. Cada lado DEVE encerrar a conexão se ele não for o combinado.
+- ALPN `filehaul/1`. Cada lado DEVE encerrar a conexão se ele não for o combinado.
 - O receptor apresenta um certificado autoassinado. O emissor DEVE conferir duas coisas: que o BLAKE3 (32 bytes) do certificado em DER é igual ao pino do bilhete, e que a assinatura do handshake (`CertificateVerify`) é válida para a chave desse certificado. Nome, validade e cadeia não são avaliados.
 - Sem certificado de cliente, sem 0-RTT e sem retomada de sessão TLS.
 - O emissor NÃO DEVE enviar byte de aplicação antes de o handshake terminar com as duas conferências feitas.
@@ -29,7 +29,7 @@ Ficam fora: diretórios, permissões e datas de arquivo, compressão, descoberta
 ## 3. Bilhete
 
 ```
-zarpa1://<host>:<porta>/<pino: 64 hex><token: 32 hex>
+filehaul1://<host>:<porta>/<pino: 64 hex><token: 32 hex>
 ```
 
 - `host`: letras ASCII, algarismos, `.` e `-`; ou um IPv6 na forma textual da RFC 4291, sem zona, entre colchetes.
@@ -227,12 +227,12 @@ O receptor PODE oferecer sobrescrita, desligada por padrão e escolhida só por 
 
 O nome vem da rede e é hostil até prova em contrário. O receptor DEVE recusar com `ERRO` 2 o nome que:
 
-- está vazio, passa de 241 bytes em UTF-8 ou não é UTF-8 válido. O limite são os 255 bytes comuns nos sistemas de arquivos menos os 14 de `.zarpa-parcial`;
+- está vazio, passa de 238 bytes em UTF-8 ou não é UTF-8 válido. O limite são os 255 bytes comuns nos sistemas de arquivos menos os 17 de `.filehaul-parcial`;
 - contém `/`, `\`, `:`, `*`, `?`, `"`, `<`, `>` ou `|`;
 - contém caractere de controle: U+0000 a U+001F ou U+007F a U+009F;
 - contém caractere que engana a leitura: U+061C, U+200B a U+200F, U+2028 a U+202E, U+2060 a U+2069 ou U+FEFF;
 - começa com ponto, ou termina com espaço ou ponto;
-- termina com `.zarpa-parcial`, sem diferenciar maiúsculas ASCII. Em sistema de arquivos que não as diferencia, `x.ZARPA-PARCIAL` é o parcial de `x`;
+- termina com `.filehaul-parcial`, sem diferenciar maiúsculas ASCII. Em sistema de arquivos que não as diferencia, `x.FILEHAUL-PARCIAL` é o parcial de `x`;
 - tem, antes do primeiro ponto ou no nome todo, `CON`, `PRN`, `AUX`, `NUL`, `COM1` a `COM9` ou `LPT1` a `LPT9`, sem diferenciar maiúsculas ASCII.
 
 O receptor não corrige nem normaliza o nome: aceita ou recusa. O emissor manda só o último componente do caminho e DEVE aplicar a mesma regra antes de conectar.
@@ -268,8 +268,8 @@ O 4 é o único temporário. A mensagem é para pessoas: o programa decide pelo 
 
 ## 12. Versão
 
-- A versão do protocolo é o número no ALPN (`zarpa/1`) e no prefixo do bilhete (`zarpa1://`). Os dois mudam juntos. Não há outra negociação.
-- Quadro novo, campo novo, limite, regra de nome ou cálculo de hash diferente pedem `zarpa/2`.
+- A versão do protocolo é o número no ALPN (`filehaul/1`) e no prefixo do bilhete (`filehaul1://`). Os dois mudam juntos. Não há outra negociação.
+- Quadro novo, campo novo, limite, regra de nome ou cálculo de hash diferente pedem `filehaul/2`.
 - Uma revisão deste documento (1.1, 1.2) só esclarece texto, acrescenta vetores ou acrescenta código de `ERRO`. Código desconhecido é definitivo, então quem segue a 1.0 continua funcionando.
 
 ## 13. Vetores de teste

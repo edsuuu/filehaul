@@ -63,7 +63,7 @@ fn main() {
             let porta: u16 = a[2].parse().unwrap();
             std::thread::spawn(move || {
                 let tcp = TcpStream::connect(("127.0.0.1", porta)).unwrap();
-                let nome = ServerName::try_from("zarpa").unwrap();
+                let nome = ServerName::try_from("filehaul").unwrap();
                 let mut tls = StreamOwned::new(ClientConnection::new(cfg, nome).unwrap(), tcp);
                 let mut dados = vec![0u8; BLOCO];
                 for idx in (fio..blocos).step_by(n) {

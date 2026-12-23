@@ -2,7 +2,7 @@ use std::fmt::{self, Write};
 use std::net::Ipv6Addr;
 use std::str::FromStr;
 
-const PREFIXO: &str = "zarpa1://";
+const PREFIXO: &str = "filehaul1://";
 
 pub type Token = [u8; 16];
 
@@ -20,7 +20,7 @@ pub struct BilheteInvalido;
 
 impl fmt::Display for BilheteInvalido {
     fn fmt(&self, saida: &mut fmt::Formatter<'_>) -> fmt::Result {
-        saida.write_str("bilhete inválido: copie a linha inteira que o receptor mostrou, de zarpa1:// até o fim")
+        saida.write_str("bilhete inválido: copie a linha inteira que o receptor mostrou, de filehaul1:// até o fim")
     }
 }
 
@@ -124,7 +124,7 @@ mod testes {
     fn ida_e_volta() {
         let segredo = "0123456789abcdef".repeat(6);
         for endereco in ["127.0.0.1:4210", "[::1]:1", "casa-1.exemplo:65535"] {
-            let texto = format!("zarpa1://{endereco}/{segredo}");
+            let texto = format!("filehaul1://{endereco}/{segredo}");
             assert!(
                 texto
                     .parse::<Bilhete>()
@@ -139,17 +139,17 @@ mod testes {
         let segredo = "0123456789abcdef".repeat(6);
         let errados = [
             String::new(),
-            format!("zarpa2://a:1/{segredo}"),
-            format!("zarpa1://a/{segredo}"),
-            format!("zarpa1://a:0/{segredo}"),
-            format!("zarpa1://a:+1/{segredo}"),
-            format!("zarpa1://:1/{segredo}"),
-            format!("zarpa1://::1:1/{segredo}"),
-            format!("zarpa1://a b:1/{segredo}"),
-            format!("zarpa1://a:1/{segredo}0"),
-            format!("zarpa1://a:1/{}", &segredo[2..]),
-            format!("zarpa1://a:1/{}", segredo.to_uppercase()),
-            format!("zarpa1://a:1/é{}", &segredo[2..]),
+            format!("filehaul2://a:1/{segredo}"),
+            format!("filehaul1://a/{segredo}"),
+            format!("filehaul1://a:0/{segredo}"),
+            format!("filehaul1://a:+1/{segredo}"),
+            format!("filehaul1://:1/{segredo}"),
+            format!("filehaul1://::1:1/{segredo}"),
+            format!("filehaul1://a b:1/{segredo}"),
+            format!("filehaul1://a:1/{segredo}0"),
+            format!("filehaul1://a:1/{}", &segredo[2..]),
+            format!("filehaul1://a:1/{}", segredo.to_uppercase()),
+            format!("filehaul1://a:1/é{}", &segredo[2..]),
         ];
         for texto in errados {
             assert!(texto.parse::<Bilhete>().is_err(), "{texto}");

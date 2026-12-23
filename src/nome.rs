@@ -1,15 +1,15 @@
-pub const NOME_MAXIMO: usize = 241;
-pub const SUFIXO_PARCIAL: &str = ".zarpa-parcial";
+pub const NOME_MAXIMO: usize = 238;
+pub const SUFIXO_PARCIAL: &str = ".filehaul-parcial";
 
 /// Decide se um nome vindo da rede pode virar arquivo na pasta de destino.
 ///
-/// O sufixo reservado não diferencia maiúsculas: no APFS padrão, `x.ZARPA-PARCIAL` é o parcial de `x`.
+/// O sufixo reservado não diferencia maiúsculas: no APFS padrão, `x.FILEHAUL-PARCIAL` é o parcial de `x`.
 ///
 /// # Errors
 /// O motivo da recusa, pronto para ser mostrado.
 pub fn validar(nome: &str) -> Result<(), &'static str> {
     if nome.is_empty() || nome.len() > NOME_MAXIMO {
-        return Err("o nome precisa ter de 1 a 241 bytes");
+        return Err("o nome precisa ter de 1 a 238 bytes");
     }
     if nome.contains(|letra: char| letra.is_control() || r#"/\:*?"<>|"#.contains(letra)) {
         return Err("o nome tem caractere de controle ou um de / \\ : * ? \" < > |");
@@ -21,7 +21,7 @@ pub fn validar(nome: &str) -> Result<(), &'static str> {
         return Err("o nome não pode começar com ponto nem terminar com espaço ou ponto");
     }
     if nome.to_ascii_lowercase().ends_with(SUFIXO_PARCIAL) {
-        return Err("o nome termina com .zarpa-parcial, que é reservado");
+        return Err("o nome termina com .filehaul-parcial, que é reservado");
     }
     if reservado_no_windows(nome) {
         return Err("o nome é reservado no Windows");
@@ -57,13 +57,18 @@ mod testes {
     use super::*;
 
     #[test]
-    fn aceita_nome_comum_ate_241_bytes() {
+    fn nome_maximo_com_o_sufixo_cabe_em_255_bytes() {
+        assert_eq!(NOME_MAXIMO + SUFIXO_PARCIAL.len(), 255);
+    }
+
+    #[test]
+    fn aceita_nome_comum_ate_238_bytes() {
         for nome in [
             "video.mkv",
             "férias de verão.tar.gz",
             "com10.txt",
             "console",
-            &"a".repeat(241),
+            &"a".repeat(238),
         ] {
             assert_eq!(validar(nome), Ok(()), "{nome}");
         }
@@ -71,7 +76,7 @@ mod testes {
 
     #[test]
     fn recusa_nome_hostil() {
-        let longo = "a".repeat(242);
+        let longo = "a".repeat(239);
         let hostis = [
             "",
             &longo,
@@ -89,8 +94,8 @@ mod testes {
             ".oculto",
             "a ",
             "a.",
-            "x.zarpa-parcial",
-            "x.ZARPA-Parcial",
+            "x.filehaul-parcial",
+            "x.FILEHAUL-Parcial",
             "con",
             "NUL.txt",
             "lpt9.a.b",

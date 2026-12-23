@@ -10,7 +10,7 @@ Não é código do produto. Serviu para escolher o transporte; os números estã
 Para repetir, na raiz do projeto, compile numa pasta temporária:
 
 ```
-T=$(mktemp -d /private/tmp/zarpa-XXXXXX)
+T=$(mktemp -d /private/tmp/filehaul-XXXXXX)
 CARGO_BUILD_JOBS=2 CARGO_TARGET_DIR=$T/target python3 ../programa/bin/vez pesado 3 \
   cargo build --release --manifest-path docs/prototipo/Cargo.toml
 python3 ../programa/bin/vez pesado 3 docs/prototipo/medir.sh $T $T/target/release

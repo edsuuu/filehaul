@@ -140,7 +140,7 @@ impl Destino {
 pub fn conferir_hard_link(pasta: &Path) -> io::Result<()> {
     let sorteado = para_hex(&aleatorio::<8>()?);
     let [primeiro, segundo] =
-        ["a", "b"].map(|parte| pasta.join(format!(".zarpa-teste-{sorteado}{parte}")));
+        ["a", "b"].map(|parte| pasta.join(format!(".filehaul-teste-{sorteado}{parte}")));
     let explicar = |motivo: &str, erro: io::Error| {
         io::Error::new(
             erro.kind(),

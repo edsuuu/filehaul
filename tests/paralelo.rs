@@ -1,28 +1,29 @@
 mod apoio;
 
 use apoio::{
-    MIB, Pasta, Receptor, criar_arquivo, esperar_ate, exigir_codigo, iguais, matar, nomes, texto,
-    zarpa,
+    MIB, Pasta, Receptor, criar_arquivo, esperar_ate, exigir_codigo, filehaul, iguais, matar,
+    nomes, texto,
 };
+use filehaul::bilhete::Bilhete;
+use filehaul::canal::{self, CanalDoEmissor, CanalDoReceptor, Identidade};
+use filehaul::integridade::{BLOCO_MINIMO, BLOCO_PADRAO, Divisao, Hash, hash_do_bloco, raiz};
+use filehaul::quadro::{self, Falha, IdSessao, Limite, Quadro, codigo};
+use filehaul::{emissor, receptor};
 use std::collections::BTreeSet;
 use std::fs;
 use std::io::{ErrorKind, Read};
 use std::net::{SocketAddr, TcpListener, TcpStream};
 use std::path::PathBuf;
 use std::process::{Child, Output};
+use std::sync::atomic::{AtomicBool, Ordering};
 use std::sync::mpsc;
-use std::sync::{Arc, Barrier, Mutex, MutexGuard, PoisonError};
+use std::sync::{Arc, Mutex, MutexGuard, PoisonError};
 use std::thread;
 use std::time::{Duration, Instant};
-use zarpa::bilhete::Bilhete;
-use zarpa::canal::{self, CanalDoEmissor, CanalDoReceptor, Identidade};
-use zarpa::integridade::{BLOCO_MINIMO, BLOCO_PADRAO, Divisao, Hash, hash_do_bloco, raiz};
-use zarpa::quadro::{self, Falha, IdSessao, Limite, Quadro, codigo};
-use zarpa::{emissor, receptor};
 
-const PORTA: u16 = 4214;
+const PORTA: u16 = 4564;
 /// O receptor da biblioteca segura a porta até o processo acabar.
-const PORTA_DA_BIBLIOTECA: u16 = 4213;
+const PORTA_DA_BIBLIOTECA: u16 = 4563;
 const PRAZO: Duration = Duration::from_secs(30);
 const BLOCO: usize = BLOCO_PADRAO as usize;
 const PEQUENO: usize = BLOCO_MINIMO as usize;
@@ -60,7 +61,7 @@ impl Cena {
     }
 
     fn iniciar_envio(&self, extras: &[&str]) -> Child {
-        zarpa(&self.casa)
+        filehaul(&self.casa)
             .args(["enviar", &self.receptor.bilhete])
             .arg(&self.origem)
             .args(extras)
@@ -73,7 +74,7 @@ impl Cena {
     }
 
     fn parcial(&self) -> PathBuf {
-        self.destino.join(format!("{NOME}.zarpa-parcial"))
+        self.destino.join(format!("{NOME}.filehaul-parcial"))
     }
 
     fn esperar_parcial(&self, tamanho: usize) {
@@ -138,7 +139,7 @@ fn queda_no_meio_do_envio_paralelo_retoma() {
     let emissor = cena.iniciar_envio(&opcoes);
     cena.esperar_parcial(128 * MIB * 6 / 10);
     matar(&mut cena.receptor.processo);
-    assert_eq!(nomes(&cena.destino), [format!("{NOME}.zarpa-parcial")]);
+    assert_eq!(nomes(&cena.destino), [format!("{NOME}.filehaul-parcial")]);
 
     // Os buracos que quatro conexões deixam, sem depender de onde a queda caiu.
     let mut parcial = fs::read(cena.parcial()).unwrap();
@@ -186,7 +187,7 @@ fn origem_que_muda_com_4_conexoes_sai_com_1() {
     let saida = emissor.wait_with_output().unwrap();
     exigir_codigo(&saida, 1);
     assert!(texto(&saida.stderr).contains("mudou durante o envio"));
-    assert_eq!(nomes(&cena.destino), [format!("{NOME}.zarpa-parcial")]);
+    assert_eq!(nomes(&cena.destino), [format!("{NOME}.filehaul-parcial")]);
 }
 
 /// Uma sessão de blocos pequenos aberta por um cliente montado.
@@ -328,7 +329,7 @@ fn receptor_espera_os_blocos_das_extras_antes_de_concluir() {
     drop(primeira);
     let raiz = montada.mandar_fim();
     thread::sleep(Duration::from_millis(500));
-    assert_eq!(nomes(&cena.destino), [format!("{NOME}.zarpa-parcial")]);
+    assert_eq!(nomes(&cena.destino), [format!("{NOME}.filehaul-parcial")]);
 
     montada.bloco(1).escrever(&mut segunda).unwrap();
     drop(segunda);
@@ -547,7 +548,7 @@ fn iniciar_falso() -> (TcpListener, Identidade, Bilhete) {
     (ouvinte, identidade, bilhete)
 }
 
-/// As extras leem o primeiro bloco com atraso maior que o prazo de leitura do outro lado.
+/// As extras só começam a ler depois que a principal, sem mais blocos, manda o primeiro `VIVO`.
 #[test]
 fn emissor_reparte_os_blocos_e_so_manda_fim_depois_das_extras() {
     let _porta = reservar_porta();
@@ -558,26 +559,25 @@ fn emissor_reparte_os_blocos_e_so_manda_fim_depois_das_extras() {
     let servidor = thread::spawn(move || {
         let canais = receptor_falso(&ouvinte, &identidade, 4);
         let (contar, contados) = mpsc::channel();
-        let largada = Arc::new(Barrier::new(4));
+        let sinal = Arc::new(AtomicBool::new(false));
         let tarefas: Vec<_> = canais
             .into_iter()
             .enumerate()
             .map(|(numero, mut canal)| {
-                let (contar, largada) = (contar.clone(), Arc::clone(&largada));
+                let (contar, sinal) = (contar.clone(), Arc::clone(&sinal));
                 thread::spawn(move || {
-                    largada.wait();
                     if numero > 0 {
-                        thread::sleep(Duration::from_millis(700));
+                        esperar_ate(PRAZO, || sinal.load(Ordering::Relaxed));
                     }
-                    let (mut corpo, mut vivos) = (Vec::new(), 0);
+                    let mut corpo = Vec::new();
                     loop {
                         match quadro::ler(&mut canal, Limite::ComBloco(BLOCO_PADRAO), &mut corpo) {
                             Ok(Quadro::Bloco { indice, .. }) => {
                                 contar.send((numero, indice)).unwrap();
                             }
-                            Ok(Quadro::Vivo) => vivos += 1,
+                            Ok(Quadro::Vivo) => sinal.store(true, Ordering::Relaxed),
                             Ok(Quadro::Fim { raiz }) if numero == 0 => {
-                                return Some((canal, raiz, vivos));
+                                return Some((canal, raiz));
                             }
                             Err(Falha::Rede(_)) if numero > 0 => return None,
                             outro => panic!("conexão {numero}: {outro:?}"),
@@ -588,21 +588,24 @@ fn emissor_reparte_os_blocos_e_so_manda_fim_depois_das_extras() {
             .collect();
         drop(contar);
         let mut tarefas = tarefas.into_iter();
-        let (mut principal, raiz, vivos) = tarefas.next().unwrap().join().unwrap().unwrap();
+        let (mut principal, raiz) = tarefas.next().unwrap().join().unwrap().unwrap();
         let extras: Vec<_> = tarefas.collect();
         thread::sleep(Duration::from_millis(100));
         assert!(extras.iter().all(|extra| extra.is_finished()), "FIM cedo");
         Quadro::Concluido { raiz }.escrever(&mut principal).unwrap();
-        (contados.iter().collect::<Vec<(usize, u64)>>(), vivos)
+        contados.iter().collect::<Vec<(usize, u64)>>()
     });
-    emissor::enviar(&bilhete, &origem, &opcoes_sem_reconexao()).unwrap();
-    let (blocos, vivos) = servidor.join().unwrap();
+    let opcoes = emissor::Opcoes {
+        prazo: PRAZO,
+        ..opcoes_sem_reconexao()
+    };
+    emissor::enviar(&bilhete, &origem, &opcoes).unwrap();
+    let blocos = servidor.join().unwrap();
     let mut indices: Vec<u64> = blocos.iter().map(|(_, indice)| *indice).collect();
     indices.sort_unstable();
     assert_eq!(indices, (0..25).collect::<Vec<u64>>());
     let conexoes: BTreeSet<usize> = blocos.iter().map(|(numero, _)| *numero).collect();
     assert_eq!(conexoes.len(), 4, "conexão sem bloco: {blocos:?}");
-    assert!(vivos > 0, "a principal ficou calada esperando as extras");
 }
 
 /// Destino no teto de conexões: ele fecha as extras sem resposta.

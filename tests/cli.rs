@@ -1,8 +1,8 @@
 mod apoio;
 
 use apoio::{
-    MIB, Pasta, Receptor, criar_arquivo, esperar_ate, exigir_codigo, iguais, matar, nomes, texto,
-    zarpa,
+    MIB, Pasta, Receptor, criar_arquivo, esperar_ate, exigir_codigo, filehaul, iguais, matar,
+    nomes, texto,
 };
 use std::fs;
 use std::io::Write;
@@ -12,7 +12,7 @@ use std::process::{Command, Output, Stdio};
 use std::sync::{Mutex, MutexGuard, PoisonError};
 use std::time::Duration;
 
-const PORTA: u16 = 4215;
+const PORTA: u16 = 4565;
 
 static UM_POR_VEZ: Mutex<()> = Mutex::new(());
 
@@ -48,7 +48,7 @@ impl Cena {
     }
 
     fn rodar(&self, argumentos: &[&str]) -> Output {
-        zarpa(&self.casa).args(argumentos).output().unwrap()
+        filehaul(&self.casa).args(argumentos).output().unwrap()
     }
 }
 
@@ -96,9 +96,12 @@ fn ajuda_em_portugues_para_cada_comando() {
     let casos: [(&[&str], &[&str]); 5] = [
         (
             &["--help"],
-            &["zarpa receber", "zarpa enviar", "zarpa raiz"],
+            &["filehaul receber", "filehaul enviar", "filehaul raiz"],
         ),
-        (&["ajuda"], &["zarpa receber", "zarpa enviar", "zarpa raiz"]),
+        (
+            &["ajuda"],
+            &["filehaul receber", "filehaul enviar", "filehaul raiz"],
+        ),
         (
             &["receber", "--help"],
             &["--escutar", "--sobrescrever", "Ctrl-C"],
@@ -107,7 +110,7 @@ fn ajuda_em_portugues_para_cada_comando() {
             &["enviar", "-h"],
             &["--conexoes", "--espera", "entrada padrão"],
         ),
-        (&["raiz", "--ajuda"], &["zarpa raiz ARQUIVO"]),
+        (&["raiz", "--ajuda"], &["filehaul raiz ARQUIVO"]),
     ];
     for (argumentos, trechos) in casos {
         let saida = cena.rodar(argumentos);
@@ -130,7 +133,7 @@ fn erro_de_uso_sai_com_1_em_portugues() {
     let arquivo = cena.criar("a.bin", 10);
     let arquivo = caminho(&arquivo);
     let pasta = caminho(&cena.origem);
-    let segredo = "zarpa1://segredo";
+    let segredo = "filehaul1://segredo";
     let casos: [(&[&str], &str); 14] = [
         (&[], "falta o comando"),
         (&[segredo], "comando desconhecido"),
@@ -230,7 +233,7 @@ fn recusa_sai_com_3_e_rede_com_2() {
 
     drop(receptor);
     let saida = cena.rodar(&["enviar", &bilhete, caminho(&origem), "--espera", "0"]);
-    exigir_erro(&saida, 2, &["ninguém está recebendo", "zarpa receber"]);
+    exigir_erro(&saida, 2, &["ninguém está recebendo", "filehaul receber"]);
 }
 
 #[test]
@@ -304,7 +307,7 @@ fn repetir_tres_arquivos_depois_de_matar_no_terceiro() {
     ];
     let receptor = cena.receptor();
     let enviar = |extras: &[&str]| {
-        let mut comando = zarpa(&cena.casa);
+        let mut comando = filehaul(&cena.casa);
         comando
             .args(["enviar", &receptor.bilhete])
             .args(&arquivos)
@@ -315,14 +318,14 @@ fn repetir_tres_arquivos_depois_de_matar_no_terceiro() {
     let mut emissor = enviar(&["--limite", "32M", "--espera", "0"])
         .spawn()
         .unwrap();
-    let parcial = cena.destino.join("c.bin.zarpa-parcial");
+    let parcial = cena.destino.join("c.bin.filehaul-parcial");
     esperar_ate(Duration::from_secs(30), || {
         fs::metadata(&parcial).is_ok_and(|dados| dados.len() >= 32 * MIB as u64)
     });
     matar(&mut emissor);
     assert_eq!(
         nomes(&cena.destino),
-        ["a.bin", "b.bin", "c.bin.zarpa-parcial"]
+        ["a.bin", "b.bin", "c.bin.filehaul-parcial"]
     );
     let prontos = [cena.destino.join("a.bin"), cena.destino.join("b.bin")];
     let antes = prontos.each_ref().map(|arquivo| marca(arquivo));
@@ -349,7 +352,7 @@ fn repetir_tres_arquivos_depois_de_matar_no_terceiro() {
 
 /// Roda o binário num terminal, pelo `script` do sistema, e devolve tudo que apareceu na tela.
 fn rodar_em_terminal(casa: &Path, argumentos: &[&str]) -> String {
-    let binario = env!("CARGO_BIN_EXE_zarpa");
+    let binario = env!("CARGO_BIN_EXE_filehaul");
     let mut comando = Command::new("script");
     if cfg!(target_os = "macos") {
         comando.args(["-q", "/dev/null", binario]).args(argumentos);
@@ -358,7 +361,7 @@ fn rodar_em_terminal(casa: &Path, argumentos: &[&str]) -> String {
         comando.args(["-qec", &linha, "/dev/null"]);
     }
     let saida = comando
-        .env("ZARPA_HOME", casa)
+        .env("FILEHAUL_HOME", casa)
         .stdin(Stdio::null())
         .output()
         .unwrap();
@@ -391,8 +394,8 @@ fn vazao_da_retomada_nao_passa_do_limite() {
         "--limite",
         "32M",
     ];
-    let mut emissor = zarpa(&cena.casa).args(argumentos).spawn().unwrap();
-    let parcial = cena.destino.join("video.bin.zarpa-parcial");
+    let mut emissor = filehaul(&cena.casa).args(argumentos).spawn().unwrap();
+    let parcial = cena.destino.join("video.bin.filehaul-parcial");
     esperar_ate(Duration::from_secs(30), || {
         fs::metadata(&parcial).is_ok_and(|dados| dados.len() >= 64 * MIB as u64)
     });
@@ -415,7 +418,7 @@ fn bilhete_pela_entrada_padrao_nao_aparece_no_ps() {
     let origem = cena.criar("video.bin", 32 * MIB);
     let receptor = cena.receptor();
 
-    let mut emissor = zarpa(&cena.casa)
+    let mut emissor = filehaul(&cena.casa)
         .args(["enviar", "-", caminho(&origem), "--limite", "32M"])
         .stdin(Stdio::piped())
         .spawn()
@@ -431,7 +434,7 @@ fn bilhete_pela_entrada_padrao_nao_aparece_no_ps() {
     let argumentos = texto(&ps.stdout);
     assert!(argumentos.contains("enviar -"), "{argumentos}");
     let segredo = receptor.bilhete.rsplit('/').next().unwrap();
-    assert!(!argumentos.contains("zarpa1://") && !argumentos.contains(segredo));
+    assert!(!argumentos.contains("filehaul1://") && !argumentos.contains(segredo));
     exigir_codigo(&saida, 0);
     sem_controle(&saida);
     assert!(iguais(&origem, &cena.destino.join("video.bin")));

@@ -55,7 +55,7 @@ async fn main() {
     let arquivo = std::fs::File::open(&a[3]).unwrap();
     let tamanho = arquivo.metadata().unwrap().len();
     let inicio = Instant::now();
-    let con = ep.connect(([127, 0, 0, 1], porta).into(), "zarpa").unwrap().await.unwrap();
+    let con = ep.connect(([127, 0, 0, 1], porta).into(), "filehaul").unwrap().await.unwrap();
     let mut tx = con.open_uni().await.unwrap();
     let mut dados = vec![0u8; BLOCO];
     for idx in 0..tamanho.div_ceil(BLOCO as u64) {

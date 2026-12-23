@@ -110,11 +110,11 @@ def nome_valido(nome):
     proibido = r'[\x00-\x1f\x7f-\x9f/\\:*?"<>|\u061c\u200b-\u200f\u2028-\u202e\u2060-\u2069\ufeff]'
     reservado = r"(con|prn|aux|nul|com[1-9]|lpt[1-9])(\.|\Z)"
     return (
-        1 <= len(nome.encode()) <= 241
+        1 <= len(nome.encode()) <= 238
         and not re.search(proibido, nome)
         and nome[0] != "."
         and nome[-1] not in " ."
-        and not re.search(r"\.zarpa-parcial\Z", nome, re.IGNORECASE | re.ASCII)
+        and not re.search(r"\.filehaul-parcial\Z", nome, re.IGNORECASE | re.ASCII)
         and not re.match(reservado, nome, re.IGNORECASE | re.ASCII)
     )
 
@@ -126,7 +126,7 @@ def conferir_oferta(tamanho, bloco, nome):
 
 
 def ler_bilhete(linha):
-    forma = r"zarpa1://(?:\[([0-9A-Fa-f:.]+)\]|([A-Za-z0-9.-]+)):([1-9][0-9]{0,4})/([0-9a-f]{64})([0-9a-f]{32})"
+    forma = r"filehaul1://(?:\[([0-9A-Fa-f:.]+)\]|([A-Za-z0-9.-]+)):([1-9][0-9]{0,4})/([0-9a-f]{64})([0-9a-f]{32})"
     partes = re.fullmatch(forma, linha)
     if not partes or int(partes[3]) > 65535:
         return None

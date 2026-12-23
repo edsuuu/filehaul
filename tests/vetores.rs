@@ -1,10 +1,10 @@
+use filehaul::bilhete::{Bilhete, de_hex, para_hex};
+use filehaul::integridade::{BLOCO_MAXIMO, Divisao, hash_do_bloco, raiz};
+use filehaul::nome;
+use filehaul::quadro::{self, CORPO_MAXIMO, Falha, Limite, Quadro, conferir_oferta};
 use serde_json::{Value, json};
 use std::fs;
 use std::path::Path;
-use zarpa::bilhete::{Bilhete, de_hex, para_hex};
-use zarpa::integridade::{BLOCO_MAXIMO, Divisao, hash_do_bloco, raiz};
-use zarpa::nome;
-use zarpa::quadro::{self, CORPO_MAXIMO, Falha, Limite, Quadro, conferir_oferta};
 
 const ENTRADAS_ALEATORIAS: usize = 100_000;
 
@@ -243,7 +243,7 @@ fn cem_mil_entradas_pseudoaleatorias_nao_derrubam_o_decodificador() {
         Limite::ComBloco(BLOCO_MAXIMO),
     ];
     let mut acaso = blake3::Hasher::new()
-        .update(b"zarpa/1 vetores")
+        .update(b"filehaul/1 vetores")
         .finalize_xof();
     let mut sortear = |limite: usize| {
         let mut numero = [0; 8];

@@ -1,3 +1,11 @@
+use filehaul::Resumo;
+use filehaul::bilhete::{self, Bilhete};
+use filehaul::canal::Identidade;
+use filehaul::emissor::{self, Erro};
+use filehaul::integridade::{self, Divisao, hash_do_bloco};
+use filehaul::nome::limpar;
+use filehaul::quadro::codigo;
+use filehaul::receptor::{self, Receptor};
 use lexopt::prelude::*;
 use std::collections::HashMap;
 use std::error::Error;
@@ -12,14 +20,6 @@ use std::sync::mpsc::{self, RecvTimeoutError};
 use std::thread;
 use std::time::{Duration, Instant};
 use unicode_normalization::UnicodeNormalization;
-use zarpa::Resumo;
-use zarpa::bilhete::{self, Bilhete};
-use zarpa::canal::Identidade;
-use zarpa::emissor::{self, Erro};
-use zarpa::integridade::{self, Divisao, hash_do_bloco};
-use zarpa::nome::limpar;
-use zarpa::quadro::codigo;
-use zarpa::receptor::{self, Receptor};
 
 /// Largura em que a linha de progresso cabe, e que apaga a anterior sem sequência de controle além do `\r`.
 const LARGURA: usize = 78;
@@ -27,18 +27,18 @@ const LARGURA: usize = 78;
 static ENTRE_TENTATIVAS: AtomicBool = AtomicBool::new(false);
 
 const USO: &str = "\
-zarpa envia um arquivo grande de uma máquina para outra, cifrado, conferido e com retomada.
+filehaul envia um arquivo grande de uma máquina para outra, cifrado, conferido e com retomada.
 
 Uso:
-  zarpa receber DIR [--escutar IP:PORTA] [--anunciar HOST[:PORTA]] [--novo-bilhete]
+  filehaul receber DIR [--escutar IP:PORTA] [--anunciar HOST[:PORTA]] [--novo-bilhete]
                     [--sobrescrever] [--max-tamanho N]
-  zarpa enviar BILHETE|- ARQUIVO... [--conexoes N] [--limite TAXA] [--nome NOME] [--espera SEGUNDOS]
-  zarpa raiz ARQUIVO
+  filehaul enviar BILHETE|- ARQUIVO... [--conexoes N] [--limite TAXA] [--nome NOME] [--espera SEGUNDOS]
+  filehaul raiz ARQUIVO
 
-zarpa COMANDO --help explica cada um.";
+filehaul COMANDO --help explica cada um.";
 
 const AJUDA_RECEBER: &str = "\
-Uso: zarpa receber DIR [opções]
+Uso: filehaul receber DIR [opções]
 
 Mostra um bilhete e fica no ar, gravando em DIR um envio depois do outro, até Ctrl-C.
 O bilhete é um segredo: quem o tem grava arquivos novos em DIR.
@@ -49,11 +49,11 @@ O bilhete é um segredo: quem o tem grava arquivos novos em DIR.
   --sobrescrever            troca arquivo de mesmo nome; obrigatório em FAT e exFAT
   --max-tamanho N           recusa arquivo maior que N (aceita K, M, G e T, múltiplos de 1024)
 
-A identidade fica em ~/.config/zarpa; a variável ZARPA_HOME troca a pasta.
+A identidade fica em ~/.config/filehaul; a variável FILEHAUL_HOME troca a pasta.
 Sai com 1 quando não consegue começar.";
 
 const AJUDA_ENVIAR: &str = "\
-Uso: zarpa enviar BILHETE|- ARQUIVO... [opções]
+Uso: filehaul enviar BILHETE|- ARQUIVO... [opções]
 
 Envia um arquivo por vez, na ordem dada, e para no primeiro que falhar.
 Repetir o mesmo comando continua de onde parou.
@@ -68,7 +68,7 @@ Códigos de saída: 0 concluído; 1 erro de uso ou local; 2 a rede desistiu (rep
 3 o destino recusou.";
 
 const AJUDA_RAIZ: &str = "\
-Uso: zarpa raiz ARQUIVO
+Uso: filehaul raiz ARQUIVO
 
 Lê o arquivo do disco e mostra a raiz de integridade dele, a mesma da linha concluido.";
 
@@ -118,12 +118,12 @@ fn descrever_uso(erro: &lexopt::Error) -> String {
 /// A saída para os erros cuja mensagem só diz o que houve.
 fn o_que_fazer(erro: &Erro) -> Option<&'static str> {
     let recusa = match erro {
-        Erro::Rede(_) => return Some("Confira se o zarpa receber continua no ar no destino."),
+        Erro::Rede(_) => return Some("Confira se o filehaul receber continua no ar no destino."),
         Erro::Recusado(recusa) => recusa,
         Erro::Local(_) | Erro::OrigemMudou(_) => return None,
     };
     Some(match recusa.codigo {
-        codigo::NAO_AUTORIZADO => "Copie o bilhete que o zarpa receber mostra agora no destino.",
+        codigo::NAO_AUTORIZADO => "Copie o bilhete que o filehaul receber mostra agora no destino.",
         codigo::NOME_INVALIDO => "Escolha outro nome com --nome.",
         codigo::JA_EXISTE => {
             "Envie com --nome, tire o arquivo do destino ou rode o receber com --sobrescrever."
@@ -134,7 +134,7 @@ fn o_que_fazer(erro: &Erro) -> Option<&'static str> {
             "Libere espaço no destino e repita o comando; o que já chegou é reaproveitado."
         }
         codigo::INTERNO => "Resolva o problema de disco no destino e repita o comando.",
-        _ => "Confira se as duas pontas usam a mesma versão do zarpa e repita o comando.",
+        _ => "Confira se as duas pontas usam a mesma versão do filehaul e repita o comando.",
     })
 }
 
@@ -188,7 +188,7 @@ fn receber(mut argumentos: lexopt::Parser) -> Result<(), Box<dyn Error>> {
     let pasta = pasta_da_identidade()?;
     let identidade = Identidade::abrir(&pasta, novo_bilhete).map_err(|erro| {
         format!(
-            "não deu para abrir a identidade em {}: {erro}; confira a permissão ou use ZARPA_HOME",
+            "não deu para abrir a identidade em {}: {erro}; confira a permissão ou use FILEHAUL_HOME",
             pasta.display()
         )
     })?;
@@ -470,12 +470,12 @@ fn ler_quantidade(texto: &str) -> Result<u64, &'static str> {
 }
 
 fn pasta_da_identidade() -> Result<PathBuf, &'static str> {
-    if let Some(pasta) = std::env::var_os("ZARPA_HOME").filter(|pasta| !pasta.is_empty()) {
+    if let Some(pasta) = std::env::var_os("FILEHAUL_HOME").filter(|pasta| !pasta.is_empty()) {
         return Ok(pasta.into());
     }
     match std::env::home_dir().filter(|pasta| !pasta.as_os_str().is_empty()) {
-        Some(pasta) => Ok(pasta.join(".config/zarpa")),
-        None => Err("não achei a pasta pessoal; informe uma em ZARPA_HOME"),
+        Some(pasta) => Ok(pasta.join(".config/filehaul")),
+        None => Err("não achei a pasta pessoal; informe uma em FILEHAUL_HOME"),
     }
 }
 

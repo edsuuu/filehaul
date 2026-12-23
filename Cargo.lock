@@ -187,6 +187,20 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "92773504d58c093f6de2459af4af33faa518c13451eb8f2b5698ed3d36e7c813"
 
 [[package]]
+name = "filehaul"
+version = "0.1.0"
+dependencies = [
+ "blake3",
+ "lexopt",
+ "libc",
+ "rcgen",
+ "rustls",
+ "serde_json",
+ "subtle",
+ "unicode-normalization",
+]
+
+[[package]]
 name = "find-msvc-tools"
 version = "0.1.18"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -708,20 +722,6 @@ checksum = "b5f6765e852b9b4dc8e2a76843e4d64d1cea8e79bcde0b6901aea8e7c7f08282"
 dependencies = [
  "bit-vec",
  "time",
-]
-
-[[package]]
-name = "zarpa"
-version = "0.1.0"
-dependencies = [
- "blake3",
- "lexopt",
- "libc",
- "rcgen",
- "rustls",
- "serde_json",
- "subtle",
- "unicode-normalization",
 ]
 
 [[package]]

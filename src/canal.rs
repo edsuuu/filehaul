@@ -20,9 +20,9 @@ use std::path::Path;
 use std::sync::Arc;
 use std::time::{Duration, Instant};
 
-const ALPN: &[u8] = b"zarpa/1";
+const ALPN: &[u8] = b"filehaul/1";
 const ARQUIVO_DA_IDENTIDADE: &str = "identidade";
-const FORMATO_DA_IDENTIDADE: &str = "zarpa-identidade-1";
+const FORMATO_DA_IDENTIDADE: &str = "filehaul-identidade-1";
 
 pub type CanalDoReceptor = StreamOwned<ServerConnection, TcpStream>;
 pub type CanalDoEmissor = StreamOwned<ClientConnection, TcpStream>;
@@ -38,7 +38,7 @@ impl Identidade {
     /// # Errors
     /// Falha do gerador aleatório ou da geração do certificado.
     pub fn nova() -> io::Result<Self> {
-        let par = rcgen::generate_simple_self_signed(vec!["zarpa".to_string()])
+        let par = rcgen::generate_simple_self_signed(vec!["filehaul".to_string()])
             .map_err(io::Error::other)?;
         Ok(Self {
             certificado: par.cert.der().to_vec(),
@@ -153,7 +153,7 @@ pub fn configurar_receptor(identidade: &Identidade) -> io::Result<Arc<ServerConf
 /// Fecha o handshake numa conexão recebida. `prazo` vale para cada leitura e cada escrita no socket.
 ///
 /// # Errors
-/// Erro de rede ou de TLS, ou cliente que não fala `zarpa/1`.
+/// Erro de rede ou de TLS, ou cliente que não fala `filehaul/1`.
 pub fn aceitar(
     tcp: TcpStream,
     configuracao: Arc<ServerConfig>,
@@ -185,7 +185,7 @@ pub fn conectar(tcp: TcpStream, pino: Hash, prazo: Duration) -> io::Result<Canal
     configuracao.alpn_protocols = vec![ALPN.to_vec()];
     configuracao.resumption = Resumption::disabled();
     configuracao.enable_sni = false;
-    let nome = ServerName::try_from("zarpa").map_err(io::Error::other)?;
+    let nome = ServerName::try_from("filehaul").map_err(io::Error::other)?;
     let conexao = ClientConnection::new(Arc::new(configuracao), nome).map_err(io::Error::other)?;
     let mut canal = StreamOwned::new(conexao, tcp);
     while canal.conn.is_handshaking() {
@@ -298,7 +298,7 @@ fn exigir_alpn(combinado: Option<&[u8]>) -> io::Result<()> {
     if combinado != Some(ALPN) {
         return Err(io::Error::new(
             io::ErrorKind::InvalidData,
-            "o outro lado não fala zarpa/1",
+            "o outro lado não fala filehaul/1",
         ));
     }
     Ok(())

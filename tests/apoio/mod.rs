@@ -19,7 +19,7 @@ impl Pasta {
             "/tmp"
         };
         let saida = Command::new("mktemp")
-            .args(["-d", &format!("{raiz}/zarpa-XXXXXX")])
+            .args(["-d", &format!("{raiz}/filehaul-XXXXXX")])
             .output()
             .unwrap();
         assert!(saida.status.success(), "mktemp falhou");
@@ -93,11 +93,11 @@ pub fn matar(processo: &mut Child) {
     let _ = processo.wait();
 }
 
-/// O binário, com `ZARPA_HOME` dentro da pasta temporária do teste.
-pub fn zarpa(casa: &Path) -> Command {
-    let mut comando = Command::new(env!("CARGO_BIN_EXE_zarpa"));
+/// O binário, com `FILEHAUL_HOME` dentro da pasta temporária do teste.
+pub fn filehaul(casa: &Path) -> Command {
+    let mut comando = Command::new(env!("CARGO_BIN_EXE_filehaul"));
     comando
-        .env("ZARPA_HOME", casa)
+        .env("FILEHAUL_HOME", casa)
         .stdin(Stdio::null())
         .stdout(Stdio::piped())
         .stderr(Stdio::piped());
@@ -126,7 +126,7 @@ pub struct Receptor {
 
 impl Receptor {
     pub fn iniciar(casa: &Path, destino: &Path, porta: u16, extras: &[&str]) -> Self {
-        let mut processo = zarpa(casa)
+        let mut processo = filehaul(casa)
             .arg("receber")
             .arg(destino)
             .args(["--escutar", &format!("127.0.0.1:{porta}")])
@@ -141,7 +141,7 @@ impl Receptor {
         };
         receptor.bilhete = receptor.linha();
         assert!(
-            receptor.bilhete.starts_with("zarpa1://"),
+            receptor.bilhete.starts_with("filehaul1://"),
             "sem bilhete: {:?}",
             receptor.bilhete
         );

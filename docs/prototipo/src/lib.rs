@@ -49,7 +49,7 @@ impl ServerCertVerifier for Pino {
 }
 
 pub fn servidor() -> (ServerConfig, [u8; 32]) {
-    let par = rcgen::generate_simple_self_signed(vec!["zarpa".to_string()]).unwrap();
+    let par = rcgen::generate_simple_self_signed(vec!["filehaul".to_string()]).unwrap();
     let cert = par.cert.der().clone();
     let digital = *blake3::hash(&cert).as_bytes();
     let chave = PrivateKeyDer::Pkcs8(PrivatePkcs8KeyDer::from(par.signing_key.serialize_der()));
@@ -59,7 +59,7 @@ pub fn servidor() -> (ServerConfig, [u8; 32]) {
         .with_no_client_auth()
         .with_single_cert(vec![cert], chave)
         .unwrap();
-    cfg.alpn_protocols = vec![b"zarpa/1".to_vec()];
+    cfg.alpn_protocols = vec![b"filehaul/1".to_vec()];
     (cfg, digital)
 }
 
@@ -71,7 +71,7 @@ pub fn cliente(digital: [u8; 32]) -> ClientConfig {
         .dangerous()
         .with_custom_certificate_verifier(Arc::new(Pino { digital, provedor }))
         .with_no_client_auth();
-    cfg.alpn_protocols = vec![b"zarpa/1".to_vec()];
+    cfg.alpn_protocols = vec![b"filehaul/1".to_vec()];
     cfg
 }
 

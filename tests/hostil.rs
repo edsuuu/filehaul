@@ -1,7 +1,7 @@
 mod apoio;
 
 use apoio::{
-    MIB, Pasta, Receptor, criar_arquivo, esperar_ate, exigir_codigo, iguais, nomes, texto, zarpa,
+    MIB, Pasta, Receptor, criar_arquivo, esperar_ate, exigir_codigo, filehaul, iguais, nomes, texto,
 };
 use serde_json::Value;
 use std::fs;
@@ -12,13 +12,13 @@ use std::path::{Path, PathBuf};
 use std::process::{Command, Output};
 use std::sync::{Mutex, MutexGuard, PoisonError};
 
+use filehaul::bilhete::Bilhete;
+use filehaul::canal::{self, CanalDoEmissor};
+use filehaul::integridade::{BLOCO_MINIMO, Divisao, Hash, hash_do_bloco, raiz};
+use filehaul::quadro::{self, Limite, Quadro, codigo};
 use std::time::{Duration, Instant};
-use zarpa::bilhete::Bilhete;
-use zarpa::canal::{self, CanalDoEmissor};
-use zarpa::integridade::{BLOCO_MINIMO, Divisao, Hash, hash_do_bloco, raiz};
-use zarpa::quadro::{self, Limite, Quadro, codigo};
 
-const PORTA: u16 = 4211;
+const PORTA: u16 = 4561;
 const PRAZO: Duration = Duration::from_secs(30);
 const CONEXOES_MAXIMO: usize = 64;
 const RSS_MAXIMO_KIB: u64 = 300 << 10;
@@ -113,7 +113,7 @@ impl Alvo {
     }
 
     fn enviar(&self, arquivo: &Path) -> Output {
-        zarpa(&self.casa)
+        filehaul(&self.casa)
             .args(["enviar", &self.receptor.bilhete])
             .arg(arquivo)
             .output()
@@ -309,7 +309,7 @@ fn fora_de_hora(alvo: &Alvo) {
         !matches!(canal.read(&mut [0]), Ok(1)),
         "ERRO foi respondido na fase de blocos"
     );
-    alvo.exigir_fora_intacto(&["desistencia.bin.zarpa-parcial"]);
+    alvo.exigir_fora_intacto(&["desistencia.bin.filehaul-parcial"]);
     limpar_destino(alvo);
 }
 
@@ -333,7 +333,7 @@ fn blocos_invalidos(alvo: &Alvo) {
         quadro.escrever(&mut canal).unwrap();
         exigir_erro(&mut canal, codigo::BLOCO_INVALIDO, caso);
     }
-    let parcial = alvo.destino.join("bloco.bin.zarpa-parcial");
+    let parcial = alvo.destino.join("bloco.bin.filehaul-parcial");
     assert_eq!(
         fs::metadata(&parcial).unwrap().len(),
         0,
@@ -357,7 +357,7 @@ fn blocos_invalidos(alvo: &Alvo) {
     Quadro::Fim { raiz: [0; 32] }.escrever(&mut canal).unwrap();
     exigir_erro(&mut canal, codigo::RAIZ_DIFERENTE, "raiz diferente");
 
-    alvo.exigir_fora_intacto(&["bloco.bin.zarpa-parcial"]);
+    alvo.exigir_fora_intacto(&["bloco.bin.filehaul-parcial"]);
     limpar_destino(alvo);
 }
 
@@ -380,7 +380,7 @@ fn erro_chega_com_dado_por_ler(alvo: &Alvo) {
 
 fn destino_plantado(alvo: &Alvo) {
     let final_ = alvo.destino.join("alvo.bin");
-    let parcial = alvo.destino.join("alvo.bin.zarpa-parcial");
+    let parcial = alvo.destino.join("alvo.bin.filehaul-parcial");
     let inexistente = alvo.pasta.caminho().join("inexistente.txt");
     let recusar = |caso: &str, esperado: u16, plantado: &Path| {
         let mut canal = alvo.ofertar(3, BLOCO_MINIMO, "alvo.bin");
@@ -425,7 +425,7 @@ fn destino_plantado(alvo: &Alvo) {
     mandar_bloco_e_fim(&mut canal, b"novo");
     exigir_erro(&mut canal, codigo::JA_EXISTE, "nome criado durante o envio");
     assert_eq!(fs::read(&final_).unwrap(), b"do dono");
-    alvo.exigir_fora_intacto(&["alvo.bin", "alvo.bin.zarpa-parcial"]);
+    alvo.exigir_fora_intacto(&["alvo.bin", "alvo.bin.filehaul-parcial"]);
     limpar_destino(alvo);
 }
 
@@ -521,7 +521,7 @@ fn sobrescrever_troca_so_arquivo_comum() {
     mandar_bloco_e_fim(&mut canal, b"novo");
     exigir_erro(&mut canal, codigo::JA_EXISTE, "symlink durante o envio");
     assert_eq!(fs::read_link(&final_).unwrap(), alvo.fora);
-    alvo.exigir_fora_intacto(&["alvo.bin", "alvo.bin.zarpa-parcial"]);
+    alvo.exigir_fora_intacto(&["alvo.bin", "alvo.bin.filehaul-parcial"]);
 }
 
 #[test]
@@ -541,7 +541,7 @@ impl Volume {
         fs::create_dir(&montagem).unwrap();
         hdiutil(
             &["create", "-size", "24m", "-fs", "ExFAT", "-volname"],
-            &[Path::new("ZARPATESTE"), &imagem],
+            &[Path::new("FILEHAUL"), &imagem],
         );
         hdiutil(
             &["attach", "-nobrowse", "-mountpoint"],
@@ -581,7 +581,7 @@ fn volume_sem_hard_link_so_recebe_com_sobrescrever() {
     let destino = volume.0.join("destino");
     fs::create_dir(&destino).unwrap();
 
-    let mut processo = zarpa(&casa)
+    let mut processo = filehaul(&casa)
         .arg("receber")
         .arg(&destino)
         .args(["--escutar", &format!("127.0.0.1:{PORTA}")])
@@ -603,7 +603,7 @@ fn volume_sem_hard_link_so_recebe_com_sobrescrever() {
     let receptor = Receptor::iniciar(&casa, &destino, PORTA, &["--sobrescrever"]);
     let origem = pasta.caminho().join("dados.bin");
     let enviar = || {
-        zarpa(&casa)
+        filehaul(&casa)
             .args(["enviar", &receptor.bilhete])
             .arg(&origem)
             .output()
@@ -621,6 +621,6 @@ fn volume_sem_hard_link_so_recebe_com_sobrescrever() {
     exigir_codigo(&saida, 3);
     let motivo = texto(&saida.stderr);
     assert!(motivo.contains("código 6"), "{motivo}");
-    assert!(destino.join("dados.bin.zarpa-parcial").exists());
+    assert!(destino.join("dados.bin.filehaul-parcial").exists());
     assert_eq!(fs::read(destino.join("dados.bin")).unwrap(), entregue);
 }

@@ -1,7 +1,7 @@
 #!/bin/bash
 # Protótipo descartável: mede tcp+tls (1, 4 conexões), quic, scp e rsync em loopback.
 # Uso: medir.sh PASTA_TEMPORARIA PASTA_DOS_BINARIOS   (portas 4210 e 4211)
-# A pasta temporária tem de ser nova, criada com mktemp -d /private/tmp/zarpa-XXXXXX.
+# A pasta temporária tem de ser nova, criada com mktemp -d /private/tmp/filehaul-XXXXXX.
 set -u
 T=$1; B=$2; F=$T/origem.bin; S=$T/saida.bin
 O="-i $T/id -o IdentitiesOnly=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o BatchMode=yes -o LogLevel=ERROR"

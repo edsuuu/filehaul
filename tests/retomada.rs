@@ -1,9 +1,14 @@
 mod apoio;
 
 use apoio::{
-    MIB, Pasta, Receptor, criar_arquivo, esperar_ate, exigir_codigo, iguais, matar, nomes, texto,
-    zarpa,
+    MIB, Pasta, Receptor, criar_arquivo, esperar_ate, exigir_codigo, filehaul, iguais, matar,
+    nomes, texto,
 };
+use filehaul::bilhete::Bilhete;
+use filehaul::canal::{self, CanalDoEmissor, CanalDoReceptor, Identidade};
+use filehaul::integridade::{BLOCO_MINIMO, BLOCO_PADRAO, Divisao, Hash, hash_do_bloco, raiz};
+use filehaul::quadro::{self, Limite, Quadro, codigo};
+use filehaul::{Resumo, emissor, receptor};
 use std::fs::{self, File, OpenOptions};
 use std::net::{SocketAddr, TcpListener, TcpStream};
 use std::os::unix::fs::{FileExt, MetadataExt};
@@ -13,14 +18,9 @@ use std::sync::mpsc;
 use std::sync::{Mutex, MutexGuard, PoisonError};
 use std::thread::{self, JoinHandle};
 use std::time::{Duration, Instant};
-use zarpa::bilhete::Bilhete;
-use zarpa::canal::{self, CanalDoEmissor, CanalDoReceptor, Identidade};
-use zarpa::integridade::{BLOCO_MINIMO, BLOCO_PADRAO, Divisao, Hash, hash_do_bloco, raiz};
-use zarpa::quadro::{self, Limite, Quadro, codigo};
-use zarpa::{Resumo, emissor, receptor};
 
-const PORTA: u16 = 4212;
-const PORTA_DA_BIBLIOTECA: u16 = 4213;
+const PORTA: u16 = 4562;
+const PORTA_DA_BIBLIOTECA: u16 = 4563;
 const PRAZO: Duration = Duration::from_secs(30);
 const BLOCO: usize = BLOCO_PADRAO as usize;
 
@@ -67,7 +67,7 @@ impl Cena {
     }
 
     fn iniciar_envio(&self, arquivo: &Path, extras: &[&str]) -> Child {
-        zarpa(&self.casa)
+        filehaul(&self.casa)
             .args(["enviar", &self.receptor.bilhete])
             .arg(arquivo)
             .args(extras)
@@ -82,7 +82,7 @@ impl Cena {
     }
 
     fn parcial(&self, nome: &str) -> PathBuf {
-        self.destino.join(format!("{nome}.zarpa-parcial"))
+        self.destino.join(format!("{nome}.filehaul-parcial"))
     }
 
     fn esperar_parcial(&self, nome: &str, tamanho: usize) {
@@ -173,7 +173,7 @@ fn emissor_morto_retoma_ao_repetir_o_comando() {
     let mut emissor = cena.iniciar_envio(&origem, &limite);
     cena.esperar_parcial("video.bin", 128 * MIB * 3 / 10);
     matar(&mut emissor);
-    assert_eq!(nomes(&cena.destino), ["video.bin.zarpa-parcial"]);
+    assert_eq!(nomes(&cena.destino), ["video.bin.filehaul-parcial"]);
 
     let saida = cena.enviar(&origem, &limite);
     exigir_codigo(&saida, 0);
@@ -279,7 +279,11 @@ fn origem_que_muda_sai_com_1_e_nao_cria_o_nome_final() {
         exigir_codigo(&saida, 1);
         let motivo = texto(&saida.stderr);
         assert!(motivo.contains("mudou durante o envio"), "{caso}: {motivo}");
-        assert_eq!(nomes(&cena.destino), ["dados.bin.zarpa-parcial"], "{caso}");
+        assert_eq!(
+            nomes(&cena.destino),
+            ["dados.bin.filehaul-parcial"],
+            "{caso}"
+        );
         fs::remove_file(cena.parcial("dados.bin")).unwrap();
     }
     exigir_codigo(&cena.enviar(&origem, &[]), 0);
@@ -432,7 +436,7 @@ fn destino_mexido_durante_a_sessao_nao_conclui() {
         codigo::INTERNO,
         "parcial maior",
     );
-    assert_eq!(nomes(&cena.destino), ["dados.bin.zarpa-parcial"]);
+    assert_eq!(nomes(&cena.destino), ["dados.bin.filehaul-parcial"]);
 }
 
 /// 1500 blocos não cabem num `TENHO` só.
@@ -704,7 +708,7 @@ fn exigir_enviados(resumo: Result<Resumo, emissor::Erro>, esperado: usize) {
 fn releitura_demorada(bilhete: &Bilhete, origem: &Path, destino: &Path) {
     let conteudo = fs::read(origem).unwrap();
     fs::write(
-        destino.join("dados.bin.zarpa-parcial"),
+        destino.join("dados.bin.filehaul-parcial"),
         &conteudo[..2 * BLOCO],
     )
     .unwrap();
@@ -769,7 +773,7 @@ fn cliente_calado_solta_a_sessao(bilhete: &Bilhete, origem: &Path, destino: &Pat
 fn receptor_larga_a_releitura_de_quem_foi_embora(bilhete: &Bilhete, destino: &Path) {
     let tamanho = 160 * BLOCO_MINIMO as usize;
     criar_arquivo(
-        &destino.join("abandonado.bin.zarpa-parcial"),
+        &destino.join("abandonado.bin.filehaul-parcial"),
         "abandonado",
         tamanho,
     );

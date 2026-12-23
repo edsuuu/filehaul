@@ -1,8 +1,12 @@
 mod apoio;
 
 use apoio::{
-    MIB, Pasta, Receptor, criar_arquivo, esperar_ate, exigir_codigo, iguais, nomes, texto, zarpa,
+    MIB, Pasta, Receptor, criar_arquivo, esperar_ate, exigir_codigo, filehaul, iguais, nomes, texto,
 };
+use filehaul::bilhete::Bilhete;
+use filehaul::canal::{self, Identidade};
+use filehaul::integridade::{BLOCO_MINIMO, Divisao, hash_do_bloco, raiz};
+use filehaul::quadro::{self, Limite, Quadro};
 use rcgen::generate_simple_self_signed;
 use rustls::crypto::aws_lc_rs;
 use rustls::pki_types::{CertificateDer, PrivateKeyDer, PrivatePkcs8KeyDer};
@@ -16,12 +20,8 @@ use std::process::{Output, Stdio};
 use std::sync::{Arc, Mutex, MutexGuard, PoisonError};
 use std::thread::{self, JoinHandle};
 use std::time::Duration;
-use zarpa::bilhete::Bilhete;
-use zarpa::canal::{self, Identidade};
-use zarpa::integridade::{BLOCO_MINIMO, Divisao, hash_do_bloco, raiz};
-use zarpa::quadro::{self, Limite, Quadro};
 
-const PORTA: u16 = 4210;
+const PORTA: u16 = 4560;
 const TOKEN: &str = "00112233445566778899aabbccddeeff";
 
 static UM_POR_VEZ: Mutex<()> = Mutex::new(());
@@ -31,7 +31,7 @@ fn reservar_porta() -> MutexGuard<'static, ()> {
 }
 
 fn enviar(casa: &Path, bilhete: &str, arquivo: &Path) -> Output {
-    zarpa(casa)
+    filehaul(casa)
         .args(["enviar", bilhete, "--espera", "0"])
         .arg(arquivo)
         .output()
@@ -87,7 +87,7 @@ fn dois_arquivos_chegam_iguais_ao_mesmo_receptor() {
 
     let segundo = origem.join("segundo.bin");
     criar_arquivo(&segundo, "segundo", 5 * MIB + 1);
-    let mut emissor = zarpa(&casa)
+    let mut emissor = filehaul(&casa)
         .args(["enviar", "-", "--nome", "renomeado.bin"])
         .arg(&segundo)
         .stdin(Stdio::piped())
@@ -116,16 +116,16 @@ fn so_o_parcial_existe_durante_o_envio() {
     criar_arquivo(&origem, "video", 32 * MIB);
     let receptor = Receptor::iniciar(&casa, &destino, PORTA, &[]);
 
-    let mut emissor = zarpa(&casa)
+    let mut emissor = filehaul(&casa)
         .args(["enviar", &receptor.bilhete, "--limite", "16M"])
         .arg(&origem)
         .spawn()
         .unwrap();
-    let parcial = destino.join("video.bin.zarpa-parcial");
+    let parcial = destino.join("video.bin.filehaul-parcial");
     esperar_ate(Duration::from_secs(20), || {
         fs::metadata(&parcial).is_ok_and(|dados| dados.len() > 0)
     });
-    assert_eq!(nomes(&destino), ["video.bin.zarpa-parcial"]);
+    assert_eq!(nomes(&destino), ["video.bin.filehaul-parcial"]);
     assert!(
         emissor.try_wait().unwrap().is_none(),
         "o envio acabou antes da conferência"
@@ -143,7 +143,11 @@ fn parcial_maior_que_a_origem_e_cortado() {
     let (casa, destino) = (pasta.subpasta("casa"), pasta.subpasta("destino"));
     let origem = pasta.caminho().join("dados.bin");
     criar_arquivo(&origem, "novo", 5 * MIB + 7);
-    criar_arquivo(&destino.join("dados.bin.zarpa-parcial"), "antigo", 9 * MIB);
+    criar_arquivo(
+        &destino.join("dados.bin.filehaul-parcial"),
+        "antigo",
+        9 * MIB,
+    );
     let receptor = Receptor::iniciar(&casa, &destino, PORTA, &[]);
 
     exigir_codigo(&enviar(&casa, &receptor.bilhete, &origem), 0);
@@ -189,14 +193,14 @@ fn opcao_fora_da_faixa_e_nome_longo_sao_recusados() {
     let casa = pasta.subpasta("casa");
     let origem = pasta.caminho().join("dados.bin");
     criar_arquivo(&origem, "dados", 1);
-    let bilhete = format!("zarpa1://127.0.0.1:{PORTA}/{}{TOKEN}", "0".repeat(64));
+    let bilhete = format!("filehaul1://127.0.0.1:{PORTA}/{}{TOKEN}", "0".repeat(64));
 
-    let longo = "a".repeat(242);
+    let longo = "a".repeat(239);
     for (extras, trecho) in [
         (vec!["--conexoes", "17"], "--conexoes"),
-        (vec!["--nome", &longo], "241 bytes"),
+        (vec!["--nome", &longo], "238 bytes"),
     ] {
-        let saida = zarpa(&casa)
+        let saida = filehaul(&casa)
             .args(["enviar", &bilhete])
             .arg(&origem)
             .args(extras)
@@ -225,7 +229,7 @@ fn servidor_falso(
             .unwrap()
             .with_no_client_auth()
             .with_cert_resolver(Arc::new(par));
-    configuracao.alpn_protocols = vec![b"zarpa/1".to_vec()];
+    configuracao.alpn_protocols = vec![b"filehaul/1".to_vec()];
     let ouvinte = TcpListener::bind(("127.0.0.1", PORTA)).unwrap();
     thread::spawn(move || {
         let (tcp, _) = ouvinte.accept().unwrap();
@@ -257,11 +261,11 @@ fn pino_trocado_e_chave_errada_falham_antes_de_byte_de_aplicacao() {
     let origem = pasta.caminho().join("dados.bin");
     criar_arquivo(&origem, "dados", MIB);
 
-    let certo = generate_simple_self_signed(vec!["zarpa".to_string()]).unwrap();
-    let outro = generate_simple_self_signed(vec!["zarpa".to_string()]).unwrap();
+    let certo = generate_simple_self_signed(vec!["filehaul".to_string()]).unwrap();
+    let outro = generate_simple_self_signed(vec!["filehaul".to_string()]).unwrap();
     let certificado = certo.cert.der().clone();
     let pino = hex(blake3::hash(&certificado).as_bytes());
-    let bilhete = |pino: &str| format!("zarpa1://127.0.0.1:{PORTA}/{pino}{TOKEN}");
+    let bilhete = |pino: &str| format!("filehaul1://127.0.0.1:{PORTA}/{pino}{TOKEN}");
 
     let servidor = servidor_falso(certificado.clone(), certo.signing_key.serialize_der());
     let saida = enviar(&casa, &bilhete(&trocar_ultimo_digito(&pino)), &origem);

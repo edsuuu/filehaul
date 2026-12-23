@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Compara o zarpa com o scp e o rsync do sistema em 127.0.0.1 e escreve docs/comparacao.md.
+"""Compara o filehaul com o scp e o rsync do sistema em 127.0.0.1 e escreve docs/comparacao.md.
 
 Sai com 1 se um arquivo chegar diferente ou se os critérios 13 e 14 de docs/objetivo.md não forem atingidos.
 """
@@ -19,13 +19,13 @@ import time
 from pathlib import Path
 
 RAIZ = Path(__file__).resolve().parent.parent
-BINARIO = RAIZ / "target" / "release" / "zarpa"
-PORTA_DO_ZARPA = 4216
-PORTA_DO_SSHD = 4217
-FERRAMENTAS = ("zarpa", "scp", "rsync")
+BINARIO = RAIZ / "target" / "release" / "filehaul"
+PORTA_DO_FILEHAUL = 4566
+PORTA_DO_SSHD = 4567
+FERRAMENTAS = ("filehaul", "scp", "rsync")
 MIB = 1 << 20
 LIMITE = 50 * MIB
-# Critério 13: vazão do zarpa sobre a de cada ferramenta.
+# Critério 13: vazão do filehaul sobre a de cada ferramenta.
 VEZES = {"scp": 1.3, "rsync": 2.0}
 # Sem reaproveitar pelo menos isto depois do corte em 50%, não houve retomada.
 REAPROVEITADO_MINIMO = 0.25
@@ -37,7 +37,7 @@ class Falha(Exception):
 
 
 class Bancada:
-    """Pasta temporária, sshd sem privilégio e receptor do zarpa, todos encerrados na saída."""
+    """Pasta temporária, sshd sem privilégio e receptor do filehaul, todos encerrados na saída."""
 
     def __init__(self, tamanho):
         self.tamanho = tamanho
@@ -45,13 +45,13 @@ class Bancada:
 
     def __enter__(self):
         base = "/private/tmp" if os.path.isdir("/private/tmp") else None
-        self.pasta = Path(tempfile.mkdtemp(prefix="zarpa-", dir=base))
+        self.pasta = Path(tempfile.mkdtemp(prefix="filehaul-", dir=base))
         try:
             self.destino = self.pasta / "destino"
             self.destino.mkdir()
             self.origem = self.pasta / "origem.bin"
             criar_origem(self.origem, self.tamanho)
-            self.ambiente = dict(os.environ, ZARPA_HOME=str(self.pasta / "casa"))
+            self.ambiente = dict(os.environ, FILEHAUL_HOME=str(self.pasta / "casa"))
             self.iniciar_sshd()
             self.iniciar_receptor()
         except BaseException:
@@ -103,19 +103,19 @@ class Bancada:
         saida = self.pasta / "receptor.log"
         with saida.open("wb") as registro:
             receptor = subprocess.Popen(
-                [str(BINARIO), "receber", str(self.destino), "--escutar", f"127.0.0.1:{PORTA_DO_ZARPA}"],
+                [str(BINARIO), "receber", str(self.destino), "--escutar", f"127.0.0.1:{PORTA_DO_FILEHAUL}"],
                 stdout=registro,
                 stderr=subprocess.DEVNULL,
                 env=self.ambiente,
             )
         self.processos.append(receptor)
-        esperar(lambda: b"\n" in saida.read_bytes(), receptor, f"o receptor na porta {PORTA_DO_ZARPA}")
+        esperar(lambda: b"\n" in saida.read_bytes(), receptor, f"o receptor na porta {PORTA_DO_FILEHAUL}")
         self.bilhete = saida.read_text().splitlines()[0]
 
     def comando(self, ferramenta, limitado):
         origem = str(self.origem)
         alvo = f"127.0.0.1:{self.destino}/"
-        if ferramenta == "zarpa":
+        if ferramenta == "filehaul":
             limite = ["--limite", str(LIMITE)] if limitado else []
             return [str(BINARIO), "enviar", self.bilhete, origem, "--conexoes", "4"] + limite
         if ferramenta == "scp":
@@ -190,19 +190,19 @@ class Bancada:
             raise Falha(f"o {ferramenta} ignorou o limite: chegou a 50% em {ate_o_corte:.1f} s")
 
         # O scp e o rsync deixam no destino um processo que ainda grava. O relógio deles só começa depois que ele para,
-        # o que não penaliza nenhum dos dois; o zarpa espera sozinho e conta desde a queda.
-        if ferramenta != "zarpa":
+        # o que não penaliza nenhum dos dois; o filehaul espera sozinho e conta desde a queda.
+        if ferramenta != "filehaul":
             self.esperar_destino_parar()
 
         segundos, saida = self.enviar(ferramenta, True)
 
-        if ferramenta != "zarpa":
+        if ferramenta != "filehaul":
             return segundos, None
 
         achado = re.search(r"reaproveitados=(\d+)", saida)
         reaproveitados = int(achado.group(1)) if achado else 0
         if reaproveitados < REAPROVEITADO_MINIMO * self.tamanho:
-            raise Falha(f"o zarpa não retomou: só {reaproveitados} bytes reaproveitados depois do corte em 50%")
+            raise Falha(f"o filehaul não retomou: só {reaproveitados} bytes reaproveitados depois do corte em 50%")
 
         return segundos, reaproveitados
 
@@ -290,7 +290,7 @@ def ambiente_medido(bancada):
     return {
         "Máquina": f"{processador}, {os.cpu_count()} núcleos, {memoria:.0f} GB, {platform.machine()}",
         "Sistema": sistema,
-        "zarpa": f"release, commit {commit}, 4 conexões",
+        "filehaul": f"release, commit {commit}, 4 conexões",
         "ssh, scp e sshd": saida_de("ssh", "-V"),
         "rsync": ", ".join(saida_de("rsync", "--version").splitlines()[:2]),
         "Cifra negociada pelo ssh": cifra[1] if cifra else "não identificada",
@@ -313,17 +313,17 @@ def avaliar(inteiros, cortes):
     vereditos = []
     passou = True
     for ferramenta, minimo in VEZES.items():
-        vezes = mediana[ferramenta] / mediana["zarpa"]
+        vezes = mediana[ferramenta] / mediana["filehaul"]
         ok = vezes >= minimo
         passou = passou and ok
         vereditos.append(
-            f"Critério 13, {ferramenta}: a vazão do zarpa foi {numero(vezes)} vezes a do {ferramenta} "
+            f"Critério 13, {ferramenta}: a vazão do filehaul foi {numero(vezes)} vezes a do {ferramenta} "
             f"(mínimo {numero(minimo, 1)}). {'Atingido' if ok else 'Não atingido'}."
         )
 
-    ok = retomada["zarpa"] < retomada["scp"]
+    ok = retomada["filehaul"] < retomada["scp"]
     vereditos.append(
-        f"Critério 14: o zarpa concluiu a partir da queda em {numero(retomada['zarpa'])} s, e o scp reenviou o "
+        f"Critério 14: o filehaul concluiu a partir da queda em {numero(retomada['filehaul'])} s, e o scp reenviou o "
         f"arquivo inteiro em {numero(retomada['scp'])} s. {'Atingido' if ok else 'Não atingido'}."
     )
     return vereditos, passou and ok
@@ -343,7 +343,7 @@ def relatorio(tamanho, rodadas, ambiente, inteiros, cortes, reaproveitados, vere
         ])
 
     como_retoma = {
-        "zarpa": f"reaproveita o parcial (mediana de {numero(statistics.median(reaproveitados) / MIB, 0)} MiB)",
+        "filehaul": f"reaproveita o parcial (mediana de {numero(statistics.median(reaproveitados) / MIB, 0)} MiB)",
         "scp": "não retoma: reenvia o arquivo inteiro",
         "rsync": "`--partial --append`",
     }
@@ -358,7 +358,7 @@ def relatorio(tamanho, rodadas, ambiente, inteiros, cortes, reaproveitados, vere
         ])
 
     maquina = "\n".join(f"- {nome}: {valor}" for nome, valor in ambiente.items())
-    return f"""# zarpa: comparação com scp e rsync
+    return f"""# filehaul: comparação com scp e rsync
 
 Gerado por `python3 bench/comparar.py --tamanho {tamanho_em_mib:.0f}M --rodadas {rodadas}` em \
 {datetime.date.today().isoformat()}. Não edite à mão: rode de novo.
@@ -371,16 +371,16 @@ Gerado por `python3 bench/comparar.py --tamanho {tamanho_em_mib:.0f}M --rodadas 
 ## Método
 
 - Arquivo de {numero(tamanho_em_mib, 0)} MiB de bytes aleatórios, origem e destino no mesmo disco, tudo em `127.0.0.1`.
-- O receptor do zarpa escuta em {PORTA_DO_ZARPA}. `scp` e `rsync` falam com um `sshd` sem privilégio em \
+- O receptor do filehaul escuta em {PORTA_DO_FILEHAUL}. `scp` e `rsync` falam com um `sshd` sem privilégio em \
 {PORTA_DO_SSHD}, com chaves temporárias e sem ler a configuração ssh de quem roda.
-- O tempo vai do início do comando até o emissor sair. No zarpa isso inclui o `sync_all` do receptor.
+- O tempo vai do início do comando até o emissor sair. No filehaul isso inclui o `sync_all` do receptor.
 - As três ferramentas se alternam dentro de cada rodada, com um `sync` do sistema antes de cada envio, fora do tempo.
 - Depois de cada envio o arquivo recebido é comparado com a origem por `cmp`.
 - `scp` e `rsync` rodam com as opções padrão, sem compressão. No cenário do corte entram as opções de limite e, no \
 `rsync`, as de retomada.
 
-**Sobre o `fsync`:** `scp` e `rsync` não fazem `fsync` por padrão, e o zarpa faz. Quando os dois primeiros saem, o \
-arquivo pode estar só na memória do destino; quando o zarpa sai, o destino já pediu a gravação dele. O tempo do zarpa \
+**Sobre o `fsync`:** `scp` e `rsync` não fazem `fsync` por padrão, e o filehaul faz. Quando os dois primeiros saem, o \
+arquivo pode estar só na memória do destino; quando o filehaul sai, o destino já pediu a gravação dele. O tempo do filehaul \
 paga esse passo, e o dos outros não. No macOS, o `sync_all` do Rust pede também o esvaziamento do cache do disco.
 
 ## Arquivo inteiro
