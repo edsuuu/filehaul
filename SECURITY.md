@@ -12,16 +12,16 @@ O projeto é mantido sem prazo garantido. Pedimos que a falha não seja divulgad
 
 Só a versão mais recente da `main` recebe correção.
 
-## Contra o que o zarpa protege
+## Contra o que o filehaul protege
 
 - Quem escuta ou altera a rede: TLS 1.3, com a impressão do certificado do destino no bilhete.
 - Quem alcança a porta sem o bilhete: não grava nada no destino.
 - Quem tem o bilhete e age mal: não grava fora da pasta, não segue link simbólico e não sobrescreve sem `--sobrescrever`.
 
-A lista completa está em [docs/arquitetura.md](docs/arquitetura.md), seção Segurança, e em [spec/zarpa-1.md](spec/zarpa-1.md).
+A lista completa está em [docs/arquitetura.md](docs/arquitetura.md), seção Segurança, e em [spec/filehaul-1.md](spec/filehaul-1.md).
 
 ## Fora do modelo
 
 Máquina já comprometida, análise de tráfego (tamanho e horário), inundação de rede, atacante local com escrita na pasta de destino e bilhete vazado. Quem tem o bilhete grava arquivos novos até o destino rodar com `--novo-bilhete` e consegue fazer o receptor usar cerca de 3 GiB de memória.
 
-A biblioteca de TLS é a `rustls` com o provedor `aws-lc-rs`. O zarpa em si não passou por auditoria externa.
+A biblioteca de TLS é a `rustls` com o provedor `aws-lc-rs`. O filehaul em si não passou por auditoria externa.

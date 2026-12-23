@@ -18,7 +18,7 @@ cargo build --locked
 cargo test --locked
 ```
 
-Os testes usam as portas 4210 a 4215 em `127.0.0.1` e gravam só em pastas temporárias próprias.
+Os testes usam as portas 4560 a 4565 em `127.0.0.1` e gravam só em pastas temporárias próprias.
 
 ## Antes de abrir o PR
 
@@ -43,7 +43,7 @@ python3 tools/conferir_site.py
 
 ## Mudar o protocolo
 
-Qualquer mudança nos bytes ou nas regras de [spec/zarpa-1.md](spec/zarpa-1.md) pede `zarpa/2`. A série 1.x só esclarece o texto ou acrescenta código de `ERRO`. Mudança na especificação leva junto os vetores em `spec/vetores/`.
+Qualquer mudança nos bytes ou nas regras de [spec/filehaul-1.md](spec/filehaul-1.md) pede `filehaul/2`. A série 1.x só esclarece o texto ou acrescenta código de `ERRO`. Mudança na especificação leva junto os vetores em `spec/vetores/`.
 
 ## Página e mídia
 

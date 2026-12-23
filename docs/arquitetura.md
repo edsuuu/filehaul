@@ -1,6 +1,6 @@
-# zarpa: arquitetura
+# filehaul: arquitetura
 
-Stack: Rust 1.97 (stable), um crate só (`zarpa`, biblioteca + binário), threads e E/S bloqueante da biblioteca padrão. Sem runtime assíncrono.
+Stack: Rust 1.97 (stable), um crate só (`filehaul`, biblioteca + binário), threads e E/S bloqueante da biblioteca padrão. Sem runtime assíncrono.
 
 Dependências, com versão exata no `Cargo.toml` e `Cargo.lock` versionado:
 
@@ -37,21 +37,21 @@ O domínio não toca rede nem disco. As bordas dependem do domínio, nunca o con
 
 Fora de `src/`:
 
-- `spec/zarpa-1.md` e `spec/vetores/*.json`: a especificação. Não cita Rust nem nomes de função.
+- `spec/filehaul-1.md` e `spec/vetores/*.json`: a especificação. Não cita Rust nem nomes de função.
 - `tests/*.rs`: um arquivo por assunto (`ponta_a_ponta`, `vetores`, `hostil`, `retomada`, `paralelo`, `cli`).
 - `bench/comparar.py`: comparação com `scp` e `rsync`, só biblioteca padrão do Python.
 
 ## Linha de comando
 
 ```
-zarpa receber DIR [--escutar IP:PORTA] [--anunciar HOST[:PORTA]] [--novo-bilhete]
+filehaul receber DIR [--escutar IP:PORTA] [--anunciar HOST[:PORTA]] [--novo-bilhete]
                   [--sobrescrever] [--max-tamanho N]
-zarpa enviar BILHETE|- ARQUIVO... [--conexoes N] [--limite TAXA] [--nome NOME] [--espera SEGUNDOS]
-zarpa raiz ARQUIVO
+filehaul enviar BILHETE|- ARQUIVO... [--conexoes N] [--limite TAXA] [--nome NOME] [--espera SEGUNDOS]
+filehaul raiz ARQUIVO
 ```
 
 - `receber` escuta em `0.0.0.0:4210` por padrão e imprime o bilhete com o IP da interface da rota padrão. `--anunciar` troca o endereço que vai no bilhete (porta redirecionada, nome de DNS).
-- Antes de escutar, `receber` confere que a pasta aceita hard link: cria e remove dois nomes `.zarpa-teste-<aleatório>`. Se não aceita (FAT, exFAT), sai com 1 sem imprimir o bilhete, e a mensagem aponta `--sobrescrever` ou outro destino. Com `--sobrescrever` a conferência não roda.
+- Antes de escutar, `receber` confere que a pasta aceita hard link: cria e remove dois nomes `.filehaul-teste-<aleatório>`. Se não aceita (FAT, exFAT), sai com 1 sem imprimir o bilhete, e a mensagem aponta `--sobrescrever` ou outro destino. Com `--sobrescrever` a conferência não roda.
 - `receber` fica no ar até Ctrl-C ou SIGTERM, atende um envio depois do outro e imprime no stdout uma linha `concluido` por arquivo. Não instala tratador de sinal: o processo morre com o sinal, o parcial fica e é conferido pelo conteúdo na volta.
 - `enviar` usa 4 conexões por padrão. `--limite` aceita `50M`, `1G`. `--espera` é quanto tempo sem progresso o emissor insiste antes de desistir (padrão 300 s). Progresso é bloco entregue ou já conferido no destino, `TENHO` ou `VIVO` recebido. A conta recomeça quando cai uma tentativa que progrediu.
 - `-` no lugar do bilhete lê o bilhete da primeira linha da entrada padrão. Como argumento, o bilhete fica visível em `ps` e no histórico do shell.
@@ -62,20 +62,20 @@ zarpa raiz ARQUIVO
 - Códigos de saída do `enviar`: 0 concluído (todos os arquivos); 1 erro de uso ou local; 2 rede desistiu (dá para retomar); 3 recusado pelo outro lado. O `receber` só sai sozinho com 1, quando não consegue começar.
 - Mensagens e ajuda em português.
 
-Identidade do receptor (chave, certificado e token) em `~/.config/zarpa/identidade`, modo 0600. `ZARPA_HOME` troca a pasta; os testes sempre usam uma temporária. O bilhete é o mesmo entre execuções até `--novo-bilhete`.
+Identidade do receptor (chave, certificado e token) em `~/.config/filehaul/identidade`, modo 0600. `FILEHAUL_HOME` troca a pasta; os testes sempre usam uma temporária. O bilhete é o mesmo entre execuções até `--novo-bilhete`.
 
-## Protocolo (resumo; a norma é `spec/zarpa-1.md`)
+## Protocolo (resumo; a norma é `spec/filehaul-1.md`)
 
 ### Canal
 
-- TCP, TLS 1.3 apenas, ALPN `zarpa/1`. A versão do protocolo é a do ALPN.
+- TCP, TLS 1.3 apenas, ALPN `filehaul/1`. A versão do protocolo é a do ALPN.
 - O receptor é o servidor TLS, com certificado autoassinado. O emissor não avalia nome, validade nem cadeia. Ele exige duas coisas: BLAKE3 do certificado em DER igual ao pino do bilhete, e a assinatura do handshake (CertificateVerify) válida para a chave desse certificado.
 - Sem certificado de cliente, sem 0-RTT, sem retomada de sessão TLS.
 - Troca de chaves híbrida pós-quântica (X25519MLKEM768) quando os dois lados suportam; é o padrão do `rustls` com `prefer-post-quantum`.
 
 ### Bilhete
 
-`zarpa1://<host>:<porta>/<pino: 64 hex><token: 32 hex>`
+`filehaul1://<host>:<porta>/<pino: 64 hex><token: 32 hex>`
 
 Pino: BLAKE3 (32 bytes) do certificado. Token: 16 bytes aleatórios do gerador do provedor criptográfico. IPv6 entre colchetes.
 
@@ -133,7 +133,7 @@ R→E VIVO*, CONCLUIDO
 
 Não existe diário nem arquivo de estado. O que está no disco é conferido pelo conteúdo.
 
-1. Ao receber `OFERTA`, com nome e limites conferidos, o receptor abre `<nome>.zarpa-parcial` e obtém a trava exclusiva. Com a trava na mão, se o parcial for maior que o tamanho ofertado, corta com `set_len(tamanho)`: sem isso a cauda de um envio antigo de mesmo nome sobraria no arquivo final, com a raiz conferida. Depois lê os blocos completos que o parcial contém e calcula o hash de cada um, em até quatro threads, enviando `VIVO` enquanto lê.
+1. Ao receber `OFERTA`, com nome e limites conferidos, o receptor abre `<nome>.filehaul-parcial` e obtém a trava exclusiva. Com a trava na mão, se o parcial for maior que o tamanho ofertado, corta com `set_len(tamanho)`: sem isso a cauda de um envio antigo de mesmo nome sobraria no arquivo final, com a raiz conferida. Depois lê os blocos completos que o parcial contém e calcula o hash de cada um, em até quatro threads, enviando `VIVO` enquanto lê.
 2. Devolve esses hashes em `TENHO`.
 3. O emissor lê a origem inteira de qualquer jeito (precisa de todos os `H_i` para a raiz) e só envia o bloco `i` se o receptor não o declarou ou declarou hash diferente.
 4. `FIM` leva a raiz. O receptor calcula a dele com os hashes que conferiu, compara, confere que o tamanho do arquivo é exatamente o ofertado, faz `fsync`, cria o nome final e responde `CONCLUIDO`.
@@ -148,11 +148,11 @@ Com `--sobrescrever`: se o parcial existe, vale o caminho do parcial. Se não ex
 
 O nome é entrada hostil. O receptor recusa (`ERRO` 2) se o nome:
 
-- está vazio ou passa de 241 bytes (os 255 do sistema de arquivos menos os 14 de `.zarpa-parcial`), ou não é UTF-8 válido;
+- está vazio ou passa de 238 bytes (os 255 do sistema de arquivos menos os 17 de `.filehaul-parcial`), ou não é UTF-8 válido;
 - contém `/`, `\`, NUL, caractere de controle (abaixo de U+0020, U+007F a U+009F) ou um de `: * ? " < > |`;
 - contém caractere que engana a leitura: U+061C, U+200B a U+200F, U+2028 a U+202E, U+2060 a U+2069, U+FEFF;
 - é `.` ou `..`, começa com `.`, ou termina com espaço ou ponto;
-- termina com `.zarpa-parcial`, sem diferenciar maiúsculas;
+- termina com `.filehaul-parcial`, sem diferenciar maiúsculas;
 - é nome reservado do Windows (`CON`, `PRN`, `AUX`, `NUL`, `COM1` a `COM9`, `LPT1` a `LPT9`, com ou sem extensão, sem diferenciar maiúsculas).
 
 O emissor manda só o último componente do caminho e aplica a mesma regra antes de conectar; `--nome` resolve o caso de a origem ter nome recusável.
@@ -215,7 +215,7 @@ Receptor
 
 - Opções: BLAKE3 real do arquivo, juntando subárvores com a API `hazmat` do crate; hash da lista de hashes de bloco.
 - Escolha: hash da lista.
-- Motivo: blocos chegam fora de ordem por conexões paralelas. Juntar subárvores exige uma API que as bibliotecas BLAKE3 de outras linguagens não oferecem. Custo: a raiz não bate com `b3sum`; por isso existe `zarpa raiz`.
+- Motivo: blocos chegam fora de ordem por conexões paralelas. Juntar subárvores exige uma API que as bibliotecas BLAKE3 de outras linguagens não oferecem. Custo: a raiz não bate com `b3sum`; por isso existe `filehaul raiz`.
 
 ### Nome final sem sobrescrever
 
@@ -285,11 +285,11 @@ Nenhum número desta seção vai para o README nem para o site. Lá só entram o
 Também conferido no protótipo:
 
 - Pino errado: o cliente aborta com erro do verificador.
-- `openssl s_client -tls1_2` recebe alerta 70 (versão de protocolo); com `-tls1_3 -alpn zarpa/1` fecha o handshake.
-- `sshd` sem privilégio em `127.0.0.1:4211`, com chaves temporárias, aceita `scp` e `rsync`. É assim que a comparação roda sem mexer no macOS:
+- `openssl s_client -tls1_2` recebe alerta 70 (versão de protocolo); com `-tls1_3 -alpn filehaul/1` fecha o handshake.
+- `sshd` sem privilégio em `127.0.0.1`, com chaves temporárias, aceita `scp` e `rsync`. É assim que a comparação roda sem mexer no macOS:
 
 ```
-/usr/sbin/sshd -D -e -f /dev/null -p 4217 -o ListenAddress=127.0.0.1 \
+/usr/sbin/sshd -D -e -f /dev/null -p 4567 -o ListenAddress=127.0.0.1 \
   -h $T/host -o AuthorizedKeysFile=$T/authorized_keys -o UsePAM=no -o StrictModes=no \
   -o PidFile=none -o PasswordAuthentication=no -o KbdInteractiveAuthentication=no \
   -o "Subsystem=sftp /usr/libexec/sftp-server"
@@ -307,7 +307,7 @@ Contra quem a v1 protege
 | Na rede, ativo | Passar-se pelo receptor, alterar dados | Pino do certificado e assinatura do handshake; AEAD do TLS |
 | Sem bilhete, alcança a porta | Gravar no destino, derrubar o receptor | Token em tempo constante; teto de conexões; prazo de 10 s até o `OLA`; antes do token só passa um quadro `OLA` de 16 bytes |
 | Emissor com bilhete, malicioso | Gravar fora do destino, sobrescrever, encher a memória | Regra de nome; `O_NOFOLLOW`; só arquivo regular; `hard_link` sem sobrescrever; parcial só com `nlink == 1`; até 2^20 blocos por oferta; `--max-tamanho` |
-| Outro usuário na máquina do emissor | Copiar o bilhete de `ps` ou do histórico do shell | `zarpa enviar -` lê o bilhete da entrada padrão; `--novo-bilhete` invalida o anterior |
+| Outro usuário na máquina do emissor | Copiar o bilhete de `ps` ou do histórico do shell | `filehaul enviar -` lê o bilhete da entrada padrão; `--novo-bilhete` invalida o anterior |
 | Receptor malicioso | Obter mais que o arquivo oferecido | O emissor só lê o arquivo que a pessoa indicou; mentir em `TENHO` só faz o receptor receber menos |
 
 Fora do modelo: máquina comprometida, análise de tráfego (tamanho e horário), inundação de rede, atacante local com escrita no diretório de destino, vazamento do bilhete (quem tem o bilhete grava arquivos novos até `--novo-bilhete`).
@@ -346,14 +346,14 @@ Regras para quem implementa
 
 ## Direção visual
 
-O produto é uma linha de comando; a tela é o terminal e a página em `site/`. Identidade: bandeiras de sinalização náutica, em marinho, amarelo e branco neutro (pedido do dono em `programa/OBJETIVO.md`, que substituiu o laranja da primeira versão desta seção). O estado de uma transferência é uma bandeira do Código Internacional de Sinais:
+O produto é uma linha de comando; a tela é o terminal e a página em `site/`. Identidade: transporte de carga, em marinho, amarelo e branco neutro (pedido do dono). A página é a guia de remessa do próprio arquivo, com conteúdo, peso, volumes de 4 MiB e lacre. O estado da transferência é um carimbo:
 
-| Bandeira | Sinal | Na transferência |
-|---|---|---|
-| P | A embarcação vai partir | Enviando |
-| X | Suspendam a manobra | Interrompido |
-| K | Quero falar com você | Retomando |
-| Q | Minha embarcação está sã | Conferido |
+| Carimbo | A guia |
+|---|---|
+| Enviando | A primeira parte enche de volumes amarelos |
+| Interrompido | A segunda parte se solta no picote |
+| Retomando | As partes se juntam e a segunda enche |
+| Conferido | O lacre, desenhado a partir da raiz, aparece inteiro |
 
 Terminal
 

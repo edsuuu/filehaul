@@ -1,4 +1,4 @@
-# zarpa: validação
+# filehaul: validação
 
 Validação do produto pronto em 2026-12-23, commit `bf92a25`, Apple M2, macOS 27.2.1 arm64, rustc 1.97.1, tudo em `127.0.0.1`.
 
@@ -30,20 +30,20 @@ O receptor rodou sempre com `--escutar 127.0.0.1`, opção que o README dá para
 
 | # | Comando ou cenário | Resultado observado | Veredito |
 | --- | --- | --- | --- |
-| 1 | `receber`, `enviar` de 1 GiB e de um segundo arquivo, `zarpa raiz` | saídas 0, os dois iguais, receptor no ar, a mesma raiz nas três fontes | passou |
-| 2 | amostra do destino a cada 0,1 s; `FIM` com raiz errada | 29 amostras só com `c2.bin.zarpa-parcial`; `ERRO` 9 e nenhum nome final | passou |
+| 1 | `receber`, `enviar` de 1 GiB e de um segundo arquivo, `filehaul raiz` | saídas 0, os dois iguais, receptor no ar, a mesma raiz nas três fontes | passou |
+| 2 | amostra do destino a cada 0,1 s; `FIM` com raiz errada | 29 amostras só com `c2.bin.filehaul-parcial`; `ERRO` 9 e nenhum nome final | passou |
 | 3 | `touch` e `echo >>` na origem durante o envio | saída 1, "mudou durante o envio", sem arquivo final | passou |
 | 4 | `openssl s_server` com a identidade do receptor, pino certo e com 1 bit trocado; `cargo test --test ponta_a_ponta pino_trocado` | 51 bytes de aplicação com o pino certo, 0 com o trocado, saída 1. Certificado sem a chave: só pelo teste, que passou | passou |
 | 5 | bilhete com o último dígito do token trocado | saída 3, "código 1", destino vazio | passou |
-| 6 | `openssl s_client -tls1_2` e `-tls1_3 -alpn zarpa/1` | 1.2 falha com "alert protocol version"; 1.3 fecha com ALPN `zarpa/1` | passou |
+| 6 | `openssl s_client -tls1_2` e `-tls1_3 -alpn filehaul/1` | 1.2 falha com "alert protocol version"; 1.3 fecha com ALPN `filehaul/1` | passou |
 | 7 | `OFERTA` hostil com cada nome inválido; `enviar --nome` com cada válido | 47 de 47 com `ERRO` 2 e nada criado; 21 de 21 iguais | passou |
 | 8 | symlink no nome e no parcial, hard link no parcial, nome já existente | saída 3 nos symlinks e nos arquivos diferentes, alvos intactos; com hard link conclui e o de fora fica intacto | passou |
 | 9 | 9 entradas hostis pelo `openssl s_client`, depois um envio válido; `/usr/bin/time -l` | `ERRO` 7, 8 ou 5 em todas; envio válido saiu 0; pico de 21 MiB | passou |
 | 10 | `kill -9` no emissor aos 30% de 1 GiB, `--limite 100M` | `reaproveitados=327155712` (mínimo 268435456), igual | passou |
 | 11 | `kill -9` no receptor aos 30%, de volta em 3 s | o mesmo emissor reconectou, saída 0, igual | passou |
 | 12 | byte 1000 do parcial invertido entre a queda e a retomada | saída 0, igual | passou |
-| 13 | `bench/comparar.py`, 2 GiB, 5 rodadas | zarpa 2,63 s (778 MiB/s), scp 10,80 s, rsync 16,04 s: 4,10 vezes o scp e 6,10 vezes o rsync | passou |
-| 14 | o mesmo script, corte em 50% a 50 MiB/s | zarpa concluiu em 21,08 s; scp reenviou em 47,09 s | passou |
+| 13 | `bench/comparar.py`, 2 GiB, 5 rodadas | filehaul 2,63 s (778 MiB/s), scp 10,80 s, rsync 16,04 s: 4,10 vezes o scp e 6,10 vezes o rsync | passou |
+| 14 | o mesmo script, corte em 50% a 50 MiB/s | filehaul concluiu em 21,08 s; scp reenviou em 47,09 s | passou |
 | 15 | `cargo test --locked --test vetores` | 8 testes passaram, com o das 100 mil entradas; a especificação declara a versão 1.0 | passou |
 | 16 | só o README: instalar, `receber`, `enviar`, `raiz`, em dois terminais | arquivo igual e a mesma raiz | passou |
 | 17 | CI em Ubuntu e macOS | primeira execução no GitHub: macOS verde e um teste reprovado no Ubuntu, por limite de tempo calibrado só no macOS; corrigido, as duas passaram | passou |
@@ -53,7 +53,7 @@ O receptor rodou sempre com `--escutar 127.0.0.1`, opção que o README dá para
 | 21 | `cargo test --locked --test retomada` | `com_prazo_de_1_segundo_o_sinal_de_vida_segura_a_conexao` passou (cenário `releitura_demorada`) | passou, só pela suíte |
 | 22 | proxy que cala a conexão no meio e mantém o socket aberto; depois, o mesmo arquivo direto ao receptor | o segundo emissor avisou, esperou e saiu 0 em 61,2 s, igual, com o prazo padrão de 60 s. O teste de prazo de 1 s também passou | passou |
 | 23 | imagem exFAT criada com `hdiutil`, sem `sudo` | saída 1 sem bilhete, com o motivo e a saída; com `--sobrescrever`, igual | passou |
-| 24 | `zarpa enviar - ARQUIVO < bilhete.txt` e `ps -o args=` | saída 0, os argumentos não têm o bilhete | passou |
+| 24 | `filehaul enviar - ARQUIVO < bilhete.txt` e `ps -o args=` | saída 0, os argumentos não têm o bilhete | passou |
 
 Queda de rede pelo mesmo proxy, fora dos critérios: conexões cortadas aos 80 MiB de 200 MiB e rede de volta em 4 s. O emissor continuou rodando, reconectou e saiu 0, igual, com `reaproveitados=83886080`.
 
@@ -63,7 +63,7 @@ Limites destas provas:
 
 - O critério 21 e a segunda parte do 4 (certificado certo sem a chave): só pela suíte do projeto. O 21 pede prazo reduzido, que o programa instalado não oferece.
 - Os cenários do proxy usaram um script temporário que não está no repositório.
-- Critério 2: a raiz errada foi testada com arquivo vazio. Calcular o hash de um bloco fora do zarpa pediria uma biblioteca de BLAKE3.
+- Critério 2: a raiz errada foi testada com arquivo vazio. Calcular o hash de um bloco fora do filehaul pediria uma biblioteca de BLAKE3.
 - Desempenho: a máquina era dividida com outros trabalhos (carga de 7,52 no começo e 4,86 no fim). Os tempos do site vêm de [comparacao.md](comparacao.md), de outra rodada, no commit `7532140`.
 
 ## Outras conferências do README

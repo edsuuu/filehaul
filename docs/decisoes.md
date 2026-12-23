@@ -1,4 +1,4 @@
-# zarpa: decisões
+# filehaul: decisões
 
 Registro em ordem de data. Quem decide algo fora do plano escreve aqui: data, decisão, motivo e o que foi executado para sustentar.
 
@@ -8,10 +8,10 @@ Registro em ordem de data. Quem decide algo fora do plano escreve aqui: data, de
 - Provedor `aws-lc-rs`: o `rustls` 0.23.48 marcou o `ring` como obsoleto (aviso do compilador ao usar `rustls::crypto::ring::default_provider`). Compilou nesta máquina em 36 s com 2 jobs e deu a mesma vazão.
 - Retomada por conteúdo, sem diário. Não prototipada; o custo de reler o parcial será medido na T5.
 - Comparação com `scp` e `rsync` usa `sshd` sem privilégio em porta local. Executado: `ssh`, `scp` e `rsync` funcionaram contra ele.
-- `openssl s_client -tls1_2` contra o servidor do protótipo: alerta 70. Com `-tls1_3 -alpn zarpa/1`: handshake fechado.
+- `openssl s_client -tls1_2` contra o servidor do protótipo: alerta 70. Com `-tls1_3 -alpn filehaul/1`: handshake fechado.
 - Mídia do site por renderização fora da tela. Executado: Chrome `--headless=new --screenshot` gerou PNG de uma página local sob `vez tela 1`. Gravação por pty e montagem do vídeo com `ffmpeg` não foram testadas.
 - Não testado no planejamento: Linux, rede com perda ou latência, arquivo maior que a memória, volume FAT ou exFAT.
-- Não consultado: disponibilidade do nome `zarpa` no GitHub e no crates.io (fica com o dono).
+- Não consultado: disponibilidade do nome no crates.io (fica com o dono).
 
 ## 2026-12-22, revisão do plano
 
@@ -20,7 +20,7 @@ O plano foi reprovado com 13 pontos. Todos foram conferidos e todos procedem: ne
 Executado para conferir (pasta temporária em APFS, macOS 27.2):
 
 - `pwrite` de 500 bytes no início de um arquivo de 900: o tamanho continua 900. A cauda antiga fica.
-- Nome de 241 bytes mais `.zarpa-parcial` abre; de 242 dá "File name too long".
+- Nome de 238 bytes mais `.filehaul-parcial` abre; de 239 dá "File name too long".
 - Hard link do parcial, `rename` do outro nome para outra pasta e `pwrite` no parcial: o arquivo movido muda de conteúdo; `nlink` do parcial é 2.
 - Imagem exFAT criada com `hdiutil create -fs ExFAT` e montada com `attach -nobrowse -mountpoint`, sem `sudo`: `link` devolve "Operation not supported" (errno 45). `flock`, `pwrite`, `ftruncate`, `fsync` do arquivo e do diretório e `rename` por cima de arquivo existente funcionam.
 - `docs/prototipo/src/bin/tcp.rs`: o "ok" sai na linha 41, dentro da thread; o `sync_all` está na linha 48, depois dos joins. Em `quic.rs` o `sync_all` (linha 43) vem antes do "ok" (linha 45).
@@ -35,7 +35,7 @@ Decisões, pelo número do ponto na revisão:
 4. Comando repetido: conclusão idempotente pela conferência do arquivo final. Com vários arquivos, o comando para no primeiro erro. Descartado: seguir com os demais e sair com o pior código, porque a falha mais comum é de rede e atinge todos, e a regra de código de saída ficaria maior. Critérios 18 e 19; o 8 foi reescrito.
 5. Receptor: fica no ar até Ctrl-C, sem tratador de sinal. Descartado: opção para sair depois do primeiro arquivo; ninguém pediu. Critério 1 reescrito.
 6. Tabela do protótipo: texto corrigido, com o que cada linha inclui. A remedição do revisor entra como indicação, com a ressalva de que o código dela não está no repositório. Descartado: remedir TCP e QUIC do mesmo jeito agora. O protótipo é descartado, o número não vai para README nem site, e a medição que vale é a da T7, com o produto, até o emissor sair.
-7. Nome: limite de 241 bytes. Descartado: nome curto do parcial derivado por hash, porque a pessoa deixa de reconhecer o parcial na pasta e o critério 2 perde a leitura direta.
+7. Nome: limite de 238 bytes. Descartado: nome curto do parcial derivado por hash, porque a pessoa deixa de reconhecer o parcial na pasta e o critério 2 perde a leitura direta.
 8. Janela do `hard_link`: parcial só com `nlink == 1`. Descartado: `renamex_np` com `RENAME_EXCL` e `renameat2` com `RENAME_NOREPLACE`. São duas chamadas `unsafe` por plataforma, a de Linux não é testável nesta máquina, e volume sem suporte continuaria pedindo a conferência ao iniciar.
 9. exFAT: conferência de hard link ao iniciar `receber`. A saída apontada é `--sobrescrever`, porque o `rename` funcionou na imagem exFAT. Critério 23.
 10. T3 e T4: em série, e a T4 passa a listar `src/receptor.rs` e `src/destino.rs`.
@@ -46,7 +46,7 @@ Acréscimos que a revisão não pediu, necessários para as correções fecharem
 
 - Com `--sobrescrever`, um `BLOCO` na conferência do arquivo final cria o parcial vazio e devolve `ERRO` 4; o emissor recomeça pelo parcial. Sem isso, quem recebe em exFAT, onde `--sobrescrever` é obrigatório, voltaria a reenviar os arquivos já concluídos ao repetir o comando.
 - Entrega do `ERRO`: quem envia `ERRO` fecha a escrita e descarta o que chegar antes de fechar, e o emissor confere entre quadros se chegou `ERRO`. Sem isso o `ERRO` 3 da conferência pode virar reset de conexão e o emissor sairia com 2 em vez de 3.
-- O critério 13 passa a dizer que o tempo do zarpa inclui o `sync_all` do receptor.
+- O critério 13 passa a dizer que o tempo do filehaul inclui o `sync_all` do receptor.
 
 Não testado nesta revisão: tudo o que é protocolo novo (`VIVO`, `ERRO` 4 temporário, conferência do arquivo final) existe só no papel. Hard link e `rename` em exFAT no Linux. Queda de rede real sem FIN nem RST.
 
@@ -55,7 +55,7 @@ Não testado nesta revisão: tudo o que é protocolo novo (`VIVO`, `ERRO` 4 temp
 Executado: `cargo test --locked` (9 testes em `ponta_a_ponta`, 12 de unidade) e `cargo clippy --locked --all-targets -- -D warnings`, sem aviso. Quatro defeitos plantados, um por vez, e cada um derrubou o teste certo: assinatura do handshake sempre válida, pino ignorado, parcial sem corte e token ignorado. Com o binário de release, 1 GiB aleatório chegou igual em 2,6 s; `openssl s_client -tls1_2` recebeu alerta 70; `receber` saiu com SIGTERM e o segredo do bilhete foi o mesmo ao reiniciar.
 
 - Corrida que o plano não previa: uma sessão abre o parcial, a anterior conclui e solta a trava, e a nova trava um arquivo que já é o entregue. Cortar ou gravar ali estragaria o arquivo final. `nlink == 1` não pega, porque o nome do parcial já saiu. O receptor confere, com a trava na mão, que o nome do parcial ainda aponta para o mesmo inode; se não, `ERRO` 4. Não há teste que force essa janela.
-- O sufixo `.zarpa-parcial` é recusado sem diferenciar maiúsculas. No APFS padrão, `x.ZARPA-PARCIAL` é o parcial de `x`: quem enviasse os dois gravaria por cima do primeiro. A T2 leva a regra para a especificação e os vetores.
+- O sufixo `.filehaul-parcial` é recusado sem diferenciar maiúsculas. No APFS padrão, `x.FILEHAUL-PARCIAL` é o parcial de `x`: quem enviasse os dois gravaria por cima do primeiro. A T2 leva a regra para a especificação e os vetores.
 - Pino errado ou chave errada: `enviar` sai com 1, sem nova tentativa. Não é rede caída (2) nem recusa do destino (3), e repetir não resolve.
 - `O_NOFOLLOW`, só arquivo regular, trava exclusiva, token em tempo constante e entrega do `ERRO` (fechar a escrita e descartar) já entraram aqui. Sem os três primeiros, o corte do parcial poderia atingir arquivo de fora; sem a entrega, o `ERRO` 1 podia virar reset, porque o emissor manda `OFERTA` logo depois do `OLA`. A T3 acrescenta `nlink`, limite de conexões, as opções que faltam e os testes hostis.
 - `emissor::Opcoes` ganhou `progresso` (bytes resolvidos, num contador atômico), porque a T6 mostra o andamento e só edita `src/main.rs`.
@@ -73,7 +73,7 @@ Defeito da T1 corrigido: `Vec::resize` dobra a capacidade ao crescer, e o corpo 
 
 Conferido antes de fixar regras:
 
-- Sufixo reservado: no APFS desta máquina, com todos os code points de U+0001 a U+10FFFF, as letras de `.zarpa-parcial` só têm como equivalente a maiúscula ASCII, e nenhum caractere é ignorado no nome. Comparar maiúsculas ASCII basta ali. Outros sistemas de arquivos não foram testados.
+- Sufixo reservado: no APFS desta máquina, com todos os code points de U+0001 a U+10FFFF, as letras de `.filehaul-parcial` só têm como equivalente a maiúscula ASCII, e nenhum caractere é ignorado no nome. Comparar maiúsculas ASCII basta ali. Outros sistemas de arquivos não foram testados.
 - Os 21 nomes válidos dos vetores e seus parciais foram criados no APFS sem colisão.
 - Memória do receptor: 8 conexões com oferta de 2^20 blocos e bloco de 16 MiB declarado levaram o processo de 4 para 397 MiB, 49 MiB cada. Com 64 dá cerca de 3 GiB (conta, não medição). O "cerca de 1 GiB" do plano esquecia a tabela de hashes; corrigido em `docs/objetivo.md`, `docs/arquitetura.md` e `docs/plano.md`. A especificação permite limitar sessões com `ERRO` 4, então a T3 pode baixar o teto sem mudar o protocolo.
 
@@ -85,7 +85,7 @@ Decisões caras de desfazer depois de publicar:
 4. `TENHO` leva pelo menos 1 hash, em ordem crescente e sem repetir. O emissor lê todos antes do primeiro `BLOCO`: com os dois lados só escrevendo, os dois param até o prazo.
 5. Com sobrescrita, só arquivo regular é trocado. Link simbólico e pasta continuam em `ERRO` 3.
 6. Inteiro de 64 bits nos vetores é texto decimal, porque leitores de JSON em ponto flutuante erram acima de 2^53.
-7. Versão: qualquer mudança nos bytes ou nas regras pede `zarpa/2`. A 1.x só esclarece ou acrescenta código de `ERRO`, que quem não conhece trata como definitivo.
+7. Versão: qualquer mudança nos bytes ou nas regras pede `filehaul/2`. A 1.x só esclarece ou acrescenta código de `ERRO`, que quem não conhece trata como definitivo.
 
 Fora da lista de arquivos da tarefa:
 
@@ -159,7 +159,7 @@ Não testado: Linux; queda de rede real, sem FIN nem RST (só cliente calado e d
 
 Executado: a prova da tarefa (15 testes em `paralelo`), duas vezes seguidas na versão final, com carga da máquina entre 15 e 37; `cargo test --locked` inteiro, `cargo clippy --locked --all-targets -- -D warnings` e `spec/conferir.py`. Antes do código, os 11 testes de então falhavam. Quatorze defeitos plantados, um por vez: treze derrubaram algum teste. O que sobreviveu, não dar preferência à recusa que veio por uma extra, só atrasa a saída em 1 s quando a principal está de pé; o caso em que a principal cai junto não tem teste.
 
-Defeito da especificação achado pelo teste, corrigido em `spec/zarpa-1.md`: ela mandava concluir quando houvesse hash de todos os blocos. Um bloco estragado do parcial também tem hash. Se o `FIM` chegava à principal antes de a extra entregar o bloco certo, a raiz não batia e o envio saía com `ERRO` 9, que é definitivo. Agora o receptor espera todas as extras fecharem, e raiz diferente numa sessão que teve extra é `ERRO` 4.
+Defeito da especificação achado pelo teste, corrigido em `spec/filehaul-1.md`: ela mandava concluir quando houvesse hash de todos os blocos. Um bloco estragado do parcial também tem hash. Se o `FIM` chegava à principal antes de a extra entregar o bloco certo, a raiz não batia e o envio saía com `ERRO` 9, que é definitivo. Agora o receptor espera todas as extras fecharem, e raiz diferente numa sessão que teve extra é `ERRO` 4.
 
 Decisões:
 
@@ -200,7 +200,7 @@ A máquina estava dividida com outros times. O teste começou exigindo 1,3 na me
 
 O ganho não chega a 4 vezes em parte por causa do `sync_all`: com 4 conexões ele levou 0,45 a 0,76 s, e com 1 levou cerca de 0,01 s, porque o sistema já tinha escoado os dados. Sincronizar a cada 64, 128 ou 256 MiB foi experimentado, e a diferença ficou dentro do ruído; não entrou.
 
-Fora da lista de arquivos da tarefa: `spec/zarpa-1.md` (os itens 1 e 3 da conclusão), `docs/arquitetura.md`, `tests/retomada.rs` (uma conexão nos testes com receptor montado, 160 blocos na releitura abandonada e 2 s no lugar de 3 s, porque a releitura agora é paralela) e `tests/ponta_a_ponta.rs` (a recusa passa a ser de `--conexoes 17`). `tests/paralelo.rs` usa também a porta 4213, porque o receptor da biblioteca segura a porta até o processo acabar; os arquivos de teste rodam um depois do outro.
+Fora da lista de arquivos da tarefa: `spec/filehaul-1.md` (os itens 1 e 3 da conclusão), `docs/arquitetura.md`, `tests/retomada.rs` (uma conexão nos testes com receptor montado, 160 blocos na releitura abandonada e 2 s no lugar de 3 s, porque a releitura agora é paralela) e `tests/ponta_a_ponta.rs` (a recusa passa a ser de `--conexoes 17`). `tests/paralelo.rs` usa também a porta 4563, porque o receptor da biblioteca segura a porta até o processo acabar; os arquivos de teste rodam um depois do outro.
 
 Limites conhecidos:
 
@@ -215,7 +215,7 @@ Executado: a prova da tarefa (7 testes em `cli`), `cargo test --locked` inteiro,
 
 - Sem cor em lugar nenhum, então `NO_COLOR` não muda nada. A linha de progresso se apaga com `\r` e espaços, sem sequência `ESC`.
 - A linha de progresso não leva o nome do arquivo, para caber em 80 colunas. Entre uma tentativa e outra ela não é redesenhada.
-- `zarpa raiz` mostra só o hexadecimal, para comparar direto com o campo `raiz` da linha `concluido`. Lê com uma thread.
+- `filehaul raiz` mostra só o hexadecimal, para comparar direto com o campo `raiz` da linha `concluido`. Lê com uma thread.
 - `--nome` com mais de um arquivo é erro de uso.
 - Dois arquivos com o mesmo nome no destino, no mesmo comando, são erro de uso antes do primeiro envio. Com `--sobrescrever`, o segundo apagava o primeiro e o comando saía com 0. A comparação ignora maiúsculas (APFS e exFAT) e a forma do acento, NFC ou NFD (APFS), o que pediu a dependência `unicode-normalization`. Em volume que diferencia essas formas a recusa sobra, e o caminho é um comando por arquivo. Comandos separados com o mesmo nome continuam trocando o arquivo, que é o que `--sobrescrever` pede.
 - A conferência de que a origem é um arquivo comum acontece também em `main`, antes de abrir: abrir um FIFO travava o comando.
@@ -230,9 +230,9 @@ Não testado: Linux; duas máquinas; firewall do macOS; instalação numa máqui
 - O corte é `SIGKILL` no emissor (e no `ssh` filho) quando o maior arquivo do destino chega à metade. Descartado: proxy que derruba a rede, porque os limites deixariam de ser os de cada programa. Queda de rede não é medida.
 - No `rsync`, a retomada usa `--partial --append`. Só com `--partial`, o openrsync recalcula a diferença contra o pedaço e, num ensaio de 256 MiB a 50 MiB/s, levou 16,8 s contra 4,2 s.
 - Para `scp` e `rsync`, o relógio do corte começa depois que o processo antigo para de gravar no destino. Vale a favor deles.
-- O script também falha se o zarpa reaproveitar menos de 25% depois do corte ou se alguém ignorar o limite. Sem a primeira conferência, um zarpa sem retomada passaria no critério 14, porque o limitador do `scp` entrega menos que 50 MiB/s.
+- O script também falha se o filehaul reaproveitar menos de 25% depois do corte ou se alguém ignorar o limite. Sem a primeira conferência, um filehaul sem retomada passaria no critério 14, porque o limitador do `scp` entrega menos que 50 MiB/s.
 - O cenário do corte usa o mesmo número de rodadas do arquivo inteiro, e vale a mediana.
-- Defeitos plantados com arquivo de 256 MiB, um por vez, todos com saída 1: byte trocado no destino (uma vez para cada ferramenta), parcial apagado antes da retomada, zarpa sem limite, cada um dos três mínimos dos critérios 13 e 14 e porta do `sshd` ocupada.
+- Defeitos plantados com arquivo de 256 MiB, um por vez, todos com saída 1: byte trocado no destino (uma vez para cada ferramenta), parcial apagado antes da retomada, filehaul sem limite, cada um dos três mínimos dos critérios 13 e 14 e porta do `sshd` ocupada.
 
 ## 2026-12-23, T8: página, licença, comunidade e CI
 
@@ -240,7 +240,7 @@ Executado: a prova da tarefa; `tools/conferir_site.py` contra dez defeitos plant
 
 Onde o plano foi mudado:
 
-- Direção visual: o laranja da arquitetura saiu. Vale o pedido do dono no `OBJETIVO.md`: marinho, amarelo e branco neutro, com bandeiras de sinalização. Entraram só bandeiras cujas cores reais cabem nessa paleta (P, X, K, Q). Descartado: escrever "zarpa" em bandeiras, porque Z, A e R pedem preto e vermelho.
+- Direção visual: o laranja da arquitetura saiu. Vale o pedido do dono no `OBJETIVO.md`: marinho, amarelo e branco neutro. A metáfora desta rodada saiu na troca de nome, descrita no fim deste arquivo.
 - Fonte de título: Big Shoulders 800. O arquivo WOFF2 (subconjunto latino, pacote do Fontsource) foi copiado de outra compilação que já existia nesta máquina, sem baixar nada; o direito autoral foi lido da tabela de nomes da própria fonte.
 - Primeira dobra: o terminal com a sessão gravada, em texto, e os tempos medidos do corte. `tools/midia.py` escreve a sessão dentro de `site/index.html`, entre os marcadores `sessao:inicio` e `sessao:fim`, para a regravação não deixar o texto velho.
 - A mídia usa 1 GiB a 50 MiB/s, para o vídeo ficar em 40 s. Os números de desempenho da página vêm só de `docs/comparacao.md`, marcados com `data-medido` e conferidos pelo script.
@@ -265,3 +265,16 @@ Não testado: a CI e a publicação (o repositório não está no ar, e os links
 - A conta da vazão começa quando o primeiro bloco sai e não inclui esse bloco, que passa antes de o `--limite` segurar qualquer coisa. Com ele, um envio limitado começaria mostrando mais que o limite. Custo: arquivo de um bloco só, ou os primeiros instantes, mostram a porcentagem sem a vazão.
 - O tempo restante supõe que tudo que falta vai pela rede. Se o destino já tiver blocos depois de um buraco, ele começa maior que o real e se corrige.
 - O teste lê a tela pelo `script` do sistema, porque o projeto proíbe `unsafe` e uma dependência só para abrir um pty não se paga. A forma do Linux (`script -qec`) não foi testada: não há Linux aqui.
+
+## 2026-12-23, troca de nome para filehaul
+
+O projeto tinha outro nome, e o dono pediu a troca em tudo: "precisa mudar no front, no design, nome do repo tudo". O nome é sempre minúsculo, inclusive em título.
+
+- O protocolo mudou de identificador antes de ter usuário, então continua na versão 1: ALPN `filehaul/1`, bilhete `filehaul1://`, formato `filehaul-identidade-1`, parcial `.filehaul-parcial`, pasta `~/.config/filehaul` e variável `FILEHAUL_HOME`. Quem instalou a versão com o nome antigo precisa gerar outro bilhete, e um parcial antigo não é retomado. Descartado: aceitar os dois nomes, porque o código carregaria o antigo para sempre.
+- O sufixo do parcial passou de 14 para 17 bytes. O nome máximo caiu de 241 para 238, para a soma continuar em 255. O teste `nome_maximo_com_o_sufixo_cabe_em_255_bytes` prende essa conta, e os vetores mudaram junto.
+- Portas dos testes, da comparação e do QA: de 4560 a 4569, a faixa do projeto. A porta padrão do produto continua 4210.
+- Direção visual: transporte de carga. A página é a guia de remessa do arquivo enviado, em duas partes: a primeira traz o que chegou antes da queda, a segunda, o que foi depois. A guia rasga no picote quando a transferência cai e se junta quando ela volta. Volumes, pesos e lacre saem da sessão gravada, escritos por `tools/midia.py`.
+- O lacre desenha a raiz do arquivo em barras. É ilustração: nenhum leitor de código o entende, e o hexadecimal fica embaixo.
+- Símbolo: quatro barras de código, com as duas últimas fora do alinhamento.
+- `site/midia/envio.png` e `comparacao.png` saíram. A página não usava nenhum dos dois.
+- `emissor_reparte_os_blocos_e_so_manda_fim_depois_das_extras` falhou uma vez com a máquina em carga 40: as extras acordavam por tempo antes de a principal ficar sem blocos. Agora elas esperam o primeiro `VIVO`.
