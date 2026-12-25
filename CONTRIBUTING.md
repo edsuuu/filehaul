@@ -47,11 +47,22 @@ Qualquer mudança nos bytes ou nas regras de [spec/filehaul-1.md](spec/filehaul-
 
 ## Página e mídia
 
-`site/` é HTML e CSS sem build. Números de desempenho vêm só de `docs/comparacao.md`. Para regravar o vídeo e os prints (macOS, com Google Chrome e `ffmpeg`):
+`site/` é HTML, CSS e JavaScript sem build, e `docs/design-system.html` mostra cada componente. Números de desempenho vêm só de `docs/comparacao.md`. Para regravar o vídeo e os prints (macOS, com Google Chrome e `ffmpeg`):
 
 ```sh
 cargo build --release --locked
 python3 tools/midia.py
+```
+
+Para só reescrever a guia da página a partir da gravação que já existe, `python3 tools/midia.py --indice`.
+
+Mudou a página ou o design system? O teste de tela pede Node 22 ou mais novo:
+
+```sh
+cd qa
+npm ci
+npx playwright install
+npm test
 ```
 
 ## Licença

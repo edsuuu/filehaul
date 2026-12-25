@@ -278,3 +278,20 @@ O projeto tinha outro nome, e o dono pediu a troca em tudo: "precisa mudar no fr
 - Símbolo: quatro barras de código, com as duas últimas fora do alinhamento.
 - `site/midia/envio.png` e `comparacao.png` saíram. A página não usava nenhum dos dois.
 - `emissor_reparte_os_blocos_e_so_manda_fim_depois_das_extras` falhou uma vez com a máquina em carga 40: as extras acordavam por tempo antes de a principal ficar sem blocos. Agora elas esperam o primeiro `VIVO`.
+
+## 2026-12-25, a guia vira a página
+
+O dono pediu que cada projeto tenha um design próprio, e não o mesmo com outra cor. A primeira dobra daqui era título à esquerda, parágrafo à direita e uma faixa de bloquinhos, igual à de outro projeto.
+
+- A guia de remessa ocupa a dobra, com o título dentro. O parágrafo solto, a grade de volumes e o bloco de terminal saíram. O terminal virou o canhoto, com o comando e um botão de copiar; a sessão inteira, em texto, foi para a seção do vídeo.
+- As viagens são dois traços na escala do peso total, e a segunda começa onde a primeira caiu. A posição (`--cut`) sai da gravação, como os pesos e o lacre.
+- O índice do alto são os números dos campos, e cada seção leva o número do campo que explica: 1 remetente, uso; 2 destinatário, defesas; 3 conteúdo, retomada; 4 peso, tempos; 5 viagens, vídeo. Por isso as seções mudaram de ordem. Descartado: manter a ordem antiga, porque os números apareceriam como 4, 1, 3, 5, 2. No celular o índice mostra só os números, e o nome fica para o leitor de tela.
+- O fundo da página é o amarelo, alternado com faixa marinho e seção clara. A folha é clara nos dois temas, porque é papel.
+- O título da guia tem 56 px e os das seções, 48. A etiqueta Para / De passa deles, porque é letra de caixa.
+- O carimbo só cai no fim. Antes, o lugar dele, o do lacre e o caminho que falta ficam tracejados.
+- A guia não rasga mais na queda: quem mostra a queda é o X. O picote separa só o canhoto.
+- A faixa da seção "Só vai o que falta" trocou os 32 quadrinhos por trechos contínuos, na mesma proporção.
+- O vídeo e os três prints do terminal são os de antes e ainda mostram os volumes em grade: regravar o vídeo ficou fora do pedido. `tools/midia.py --indice` reescreve a página a partir do `demo.cast`, sem rodar o programa.
+- `site/estilo.css`, `site/fontes/` e `site/midia/` passaram a `style.css`, `fonts/` e `media/`, com classes, tokens e JavaScript em inglês. As âncoras continuam em português, porque são endereço. As ferramentas em Python e os nomes de pasta em `docs/` ficaram como estavam.
+- `@playwright/test` 1.66.1 entrou só em `qa/`, para o teste de tela que o dono pediu. A página continua sem dependência.
+- A faixa do comando declara o próprio destaque, amarelo. O anel de foco fica 2 px fora do botão e, com a tinta da folha, sumia no fundo escuro da faixa. Descartado: uma regra só para o Copiar, porque qualquer outro controle na faixa teria o mesmo defeito.

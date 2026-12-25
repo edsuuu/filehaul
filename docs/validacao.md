@@ -71,22 +71,27 @@ Feitas antes da troca de nome, todas como o README descreve: `enviar -` colando 
 
 ## Prints e vídeo
 
-Regravados com o binário de nome novo por `tools/midia.py`, que roda o programa num pty com 1 GiB de bytes aleatórios: [queda](../site/midia/queda.png), [retomada](../site/midia/retomada.png), [conferido](../site/midia/conferido.png), [recusa de nome hostil](../site/midia/recusa.png) e [vídeo de 40 s](../site/midia/demo.mp4). O texto é a saída real do programa; a faixa com nome e carimbo e os volumes são desenhados em volta.
+Regravados com o binário de nome novo por `tools/midia.py`, que roda o programa num pty com 1 GiB de bytes aleatórios: [queda](../site/media/queda.png), [retomada](../site/media/retomada.png), [conferido](../site/media/conferido.png), [recusa de nome hostil](../site/media/recusa.png) e [vídeo de 40 s](../site/media/demo.mp4). O texto é a saída real do programa; a faixa com nome e carimbo e os volumes são desenhados em volta.
 
 Os prints foram olhados um a um, e o vídeo por quadros a cada 3 s: só o nome novo, sem caminho nem usuário da máquina.
 
 ## Página
 
-Aberta num Chrome sem janela em 375, 768 e 1440 px, claro e escuro. Imagens em [evidencias/design](evidencias/design/).
+Refeita em 2026-12-25. A rodada final foi `npx playwright test --workers=1`, na pasta `qa/`, num Mac: 333 passaram e nenhum falhou, 111 em cada navegador (Chromium, Firefox e WebKit do Playwright 1.66.1). Imagens em [evidencias/design](evidencias/design/), olhadas uma a uma nas dobras de 320, 375, 768, 1440 e 1920 px.
 
-- Sem rolagem horizontal, inclusive durante a repetição da sessão, quando a guia rasga.
-- Contraste calculado no navegador para todos os textos da página, nas seis combinações: nenhum abaixo de 4,5:1.
-- Tab percorre a página com foco visível. O botão da sessão para pelo teclado.
-- Com movimento reduzido e sem JavaScript, a guia aparece completa e conferida.
+- Página e design system em 320, 375, 768, 1024, 1440 e 1920 px, claro e escuro, com e sem movimento, e em oito tamanhos entre eles. Sem rolagem lateral, texto cortado, partido ou sobreposto, controle coberto, imagem quebrada, erro no console, texto abaixo de AA nem traço abaixo de 3:1. Alvo de 24 px ou mais, e de 44 px até 767 px.
+- Os quatro estados da guia em oito larguras, com a guia sempre da mesma altura.
+- A sessão roda uma vez, pausa, continua, para quando a pessoa mexe na guia e repete pelo teclado.
+- Copiar o comando com a área de transferência liberada e negada; página sem JavaScript; movimento reduzido.
+- Tab em todos os controles da página e do design system, em 375 e 1440 px, claro e escuro: o anel de foco tem 3:1 ou mais sobre o que está pintado em volta. Antes da correção, os oito casos do Chromium falhavam no Copiar, com 1,14:1. No vídeo o teste só confere que o Tab chega.
+- Onze estragos plantados no CSS e uma imagem quebrada: a conferência acusa os doze.
+- Com `TEXT_FONT=Verdana`, no lugar da fonte do sistema: a suíte inteira nos três navegadores, 333 passaram e nenhum falhou. Há também um teste fixo com a letra 6% mais aberta.
+- Primeira dobra em cinza e em cinza invertido, a 480 px, ao lado das 17 dobras de 24/12: nenhuma tem o mesmo esqueleto. Quem comparou foi quem desenhou; a prova por outra pessoa ainda falta.
+- O job `page` da CI ainda não rodou: nada foi enviado ao GitHub.
 
 ## Não testado
 
-Linux fora da suíte que roda no CI, duas máquinas, rede com perda ou queda de Wi-Fi, firewall, `receber` escutando em todas as interfaces (o padrão), volume FAT, Rust 1.91, máquina sem Rust instalado, Safari, Firefox e leitor de tela.
+Linux fora da suíte que roda no CI, duas máquinas, rede com perda ou queda de Wi-Fi, firewall, `receber` escutando em todas as interfaces (o padrão), volume FAT, Rust 1.91, máquina sem Rust instalado, o Safari de verdade (só o WebKit do Playwright) e leitor de tela.
 
 ## Defeitos da rodada anterior e o que foi feito
 

@@ -2,6 +2,8 @@
 
 Sends a large file from one machine to another from the terminal, over TLS 1.3, with no SSH account on the destination and no third-party service. Integrity is checked per block and for the whole file, and an interrupted transfer resumes when you run the same command again.
 
+![Waybill of a 1 GiB file: the first trip stopped at 520 MiB and the second one carried the remaining 504 MiB](docs/evidencias/design/fold-light-1440.jpg)
+
 Program messages and the full documentation are in Portuguese: see [README.md](README.md).
 
 ## Install

@@ -4,194 +4,269 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>filehaul: design system</title>
-<link rel="stylesheet" href="../site/estilo.css">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../site/style.css">
 <style>
-  main > section { padding-top: var(--e7); padding-bottom: 0; }
-  main > section:last-child { padding-bottom: var(--e8); }
-  .capa { padding: var(--e6) var(--margem); }
-  .capa .marca { font-size: clamp(64px, 14vw, 180px); gap: 0.18em; }
-  .capa .simbolo { width: 0.9em; height: 0.9em; }
-  .capa p { margin: var(--e5) 0 0; }
-  .amostras { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: var(--e4); margin: 0 0 var(--e5);
-    padding: 0; list-style: none; font: 13px/1.4 var(--fonte-mono); }
-  .amostras span { display: block; height: 72px; margin-bottom: var(--e1); border: 1px solid var(--linha); background: var(--c); }
-  .temas { display: grid; gap: var(--e4); grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); }
-  .tema { padding: var(--e5); background: var(--fundo); color: var(--texto); border: 1px solid var(--linha); }
-  .fileira { display: flex; flex-wrap: wrap; align-items: center; gap: var(--e5); padding: var(--e5); }
-  .bloco { background: var(--papel); }
-  .uso { margin: var(--e4) 0 var(--e6); }
-  .demo { margin: 0 calc(var(--e4) * -1); padding: var(--e5) var(--e4); }
-  .demo .volumes { --colunas: 16; }
-  .espacos { display: flex; flex-wrap: wrap; align-items: end; gap: var(--e4); font: 13px/1.4 var(--fonte-mono); }
-  .espacos span { display: block; width: var(--v); height: var(--v); background: var(--amarelo); border: 1px solid var(--texto); }
+  /* Só a moldura desta página. Os componentes vêm de site/style.css. */
+  .cover { display: grid; gap: var(--s4); padding: var(--s4) var(--margin) var(--s7); }
+  .cover .brand { font-size: clamp(56px, 12vw, 128px); }
+  .cover .symbol { width: 0.85em; height: 0.85em; }
+  .demo { margin-top: var(--s5); }
+  .demo > p + p { margin-top: var(--s2); }
+  .paper { padding: var(--s5) var(--s4); border: 2px solid var(--ink); }
+  .as-h1 { max-width: none; margin-bottom: var(--s2); font: 800 56px/0.95 var(--font-title); text-transform: uppercase; }
+  .as-h1 span { display: inline-block; }
+  .swatches { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: var(--s4); margin-top: var(--s5);
+    list-style: none; font-size: 14px; }
+  .swatches span { display: block; height: 72px; margin-bottom: var(--s1); border: 2px solid var(--text); background: var(--c); }
+  .swatches code { display: block; font-weight: 600; }
+  .row { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s5); margin-top: var(--s5); }
+  .row > figure { display: grid; justify-items: center; gap: var(--s3); }
+  .row figcaption { font-size: 14px; }
+  .spaces { align-items: end; font-size: 14px; }
+  .spaces i { display: block; width: var(--v); height: var(--v); background: var(--accent); }
+  .fields.alone { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .sheet.alone { border-bottom: 2px solid var(--ink); }
+  .sheet.alone .trips, .sheet.alone .seal { border: 0; }
+  .paper > .stamp { width: 200px; }
+  #guia .stub::before, #guia .stub::after { background: var(--band); }
+  .command.demo { border: 2px solid var(--rule); }
+  @media (max-width: 767px) { .as-h1 { font-size: clamp(34px, 11vw, 48px); } }
 </style>
 </head>
 <body>
-<a class="pular" href="#cores">Pular para as cores</a>
+<a class="skip" href="#cores">Pular para as cores</a>
 <main>
-  <div class="dobra capa">
-    <p class="marca"><svg class="simbolo" viewBox="0 0 32 32" aria-hidden="true"><path class="fundo" d="M0 0h32v32H0z"/><path class="antes" d="M4 4h5v20H4zM11 4h3v20h-3z"/><path class="depois" d="M18 8h3v20h-3zM23 8h5v20h-5z"/></svg><span>filehaul</span></p>
-    <p>A transferência é uma carga e a página é a guia de remessa dela: conteúdo, peso, volumes e lacre saem do arquivo enviado. Tudo aqui usa o mesmo <code>site/estilo.css</code> da <a href="../site/index.html">página</a>.</p>
+<div class="cover">
+  <p class="brand"><svg class="symbol" viewBox="0 0 32 32" aria-hidden="true"><path class="back" d="M0 0h32v32H0z"/><path class="before" d="M4 4h5v20H4zM11 4h3v20h-3z"/><path class="after" d="M18 8h3v20h-3zM23 8h5v20h-5z"/></svg><span>filehaul</span></p>
+  <p class="lead">A página é a guia de remessa do arquivo enviado. Remetente, destinatário, conteúdo, peso, viagens e lacre saem de uma sessão gravada do programa. Tudo aqui usa o <code>site/style.css</code> da <a href="../site/index.html">página</a>.</p>
+</div>
+
+<section id="guia" class="band">
+  <h2>A guia inteira</h2>
+  <p class="lead">Uma folha com o título dentro e um canhoto preso pelo picote. O que ainda não aconteceu fica tracejado; o que aconteceu é tinta cheia.</p>
+  <div class="row" role="group" aria-label="Estado da guia">
+    <button class="button" type="button" data-show="sending">Enviando</button>
+    <button class="button" type="button" data-show="interrupted">Interrompido</button>
+    <button class="button" type="button" data-show="resumed">Retomando</button>
+    <button class="button" type="button" data-show="verified">Conferido</button>
+  </div>
+  <div class="demo">
+<article class="waybill" data-state="verified" style="--cut: 0.5078" aria-label="Guia de remessa de video.mkv: o envio caiu na metade e o mesmo comando levou o resto">
+  <div class="sheet">
+    <header class="waybill-head">
+      <p class="waybill-name">Guia de remessa</p>
+      <div>
+        <p class="as-h1"><span>Caiu no meio?</span> <span>Repita o comando.</span></p>
+        <p>filehaul envia um arquivo grande de uma máquina para outra pelo terminal, sem conta SSH no destino e sem serviço de terceiros. O que já chegou não viaja de novo.</p>
+      </div>
+      <p class="stamp">Conferido</p>
+    </header>
+
+    <dl class="fields">
+      <div><dt><span class="number">1</span> Remetente</dt><dd>este terminal</dd><dd class="note">roda <code>filehaul enviar</code></dd></div>
+      <div><dt><span class="number">2</span> Destinatário</dt><dd>recebidos/</dd><dd class="note">roda <code>filehaul receber</code></dd></div>
+      <div><dt><span class="number">3</span> Conteúdo</dt><dd>video.mkv</dd><dd class="note">256 volumes de 4 MiB</dd></div>
+      <div class="weight-field">
+        <dt><span class="number">4</span> Peso total</dt>
+        <dd class="weight">1 GiB</dd>
+        <dd class="scale" style="--load: 1">
+          <svg viewBox="0 0 144 80" aria-hidden="true"><path class="arc" d="M10 72a62 62 0 0 1 124 0"/><path class="ticks" d="M10 72h11M28.2 28.2l7.7 7.7M72 10v11M115.8 28.2l-7.7 7.7M134 72h-11"/><path class="needle" d="M69 72L72 20L75 72z"/><circle class="hub" cx="72" cy="72" r="6"/></svg>
+          <span><b data-load>1024</b> MiB <span class="place">no destino</span></span>
+        </dd>
+      </div>
+    </dl>
+
+    <div class="trips">
+      <h3 class="field-name"><span class="number">5</span> Viagens</h3>
+      <ol>
+        <li class="trip" data-state="interrupted" style="--done: 1">
+          <span class="trip-name">1ª viagem</span>
+          <span class="rail"><span class="run"><i></i></span></span>
+          <p class="load"><b><span data-weight>520</span> MiB</b> <span class="after-trip">Ctrl-C na metade. O que chegou fica no destino.</span></p>
+        </li>
+        <li class="trip second" data-state="verified" style="--done: 1">
+          <span class="trip-name">2ª viagem</span>
+          <span class="rail"><span class="run"><i></i></span></span>
+          <p class="load"><b><span data-weight>504</span> MiB</b> <span class="after-trip">O mesmo comando leva só o resto.</span></p>
+        </li>
+      </ol>
+      <p class="ruler" aria-hidden="true"><span>0</span><span>512 MiB</span><span>1 GiB</span></p>
+    </div>
+
+    <div class="seal"><h3 class="field-name">Lacre: a raiz do arquivo</h3><svg viewBox="0 0 301 40" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0h2v40h-2zM6 0h2v40h-2zM11 0h2v40h-2zM15 0h4v40h-4zM23 0h4v40h-4zM31 0h4v40h-4zM37 0h2v40h-2zM43 0h1v40h-1zM48 0h3v40h-3zM52 0h2v40h-2zM55 0h2v40h-2zM58 0h3v40h-3zM62 0h3v40h-3zM69 0h1v40h-1zM71 0h1v40h-1zM73 0h2v40h-2zM78 0h2v40h-2zM81 0h1v40h-1zM83 0h4v40h-4zM91 0h3v40h-3zM96 0h4v40h-4zM104 0h4v40h-4zM112 0h1v40h-1zM116 0h3v40h-3zM121 0h1v40h-1zM126 0h2v40h-2zM132 0h1v40h-1zM137 0h2v40h-2zM140 0h1v40h-1zM143 0h4v40h-4zM148 0h2v40h-2zM152 0h4v40h-4zM159 0h3v40h-3zM164 0h3v40h-3zM169 0h4v40h-4zM177 0h1v40h-1zM179 0h3v40h-3zM185 0h1v40h-1zM187 0h2v40h-2zM191 0h4v40h-4zM197 0h2v40h-2zM201 0h2v40h-2zM205 0h4v40h-4zM211 0h4v40h-4zM217 0h1v40h-1zM221 0h4v40h-4zM226 0h2v40h-2zM230 0h3v40h-3zM235 0h2v40h-2zM238 0h2v40h-2zM241 0h2v40h-2zM244 0h3v40h-3zM249 0h1v40h-1zM251 0h3v40h-3zM255 0h1v40h-1zM258 0h4v40h-4zM264 0h4v40h-4zM269 0h1v40h-1zM273 0h1v40h-1zM276 0h3v40h-3zM281 0h3v40h-3zM286 0h3v40h-3zM292 0h2v40h-2zM297 0h4v40h-4z"/></svg><code>765ffd738448b00640f9ff2937341c5e99f0a05d55dd2c594449081dc2199a6d</code></div>
   </div>
 
-  <section id="cores">
-    <h2>Cores</h2>
-    <ul class="amostras">
-      <li><span style="--c: var(--marinho)"></span>--marinho<br>#0b1f3a</li>
-      <li><span style="--c: var(--amarelo)"></span>--amarelo<br>#ffcc00</li>
-      <li><span style="--c: var(--branco)"></span>--branco<br>#f5f7fa</li>
-      <li><span style="--c: var(--nevoa)"></span>--nevoa<br>#b4c2d6</li>
-      <li><span style="--c: var(--tela)"></span>--tela<br>#061224</li>
+  <div class="stub">
+    <div class="command-row">
+      <pre class="command"><span class="prompt" aria-hidden="true">$ </span><code>filehaul enviar - video.mkv &lt; bilhete.txt</code></pre>
+      <button class="button solid" type="button" data-copy="filehaul enviar - video.mkv &lt; bilhete.txt" hidden>Copiar</button>
+    </div>
+    <p class="output" data-output>concluido nome=video.mkv bytes=1073741824 enviados=528482304 reaproveitados=545259520 segundos=10.999</p>
+    <div class="stub-foot">
+      <a class="go" href="#guia">Instalar e enviar o primeiro arquivo</a>
+      <p>Sessão real gravada: 1 GiB limitado a 50 MiB/s, com as duas pontas no mesmo computador.</p>
+    </div>
+  </div>
+</article>
+  </div>
+</section>
+
+<section id="cores">
+  <h2>Cores</h2>
+  <p class="lead">Amarelo é o que chegou antes da queda. Marinho é tinta: texto, borda e o que foi depois. A cor nunca vai sozinha: há número, símbolo ou legenda ao lado.</p>
+  <ul class="swatches">
+    <li><span style="--c: var(--ground)"></span><code>--ground</code>fundo, muda com o tema</li><li><span style="--c: var(--ground-text)"></span><code>--ground-text</code>texto</li><li><span style="--c: var(--ground-soft)"></span><code>--ground-soft</code>texto suave</li><li><span style="--c: var(--ground-accent)"></span><code>--ground-accent</code>destaque</li><li><span style="--c: var(--ground-line)"></span><code>--ground-line</code>linha</li>
+    <li><span style="--c: var(--paper)"></span><code>--paper</code>folha, igual nos dois temas</li><li><span style="--c: var(--ink)"></span><code>--ink</code>tinta</li><li><span style="--c: var(--ink-soft)"></span><code>--ink-soft</code>tinta suave</li>
+    <li><span style="--c: var(--band)"></span><code>--band</code>faixa marinho</li><li><span style="--c: var(--band-soft)"></span><code>--band-soft</code>texto suave na faixa</li><li><span style="--c: var(--yellow)"></span><code>--yellow</code>amarelo</li>
+    <li><span style="--c: var(--plain)"></span><code>--plain</code>seção clara</li><li><span style="--c: var(--screen)"></span><code>--screen</code>terminal</li><li><span style="--c: var(--screen-soft)"></span><code>--screen-soft</code>sinal do terminal</li>
+  </ul>
+  <pre class="command demo">.band { --surface: var(--band); --text: var(--band-text); --soft: var(--band-soft); --accent: var(--yellow); }
+<span class="note">/* a superfície diz as cores; o componente só usa --text, --soft, --accent e --rule */</span></pre>
+</section>
+
+<section id="marca" class="plain">
+  <h2>Símbolo</h2>
+  <p class="lead">Quatro barras de um código de etiqueta, com as duas últimas fora do alinhamento: a carga que parou e continuou. O nome é sempre minúsculo. Sobre marinho, o símbolo perde o fundo.</p>
+  <div class="row"><p class="brand"><svg class="symbol" viewBox="0 0 32 32" aria-hidden="true"><path class="back" d="M0 0h32v32H0z"/><path class="before" d="M4 4h5v20H4zM11 4h3v20h-3z"/><path class="after" d="M18 8h3v20h-3zM23 8h5v20h-5z"/></svg>filehaul</p></div>
+</section>
+
+<section id="tipo">
+  <h2>Letra, espaço e tempo</h2>
+  <p class="as-h1 demo">Título da guia, 56</p>
+  <h2 class="demo">Seção, 48</h2>
+  <h3 class="demo">Subtítulo, 28</h3>
+  <p class="demo">Texto corrido de 16 px na fonte do sistema, até 68 caracteres por linha. <code>Comando, hash e nome de arquivo em monoespaçada.</code></p>
+  <p>Título em Big Shoulders Display 800, SIL OFL 1.1, em <code>site/fonts/</code>. O título da guia é o maior texto corrido da página; só a etiqueta Para / De passa dele, porque é letra de caixa.</p>
+  <div class="row spaces"><div><i style="--v: var(--s1)"></i>4</div><div><i style="--v: var(--s2)"></i>8</div><div><i style="--v: var(--s3)"></i>12</div><div><i style="--v: var(--s4)"></i>16</div><div><i style="--v: var(--s5)"></i>24</div><div><i style="--v: var(--s6)"></i>40</div><div><i style="--v: var(--s7)"></i>64</div><div><i style="--v: var(--s8)"></i>96</div></div>
+  <p class="demo">Cantos retos e borda de 2 px em tudo. <code class="keep">--quick</code>, 120 ms, para botão. <code class="keep">--fall</code>, 140 ms, para a queda do carimbo, com 4 graus de giro. A agulha e o traço andam lineares, no tempo da sessão. Com movimento reduzido, nada disso roda.</p>
+</section>
+
+<section id="campos" class="band">
+  <h2><span class="number">1</span> Campo da guia</h2>
+  <p class="lead">Número, nome e valor. O mesmo número volta no índice do alto e na seção que explica o campo.</p>
+  <div class="demo sheet"><dl class="fields alone">
+    <div><dt><span class="number">1</span> Remetente</dt><dd>este terminal</dd><dd class="note">nota do campo</dd></div>
+    <div><dt><span class="number">3</span> Conteúdo</dt><dd>um-nome-de-arquivo-bem-comprido-que-precisa-quebrar.tar.zst</dd></div>
+  </dl></div>
+</section>
+
+<section id="viagem">
+  <h2>Viagem</h2>
+  <p class="lead">Um traço por envio, na escala do peso total. A segunda viagem começa onde a primeira caiu. Os números deste quadro são de exemplo.</p>
+  <div class="demo sheet alone"><div class="trips" style="--cut: 0.5"><h3 class="field-name">Em curso, com a segunda à espera</h3><ol>
+    <li class="trip" data-state="running" style="--done: 0.6"><span class="trip-name">1ª viagem</span><span class="rail"><span class="run"><i></i></span></span><p class="load"><b>300 MiB</b> <span class="after-trip">Só aparece depois da queda.</span></p></li>
+    <li class="trip second" data-state="waiting" style="--done: 0"><span class="trip-name">2ª viagem</span><span class="rail"><span class="run"><i></i></span></span><p class="load"><b>0 MiB</b> <span class="after-trip">Só aparece na retomada.</span></p></li>
+  </ol></div></div>
+  <div class="demo sheet alone"><div class="trips" style="--cut: 0.5"><h3 class="field-name">Interrompida e retomada</h3><ol>
+    <li class="trip" data-state="interrupted" style="--done: 1"><span class="trip-name">1ª viagem</span><span class="rail"><span class="run"><i></i></span></span><p class="load"><b>500 MiB</b> <span class="after-trip">O X marca onde caiu.</span></p></li>
+    <li class="trip second" data-state="resumed" style="--done: 0.4"><span class="trip-name">2ª viagem</span><span class="rail"><span class="run"><i></i></span></span><p class="load"><b>200 MiB</b> <span class="after-trip">O fio liga a queda ao recomeço.</span></p></li>
+  </ol></div></div>
+  <div class="demo sheet alone"><div class="trips" style="--cut: 0.5"><h3 class="field-name">Conferida</h3><ol>
+    <li class="trip" data-state="interrupted" style="--done: 1"><span class="trip-name">1ª viagem</span><span class="rail"><span class="run"><i></i></span></span><p class="load"><b>500 MiB</b> <span class="after-trip">O que chegou fica.</span></p></li>
+    <li class="trip second" data-state="verified" style="--done: 1"><span class="trip-name">2ª viagem</span><span class="rail"><span class="run"><i></i></span></span><p class="load"><b>500 MiB</b> <span class="after-trip">A marca só entra depois da raiz.</span></p></li>
+  </ol></div></div>
+</section>
+
+<section id="balanca" class="plain">
+  <h2>Balança, carimbo e lacre</h2>
+  <p class="lead">A agulha segue os bytes no destino. O carimbo e o lacre só saem do tracejado quando a raiz do arquivo confere.</p>
+  <div class="demo paper sheet alone"><div class="row">
+    <figure><div class="scale" style="--load: 0"><svg viewBox="0 0 144 80" aria-hidden="true"><path class="arc" d="M10 72a62 62 0 0 1 124 0"/><path class="ticks" d="M10 72h11M28.2 28.2l7.7 7.7M72 10v11M115.8 28.2l-7.7 7.7M134 72h-11"/><path class="needle" d="M69 72L72 20L75 72z"/><circle class="hub" cx="72" cy="72" r="6"/></svg><span><b>0</b> MiB <span class="place">no destino</span></span></div><figcaption>Vazia</figcaption></figure>
+    <figure><div class="scale" style="--load: 0.5078"><svg viewBox="0 0 144 80" aria-hidden="true"><path class="arc" d="M10 72a62 62 0 0 1 124 0"/><path class="ticks" d="M10 72h11M28.2 28.2l7.7 7.7M72 10v11M115.8 28.2l-7.7 7.7M134 72h-11"/><path class="needle" d="M69 72L72 20L75 72z"/><circle class="hub" cx="72" cy="72" r="6"/></svg><span><b>520</b> MiB <span class="place">no destino</span></span></div><figcaption>Na queda</figcaption></figure>
+    <figure><div class="scale" style="--load: 1"><svg viewBox="0 0 144 80" aria-hidden="true"><path class="arc" d="M10 72a62 62 0 0 1 124 0"/><path class="ticks" d="M10 72h11M28.2 28.2l7.7 7.7M72 10v11M115.8 28.2l-7.7 7.7M134 72h-11"/><path class="needle" d="M69 72L72 20L75 72z"/><circle class="hub" cx="72" cy="72" r="6"/></svg><span><b>1024</b> MiB <span class="place">no destino</span></span></div><figcaption>Peso total</figcaption></figure>
+  </div></div>
+  <div class="row">
+    <div class="waybill" data-state="interrupted"><div class="sheet alone paper"><p class="stamp">Interrompido</p></div></div>
+    <div class="waybill" data-state="verified"><div class="sheet alone paper"><p class="stamp">Conferido</p></div></div>
+  </div>
+  <div class="demo sheet alone"><div class="seal"><h3 class="field-name">Lacre: a raiz do arquivo</h3><svg viewBox="0 0 301 40" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0h2v40h-2zM6 0h2v40h-2zM11 0h2v40h-2zM15 0h4v40h-4zM23 0h4v40h-4zM31 0h4v40h-4zM37 0h2v40h-2zM43 0h1v40h-1zM48 0h3v40h-3zM52 0h2v40h-2zM55 0h2v40h-2zM58 0h3v40h-3zM62 0h3v40h-3zM69 0h1v40h-1zM71 0h1v40h-1zM73 0h2v40h-2zM78 0h2v40h-2zM81 0h1v40h-1zM83 0h4v40h-4zM91 0h3v40h-3zM96 0h4v40h-4zM104 0h4v40h-4zM112 0h1v40h-1zM116 0h3v40h-3zM121 0h1v40h-1zM126 0h2v40h-2zM132 0h1v40h-1zM137 0h2v40h-2zM140 0h1v40h-1zM143 0h4v40h-4zM148 0h2v40h-2zM152 0h4v40h-4zM159 0h3v40h-3zM164 0h3v40h-3zM169 0h4v40h-4zM177 0h1v40h-1zM179 0h3v40h-3zM185 0h1v40h-1zM187 0h2v40h-2zM191 0h4v40h-4zM197 0h2v40h-2zM201 0h2v40h-2zM205 0h4v40h-4zM211 0h4v40h-4zM217 0h1v40h-1zM221 0h4v40h-4zM226 0h2v40h-2zM230 0h3v40h-3zM235 0h2v40h-2zM238 0h2v40h-2zM241 0h2v40h-2zM244 0h3v40h-3zM249 0h1v40h-1zM251 0h3v40h-3zM255 0h1v40h-1zM258 0h4v40h-4zM264 0h4v40h-4zM269 0h1v40h-1zM273 0h1v40h-1zM276 0h3v40h-3zM281 0h3v40h-3zM286 0h3v40h-3zM292 0h2v40h-2zM297 0h4v40h-4z"/></svg><code>765ffd738448b00640f9ff2937341c5e99f0a05d55dd2c594449081dc2199a6d</code></div></div>
+  <p class="demo">Cada dígito da raiz vira uma barra e um espaço: os dois bits altos dão a largura de um, os baixos a do outro. Raiz diferente, desenho diferente. É ilustração, não um padrão que um leitor de código entenda. Quem desenha é <code>codigo_de_barras</code>, em <code>tools/midia.py</code>.</p>
+</section>
+
+<section id="botoes" class="band">
+  <h2>Comando e botão</h2>
+  <p class="lead">O botão cheio copia e responde no próprio texto. Se o navegador negar, o comando fica selecionado e o botão diz para copiar à mão. O anel de foco fica fora do botão, sobre a faixa escura; por isso a faixa usa o amarelo como destaque.</p>
+  <div class="demo command-row">
+    <pre class="command"><span class="prompt" aria-hidden="true">$ </span><code>filehaul receber ~/recebidos</code></pre>
+    <button class="button solid" type="button" data-copy="filehaul receber ~/recebidos" hidden>Copiar</button>
+  </div>
+  <div class="row">
+    <button class="button" type="button">Normal</button>
+    <button class="button" type="button" disabled>Desabilitado</button>
+    <a class="go" href="#botoes">Link sozinho na linha</a>
+  </div>
+</section>
+
+<section id="faixa">
+  <h2>Faixa do arquivo</h2>
+  <p class="lead">Cada trecho tem o tamanho do que representa. Vai sempre com legenda.</p>
+  <div class="diagram">
+    <h3>Um arquivo com um volume estragado</h3>
+    <div class="strip" role="img" aria-label="Exemplo: trecho íntegro, volume estragado, trecho enviado e trecho por chegar"><i class="kept" style="--n: 8"></i><i class="damaged" style="--n: 1"></i><i class="sent" style="--n: 6"></i><i class="none" style="--n: 9"></i></div>
+    <ul class="legend">
+      <li><span class="strip" aria-hidden="true"><i class="kept"></i></span><code>kept</code> íntegro no destino</li>
+      <li><span class="strip" aria-hidden="true"><i class="damaged"></i></span><code>damaged</code> estragado</li>
+      <li><span class="strip" aria-hidden="true"><i class="sent"></i></span><code>sent</code> enviado</li>
+      <li><span class="strip" aria-hidden="true"><i class="none"></i></span><code>none</code> por chegar</li>
     </ul>
-    <p>Amarelo é o que já chegou ou está em andamento. Marinho, ou branco no escuro, é o que foi enviado agora ou já está conferido.</p>
-    <div class="temas">
-      <div class="tema" style="color-scheme: light"><h3>Claro</h3><p>Texto com um <a href="#cores">link</a>.</p><p style="color: var(--texto-2)">Texto secundário.</p></div>
-      <div class="tema" style="color-scheme: dark"><h3>Escuro</h3><p>Texto com um <a href="#cores">link</a>.</p><p style="color: var(--texto-2)">Texto secundário.</p></div>
-    </div>
-  </section>
+  </div>
+</section>
 
-  <section>
-    <h2>Símbolo</h2>
-    <p class="abre">Quatro barras de um código de etiqueta, com as duas últimas fora do alinhamento: a carga que parou e continuou.</p>
-    <div class="temas">
-      <div class="fileira" style="background: var(--amarelo); color: var(--marinho)"><span class="marca"><svg class="simbolo" viewBox="0 0 32 32" aria-hidden="true"><path class="fundo" d="M0 0h32v32H0z"/><path class="antes" d="M4 4h5v20H4zM11 4h3v20h-3z"/><path class="depois" d="M18 8h3v20h-3zM23 8h5v20h-5z"/></svg> filehaul</span></div>
-      <div class="fileira faixa-marinho"><span class="marca"><svg class="simbolo" viewBox="0 0 32 32" aria-hidden="true"><path class="antes" d="M4 4h5v20H4zM11 4h3v20h-3z"/><path class="depois" d="M18 8h3v20h-3zM23 8h5v20h-5z"/></svg> filehaul</span></div>
-    </div>
-    <p class="miudo uso">O nome é sempre minúsculo, inclusive em título. Sobre marinho, o símbolo perde o fundo.</p>
-  </section>
-
-  <section>
-    <h2>Tipografia</h2>
-    <p style="margin-top: var(--e6); font: 800 clamp(58px, 10vw, 124px)/0.86 var(--fonte-titulo); text-transform: uppercase">Título 124</p>
-    <h2>Seção 96</h2>
-    <h3>Subtítulo 30</h3>
-    <p>Texto corrido de 17 px na fonte do sistema, até 62 caracteres por linha. <code>Comando, hash e nome de arquivo em monoespaçada.</code></p>
-    <p class="miudo">Título em Big Shoulders 800, SIL OFL 1.1, em <code>site/fontes/</code>.</p>
-  </section>
-
-  <section>
-    <h2>Espaço e tempo</h2>
-    <div class="espacos"><div><span style="--v: var(--e1)"></span>4</div><div><span style="--v: var(--e2)"></span>8</div><div><span style="--v: var(--e3)"></span>12</div><div><span style="--v: var(--e4)"></span>16</div><div><span style="--v: var(--e5)"></span>24</div><div><span style="--v: var(--e6)"></span>40</div><div><span style="--v: var(--e7)"></span>64</div><div><span style="--v: var(--e8)"></span>112</div></div>
-    <p class="uso">Cantos retos. <code>--tempo</code>, 160 ms, para botão e link. <code>--rasgo</code>, 320 ms com freada, para a guia. O carimbo bate em 220 ms. Com movimento reduzido, nada disso roda.</p>
-  </section>
-
-  <section>
-    <h2>Guia de remessa</h2>
-    <p class="abre">Duas partes ligadas pelo picote. Rasga quando a transferência cai e se junta quando ela volta.</p>
-    <div class="dobra demo">
-      <div class="guia" role="group" aria-label="Exemplo de guia de remessa">
-        <div class="canhoto">
-          <div class="linha alto"><p><span class="campo">Conteúdo</span><span class="conteudo">video.mkv</span></p><p><span class="campo">Peso total</span><b>256 MiB, 64 volumes de 4 MiB</b></p></div>
-          <p><span class="campo">1ª viagem</span><span class="peso"><span data-peso>128</span> <small>MiB</small></span></p>
-          <div class="volumes antes"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
-          <p class="pe">Estes volumes ficam no destino.</p>
-        </div>
-        <div class="canhoto">
-          <div class="linha alto"><p><span class="campo">Destino</span><span class="conteudo">recebidos/</span></p><p class="carimbo" data-estado="conferido">Conferido</p></div>
-          <p><span class="campo">2ª viagem, mesmo comando</span><span class="peso"><span data-peso>128</span> <small>MiB</small></span></p>
-          <div class="volumes"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
-          <div class="pe lacre"><span class="campo">Lacre: a raiz do arquivo</span><svg viewBox="0 0 301 40" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0h2v40h-2zM6 0h2v40h-2zM11 0h2v40h-2zM15 0h4v40h-4zM23 0h4v40h-4zM31 0h4v40h-4zM37 0h2v40h-2zM43 0h1v40h-1zM48 0h3v40h-3zM52 0h2v40h-2zM55 0h2v40h-2zM58 0h3v40h-3zM62 0h3v40h-3zM69 0h1v40h-1zM71 0h1v40h-1zM73 0h2v40h-2zM78 0h2v40h-2zM81 0h1v40h-1zM83 0h4v40h-4zM91 0h3v40h-3zM96 0h4v40h-4zM104 0h4v40h-4zM112 0h1v40h-1zM116 0h3v40h-3zM121 0h1v40h-1zM126 0h2v40h-2zM132 0h1v40h-1zM137 0h2v40h-2zM140 0h1v40h-1zM143 0h4v40h-4zM148 0h2v40h-2zM152 0h4v40h-4zM159 0h3v40h-3zM164 0h3v40h-3zM169 0h4v40h-4zM177 0h1v40h-1zM179 0h3v40h-3zM185 0h1v40h-1zM187 0h2v40h-2zM191 0h4v40h-4zM197 0h2v40h-2zM201 0h2v40h-2zM205 0h4v40h-4zM211 0h4v40h-4zM217 0h1v40h-1zM221 0h4v40h-4zM226 0h2v40h-2zM230 0h3v40h-3zM235 0h2v40h-2zM238 0h2v40h-2zM241 0h2v40h-2zM244 0h3v40h-3zM249 0h1v40h-1zM251 0h3v40h-3zM255 0h1v40h-1zM258 0h4v40h-4zM264 0h4v40h-4zM269 0h1v40h-1zM273 0h1v40h-1zM276 0h3v40h-3zM281 0h3v40h-3zM286 0h3v40h-3zM292 0h2v40h-2zM297 0h4v40h-4z"/></svg><code>765ffd738448b00640f9ff2937341c5e99f0a05d55dd2c594449081dc2199a6d</code></div>
-        </div>
-      </div>
-      <div class="terminal"><div class="fileira" role="group" aria-label="Estado da guia" style="padding: 0; gap: var(--e3)">
-        <button class="botao" type="button" data-ver="enviando">Enviando</button>
-        <button class="botao" type="button" data-ver="interrompido">Interrompido</button>
-        <button class="botao" type="button" data-ver="retomando">Retomando</button>
-        <button class="botao" type="button" data-ver="conferido">Conferido</button>
-      </div></div>
-    </div>
-    <pre class="comando uso">&lt;div class="guia"&gt;              <span class="nota">rasgada: a segunda parte se solta</span>
-  &lt;div class="canhoto"&gt;…&lt;/div&gt;
-  &lt;div class="canhoto"&gt;
-    &lt;p class="carimbo" data-estado="conferido"&gt;Conferido&lt;/p&gt;
-    &lt;div class="lacre"&gt;…&lt;/div&gt;     <span class="nota">aberto: as barras somem até a raiz conferir</span>
-  &lt;/div&gt;
-&lt;/div&gt;</pre>
-  </section>
-
-  <section>
-    <h2>Volumes</h2>
-    <p class="abre">Um retângulo por bloco de 4 MiB. A cor nunca vai sozinha: há legenda ou texto ao lado.</p>
-    <div class="esquema">
-      <div class="volumes"><i class="antes"></i><i class="antes"></i><i class="antes"></i><i class="antes"></i><i class="estragado"></i><i class="antes"></i><i></i><i></i><i></i><i></i><i class="vazio"></i><i class="vazio"></i><i class="vazio"></i><i class="vazio"></i><i class="vazio"></i><i class="vazio"></i></div>
-      <ul class="legenda">
-        <li><span class="volumes"><i class="antes"></i></span><code>antes</code> íntegro no destino</li>
-        <li><span class="volumes"><i class="estragado"></i></span><code>estragado</code></li>
-        <li><span class="volumes"><i></i></span>sem classe, enviado</li>
-        <li><span class="volumes"><i class="vazio"></i></span><code>vazio</code></li>
-      </ul>
-    </div>
-  </section>
-
-  <section>
-    <h2>Lacre</h2>
-    <p class="abre">Cada dígito da raiz vira uma barra e um espaço: os dois bits altos dão a largura de um, os baixos a do outro. Raiz diferente, desenho diferente.</p>
-    <div class="fileira bloco"><div class="lacre" style="width: 100%; color: var(--tinta)"><svg viewBox="0 0 301 40" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0h2v40h-2zM6 0h2v40h-2zM11 0h2v40h-2zM15 0h4v40h-4zM23 0h4v40h-4zM31 0h4v40h-4zM37 0h2v40h-2zM43 0h1v40h-1zM48 0h3v40h-3zM52 0h2v40h-2zM55 0h2v40h-2zM58 0h3v40h-3zM62 0h3v40h-3zM69 0h1v40h-1zM71 0h1v40h-1zM73 0h2v40h-2zM78 0h2v40h-2zM81 0h1v40h-1zM83 0h4v40h-4zM91 0h3v40h-3zM96 0h4v40h-4zM104 0h4v40h-4zM112 0h1v40h-1zM116 0h3v40h-3zM121 0h1v40h-1zM126 0h2v40h-2zM132 0h1v40h-1zM137 0h2v40h-2zM140 0h1v40h-1zM143 0h4v40h-4zM148 0h2v40h-2zM152 0h4v40h-4zM159 0h3v40h-3zM164 0h3v40h-3zM169 0h4v40h-4zM177 0h1v40h-1zM179 0h3v40h-3zM185 0h1v40h-1zM187 0h2v40h-2zM191 0h4v40h-4zM197 0h2v40h-2zM201 0h2v40h-2zM205 0h4v40h-4zM211 0h4v40h-4zM217 0h1v40h-1zM221 0h4v40h-4zM226 0h2v40h-2zM230 0h3v40h-3zM235 0h2v40h-2zM238 0h2v40h-2zM241 0h2v40h-2zM244 0h3v40h-3zM249 0h1v40h-1zM251 0h3v40h-3zM255 0h1v40h-1zM258 0h4v40h-4zM264 0h4v40h-4zM269 0h1v40h-1zM273 0h1v40h-1zM276 0h3v40h-3zM281 0h3v40h-3zM286 0h3v40h-3zM292 0h2v40h-2zM297 0h4v40h-4z"/></svg><code>765ffd738448b00640f9ff2937341c5e99f0a05d55dd2c594449081dc2199a6d</code></div></div>
-    <p class="miudo uso">Desenhado por <code>codigo_de_barras</code>, em <code>tools/midia.py</code>. É ilustração, não um padrão que um leitor de código entenda.</p>
-  </section>
-
-  <section>
-    <h2>Tempos</h2>
-    <p class="abre">Cada barra enche no tempo medido, em escala. Os números vêm de <code>docs/comparacao.md</code>.</p>
-    <div class="faixa-marinho demo"><ul class="tempos" style="--maior: 54.39">
-    <li class="nosso">
-      <span class="nome">filehaul <small>leva só a metade que faltava</small></span>
-      <span class="tempo"><span data-medido>21,85</span> <small>s</small></span>
-      <span class="pista" style="--v: 21.85"><span></span></span>
+<section id="tempos" class="band">
+  <h2>Tempos</h2>
+  <p class="lead">Cada barra enche no tempo medido, em escala. Os números vêm de <code>docs/comparacao.md</code>.</p>
+  <ul class="times" style="--longest: 54.39">
+    <li class="ours">
+      <span class="name">filehaul <small>leva só a metade que faltava</small></span>
+      <span class="time"><span data-medido>21,85</span> <small>s</small></span>
+      <span class="track" style="--v: 21.85"><span></span></span>
     </li>
     <li>
-      <span class="nome">rsync <span class="junto">--partial</span> <span class="junto">--append</span> <small>leva só a metade que faltava</small></span>
-      <span class="tempo"><span data-medido>26,72</span> <small>s</small></span>
-      <span class="pista" style="--v: 26.72"><span></span></span>
+      <span class="name">rsync <span class="keep">--partial</span> <span class="keep">--append</span> <small>leva só a metade que faltava</small></span>
+      <span class="time"><span data-medido>26,72</span> <small>s</small></span>
+      <span class="track" style="--v: 26.72"><span></span></span>
     </li>
     <li>
-      <span class="nome">scp <small>leva os 2 GiB de novo</small></span>
-      <span class="tempo"><span data-medido>54,39</span> <small>s</small></span>
-      <span class="pista" style="--v: 54.39"><span></span></span>
+      <span class="name">scp <small>leva os 2 GiB de novo</small></span>
+      <span class="time"><span data-medido>54,39</span> <small>s</small></span>
+      <span class="track" style="--v: 54.39"><span></span></span>
     </li>
   </ul>
-      <button class="botao" type="button" data-encher>Encher de novo</button>
-    </div>
-  </section>
-
-  <section>
-    <h2>Etiqueta, comando e botão</h2>
-    <div class="etiqueta">
-      <div><h3>Para</h3><p>Quem recebe</p><pre class="comando">filehaul receber ~/recebidos
-<span class="nota"># nota sobre o comando</span></pre></div>
-      <div><h3>De</h3><p>Quem envia</p><pre class="comando">filehaul enviar 'filehaul1://…' video.mkv</pre></div>
-    </div>
-    <div class="fileira faixa-marinho uso">
-      <button class="botao" type="button">Normal, hover e foco</button>
-      <button class="botao" type="button" disabled>Desativado</button>
-      <a href="#cores">Link sobre marinho</a>
-    </div>
-  </section>
+  <button class="button" type="button" data-fill>Encher de novo</button>
+</section>
 </main>
+<script src="../site/waybill.js"></script>
 <script>
-const guia = document.querySelector('.guia');
-const carimbo = guia.querySelector('.carimbo');
-const viagens = [...guia.querySelectorAll('.canhoto')];
-const cheios = { enviando: [20, 0], interrompido: [32, 0], retomando: [32, 12], conferido: [32, 32] };
-document.querySelectorAll('[data-ver]').forEach((botao) => botao.addEventListener('click', () => {
-  const estado = botao.dataset.ver;
-  carimbo.dataset.estado = estado;
-  carimbo.textContent = botao.textContent;
-  carimbo.classList.remove('bateu');
-  void carimbo.offsetWidth;
-  carimbo.classList.add('bateu');
-  guia.classList.toggle('rasgada', estado === 'interrompido');
-  guia.querySelector('.lacre').classList.toggle('aberto', estado !== 'conferido');
-  viagens.forEach((viagem, i) => {
-    viagem.querySelectorAll('.volumes i').forEach((volume, j) => volume.classList.toggle('vazio', j >= cheios[estado][i]));
-    viagem.querySelector('[data-peso]').textContent = cheios[estado][i] * 4;
-  });
+const waybill = document.querySelector('#guia .waybill');
+const labels = { sending: 'Enviando', interrupted: 'Interrompido', resumed: 'Retomando', verified: 'Conferido' };
+const trips = [...waybill.querySelectorAll('.trip')];
+const states = {
+  sending: [['running', 300], ['waiting', 0]],
+  interrupted: [['interrupted', 520], ['waiting', 0]],
+  resumed: [['interrupted', 520], ['resumed', 252]],
+  verified: [['interrupted', 520], ['verified', 504]],
+};
+
+document.querySelectorAll('[data-show]').forEach((button) => button.addEventListener('click', () => {
+  const state = button.dataset.show;
+  waybill.dataset.state = state;
+  waybill.querySelector('.stamp').textContent = labels[state];
+  const total = states[state].reduce((sum, [name, weight], index) => {
+    trips[index].dataset.state = name;
+    trips[index].style.setProperty('--done', weight / [520, 504][index]);
+    trips[index].querySelector('[data-weight]').textContent = weight;
+    return sum + weight;
+  }, 0);
+  waybill.querySelector('.scale').style.setProperty('--load', total / 1024);
+  waybill.querySelector('[data-load]').textContent = total;
 }));
-document.querySelector('[data-encher]').addEventListener('click', () => {
-  const tempos = document.querySelector('.tempos');
-  tempos.classList.add('parada');
-  void tempos.offsetWidth;
-  tempos.classList.remove('parada');
+
+document.querySelector('[data-fill]').addEventListener('click', () => {
+  const times = document.querySelector('.times');
+  times.classList.add('empty');
+  void times.offsetWidth;
+  times.classList.remove('empty');
 });
 </script>
 </body>
