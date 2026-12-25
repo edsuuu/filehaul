@@ -15,11 +15,24 @@ const textFont = process.env.TEXT_FONT;
 
 let problems: string[];
 
+// Razão de contraste da WCAG entre duas cores calculadas. O beforeEach também a põe em window, para inspect usar.
+function contrast(first: string, second: string) {
+    const [high, low] = [first, second].map((color) => {
+        const [red, green, blue] = color.match(/[\d.]+/g)!.slice(0, 3).map((value) => Number(value) / 255).map((value) => (value <= 0.04045 ? value / 12.92 : ((value + 0.055) / 1.055) ** 2.4));
+
+        return 0.2126 * red + 0.7152 * green + 0.0722 * blue;
+    }).sort((one, other) => other - one);
+
+    return (high + 0.05) / (low + 0.05);
+}
+
 test.beforeEach(async ({ page, context }) => {
     problems = [];
     page.on('pageerror', (error) => problems.push(`erro na página: ${error.message}`));
     page.on('console', (message) => message.type() === 'error' && problems.push(`erro no console: ${message.text()}`));
     page.on('response', (response) => response.status() >= 400 && problems.push(`${response.status()} em ${response.url()}`));
+
+    await context.addInitScript(`window.contrast = ${contrast}`);
 
     // Os arquivos saem direto do disco: sem servidor, sem porta e sem rede.
     await context.route(/^https?:/, (route) => {
@@ -214,12 +227,6 @@ async function inspect(isReduced: boolean) {
     scrollTo({ top: 0, behavior: 'instant' });
 
     // Contraste AA com as cores calculadas. A página só usa cor sólida, então basta o primeiro fundo pintado.
-    const luminance = (color: string) => {
-        const [red, green, blue] = color.match(/[\d.]+/g)!.slice(0, 3).map((value) => Number(value) / 255).map((value) => (value <= 0.04045 ? value / 12.92 : ((value + 0.055) / 1.055) ** 2.4));
-
-        return 0.2126 * red + 0.7152 * green + 0.0722 * blue;
-    };
-
     for (const owner of new Set(lines.map((line) => line.owner))) {
         if (owner.closest(':disabled')) {
             continue;
@@ -229,8 +236,7 @@ async function inspect(isReduced: boolean) {
         const pixels = parseFloat(fontSize);
         const minimum = pixels >= 24 || (pixels >= 18.66 && Number(fontWeight) >= 700) ? 3 : 4.5;
         const paper = ancestors(owner).map((each) => getComputedStyle(each).backgroundColor).find((each) => each !== 'rgba(0, 0, 0, 0)')!;
-        const [high, low] = [luminance(color), luminance(paper)].sort((first, second) => second - first);
-        const ratio = (high + 0.05) / (low + 0.05);
+        const ratio = contrast(color, paper);
 
         if (ratio < minimum) {
             found.add(`contraste ${ratio.toFixed(2)}, mínimo ${minimum}: ${describe(owner)}`);
@@ -242,10 +248,9 @@ async function inspect(isReduced: boolean) {
         const { backgroundColor, borderTopColor, borderTopWidth, fill, stroke } = getComputedStyle(mark);
         const paper = ancestors(mark.parentElement!).map((each) => getComputedStyle(each).backgroundColor).find((each) => each !== 'rgba(0, 0, 0, 0)')!;
         const ink = [mark.matches('.arc') && stroke, mark.matches('.needle') && fill, parseFloat(borderTopWidth) >= 2 && borderTopColor, backgroundColor].find(Boolean) as string;
-        const [high, low] = [luminance(ink), luminance(paper)].sort((first, second) => second - first);
 
         // A marca de conferido encosta no traço da mesma cor: quem a separa é o desenho claro dentro dela.
-        if ((high + 0.05) / (low + 0.05) < 3 && !mark.matches('.run i')) {
+        if (contrast(ink, paper) < 3 && !mark.matches('.run i')) {
             found.add(`traço com menos de 3:1: ${mark.parentElement!.className}`);
         }
     }
@@ -447,37 +452,59 @@ test('os arquivos da página existem e o vídeo só toca se a pessoa mandar', as
     expect(await page.locator('video').evaluate((node: HTMLVideoElement) => [node.autoplay, node.controls, node.paused])).toEqual([false, true, true]);
 });
 
-test('Tab chega a todo controle, com o foco à vista', async ({ page, browserName }) => {
-    await open(page, siteUrl, [375, 812], 'light', 'reduce');
-    // No Safari do macOS, o Tab sozinho pula os links.
-    const key = browserName === 'webkit' && process.platform === 'darwin' ? 'Alt+Tab' : 'Tab';
-    await page.keyboard.press(key);
-    await expect(page.locator('.skip')).toBeFocused();
-    const selector = 'a[href], button, video';
-    const total = await page.locator(selector).filter({ visible: true }).count();
-    const seen = new Set<number>();
+for (const { name, url } of pages) {
+    for (const size of [[375, 812], [1440, 900]]) {
+        for (const theme of ['light', 'dark'] as const) {
+            test(`${name}, ${size[0]} px, ${theme}: Tab chega a todo controle, com o foco à vista`, async ({ page, browserName }) => {
+                await open(page, url, size, theme, 'reduce');
+                // No Safari do macOS, o Tab sozinho pula os links.
+                const key = browserName === 'webkit' && process.platform === 'darwin' ? 'Alt+Tab' : 'Tab';
+                await page.keyboard.press(key);
+                await expect(page.locator('.skip')).toBeFocused();
+                const selector = 'a[href], button:enabled, video';
+                const total = await page.locator(selector).filter({ visible: true }).count();
+                const seen = new Set<number>();
 
-    for (let presses = 0; presses < 80 && seen.size < total; presses++) {
-        const focus = await page.evaluate(async (all) => {
-            // O WebKit só rola até o foco num temporizador depois da tecla: o setTimeout entra na fila atrás dele.
-            await new Promise((resolve) => setTimeout(() => requestAnimationFrame(resolve)));
-            const node = document.activeElement!;
-            const { top, bottom } = node.getBoundingClientRect();
+                for (let presses = 0; presses < 80 && seen.size < total; presses++) {
+                    const focus = await page.evaluate(async (all) => {
+                        // O WebKit só rola até o foco num temporizador depois da tecla: o setTimeout entra na fila atrás dele.
+                        await new Promise((resolve) => setTimeout(() => requestAnimationFrame(resolve)));
+                        const node = document.activeElement!;
+                        const { left, top, right, bottom } = node.getBoundingClientRect();
+                        const { outlineStyle, outlineColor } = getComputedStyle(node);
+                        // O anel fica 2 a 4 px para fora: conta o que está pintado ali, no meio de cada lado, e não o fundo do controle.
+                        const [x, y] = [(left + right) / 2, (top + bottom) / 2];
+                        const papers = [[x, top - 3], [x, bottom + 3], [left - 3, y], [right + 3, y]].flatMap(([pointX, pointY]) => {
+                            for (let each = document.elementFromPoint(pointX, pointY); each; each = each.parentElement) {
+                                const { backgroundColor } = getComputedStyle(each);
 
-            // O vídeo mostra o foco nos controles dele, que são do navegador.
-            return { index: [...document.querySelectorAll(all)].indexOf(node), isVisible: node.matches('video') || (getComputedStyle(node).outlineStyle === 'solid' && bottom > 0 && top < innerHeight), text: node.textContent!.trim() };
-        }, selector);
+                                if (backgroundColor !== 'rgba(0, 0, 0, 0)') {
+                                    return [backgroundColor];
+                                }
+                            }
 
-        if (focus.index >= 0) {
-            expect.soft(focus.isVisible, `foco à vista em "${focus.text}"`).toBe(true);
-            seen.add(focus.index);
+                            return [];
+                        });
+
+                        return { index: [...document.querySelectorAll(all)].indexOf(node), isVideo: node.matches('video'), isOnScreen: bottom > 0 && top < innerHeight, outlineStyle, outlineColor, papers, text: node.textContent!.trim() };
+                    }, selector);
+
+                    // O vídeo mostra o foco nos controles dele, que são do navegador.
+                    if (focus.index >= 0 && !focus.isVideo) {
+                        const ratio = focus.papers.length ? Math.min(...focus.papers.map((paper) => contrast(focus.outlineColor, paper))) : 0;
+                        expect.soft(focus.outlineStyle === 'solid' && focus.isOnScreen, `foco à vista em "${focus.text}"`).toBe(true);
+                        expect.soft(ratio, `contraste do anel de foco em "${focus.text}"`).toBeGreaterThanOrEqual(3);
+                    }
+
+                    focus.index >= 0 && seen.add(focus.index);
+                    await page.keyboard.press(key);
+                }
+
+                expect(seen.size).toBe(total);
+            });
         }
-
-        await page.keyboard.press(key);
     }
-
-    expect(seen.size).toBe(total);
-});
+}
 
 test('os estados do design system mudam a guia de exemplo', async ({ page }) => {
     await open(page, pages[1].url, [768, 1024], 'light', 'reduce');
