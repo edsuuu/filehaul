@@ -10,13 +10,11 @@ from pathlib import Path
 
 # Pares (texto, fundo) que o CSS pode usar. Cor de texto nova entra aqui ou a conferência falha.
 PARES = [
-    ("texto", "fundo"), ("texto", "fundo-2"),
-    ("texto-2", "fundo"), ("texto-2", "fundo-2"),
-    ("link", "fundo"), ("link", "fundo-2"),
-    ("branco", "marinho"), ("nevoa", "marinho"), ("amarelo", "marinho"),
-    ("tela-texto", "tela"), ("tela-fraco", "tela"), ("amarelo", "tela"),
-    ("tela-texto", "marinho"), ("marinho", "amarelo"),
-    ("campo-texto", "campo"), ("campo-realce", "campo"), ("tinta", "papel"), ("tinta-2", "papel"),
+    ("ground-text", "ground"), ("ground-soft", "ground"), ("ground-accent", "ground"), ("ground", "ground-accent"),
+    ("ink", "paper"), ("ink-soft", "paper"), ("paper", "ink"), ("ink", "yellow"),
+    ("band-text", "band"), ("band-soft", "band"), ("yellow", "band"),
+    ("plain-text", "plain"), ("plain-soft", "plain"), ("plain-accent", "plain"),
+    ("screen-text", "screen"), ("screen-soft", "screen"),
 ]
 REPOSITORIO = "https://github.com/edsuuu/filehaul/"
 # Atributos que fazem o navegador buscar alguma coisa.
@@ -71,7 +69,7 @@ def conferir(projeto):
     paginas = sorted(site.glob("*.html"))
     folhas = sorted(site.glob("*.css"))
     if not (site / "index.html").is_file() or not folhas:
-        return ["faltam site/index.html e site/estilo.css"]
+        return ["faltam site/index.html e site/style.css"]
 
     def local(origem, alvo, ids):
         if alvo.startswith("#"):
@@ -133,7 +131,11 @@ def conferir(projeto):
         for tema, a, b in zip(("claro", "escuro"), tokens[texto], tokens[fundo]):
             if contraste(a, b) < 4.5:
                 erros.append(f"contraste {contraste(a, b):.2f} no tema {tema}: --{texto} sobre --{fundo}")
-    textos = {texto for texto, _ in PARES}
+    # --text, --soft, --accent e --surface apontam, em cada superfície, para um token da lista.
+    textos = {texto for texto, _ in PARES} | {"text", "soft", "accent", "surface"}
+    for nome, alvo in re.findall(r"--(text|soft|accent|surface)\s*:\s*var\(--([\w-]+)\)", css):
+        if not any(alvo in par for par in PARES):
+            erros.append(f"--{nome} aponta para --{alvo}, fora dos pares conferidos")
     for valor in re.findall(r"(?<![-\w])color\s*:\s*([^;}]+)", css):
         usado = re.fullmatch(r"var\(--([\w-]+)\)", valor.strip())
         if valor.strip() != "inherit" and (not usado or usado.group(1) not in textos):

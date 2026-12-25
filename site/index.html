@@ -7,126 +7,109 @@
 <meta name="description" content="Envia um arquivo grande de uma máquina para outra pelo terminal, com TLS 1.3, integridade conferida e retomada. Sem conta SSH no destino.">
 <link rel="canonical" href="https://edsuuu.github.io/filehaul/">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%230b1f3a' d='M0 0h32v32H0z'/%3E%3Cpath fill='%23ffcc00' d='M4 4h5v20H4zM11 4h3v20h-3z'/%3E%3Cpath fill='%23f5f7fa' d='M18 8h3v20h-3zM23 8h5v20h-5z'/%3E%3C/svg%3E">
-<link rel="preload" href="fontes/big-shoulders-display-800.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="estilo.css">
+<link rel="preload" href="fonts/big-shoulders-display-800.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
-<a class="pular" href="#conteudo">Pular para o conteúdo</a>
+<a class="skip" href="#conteudo">Pular para o conteúdo</a>
 
-<header class="topo dobra">
-  <a class="marca" href="#conteudo"><svg class="simbolo" viewBox="0 0 32 32" aria-hidden="true"><path class="fundo" d="M0 0h32v32H0z"/><path class="antes" d="M4 4h5v20H4zM11 4h3v20h-3z"/><path class="depois" d="M18 8h3v20h-3zM23 8h5v20h-5z"/></svg>filehaul</a>
-  <nav aria-label="Seções">
-    <a href="#comparacao">Tempos</a>
-    <a href="#uso">Uso</a>
-    <a href="#retomada">Retomada</a>
-    <a href="#seguranca">Segurança</a>
-    <a href="https://github.com/edsuuu/filehaul">Código</a>
+<header class="top">
+  <a class="brand" href="#conteudo"><svg class="symbol" viewBox="0 0 32 32" aria-hidden="true"><path class="back" d="M0 0h32v32H0z"/><path class="before" d="M4 4h5v20H4zM11 4h3v20h-3z"/><path class="after" d="M18 8h3v20h-3zM23 8h5v20h-5z"/></svg>filehaul</a>
+  <nav aria-label="Campos da guia">
+    <span class="nav-title" aria-hidden="true">Campos</span>
+    <ol class="index">
+      <li><a href="#uso"><b>1</b> <span>Uso</span></a></li>
+      <li><a href="#seguranca"><b>2</b> <span>Defesas</span></a></li>
+      <li><a href="#retomada"><b>3</b> <span>Retomada</span></a></li>
+      <li><a href="#comparacao"><b>4</b> <span>Tempos</span></a></li>
+      <li><a href="#gravacao"><b>5</b> <span>Vídeo</span></a></li>
+    </ol>
   </nav>
+  <a class="code-link" href="https://github.com/edsuuu/filehaul">Código</a>
 </header>
 
 <main id="conteudo">
-<div class="dobra">
-<div class="chamada">
-  <h1><span>Caiu no meio?</span> <em>Repita o comando.</em></h1>
-  <div>
-    <p>filehaul envia um arquivo grande de uma máquina para outra pelo terminal, sem conta SSH no destino e sem serviço de terceiros. O que já chegou não viaja de novo.</p>
-    <a href="#uso">Instalar e enviar o primeiro arquivo</a>
-  </div>
-</div>
-
-<div class="remessa">
-  <div class="guia" role="group" aria-label="Guia de remessa de video.mkv: o envio caiu na metade e o mesmo comando levou o resto">
-    <div class="canhoto">
-      <div class="linha alto">
-        <p><span class="campo">Conteúdo</span><span class="conteudo">video.mkv</span></p>
-        <p><span class="campo">Peso total</span><b>1 GiB, 256 volumes de 4 MiB</b></p>
+<div class="fold">
+<article class="waybill" data-state="verified" style="--cut: 0.5078" aria-label="Guia de remessa de video.mkv: o envio caiu na metade e o mesmo comando levou o resto">
+  <div class="sheet">
+    <header class="waybill-head">
+      <p class="waybill-name">Guia de remessa</p>
+      <div>
+        <h1><span>Caiu no meio?</span> <span>Repita o comando.</span></h1>
+        <p>filehaul envia um arquivo grande de uma máquina para outra pelo terminal, sem conta SSH no destino e sem serviço de terceiros. O que já chegou não viaja de novo.</p>
       </div>
-      <p><span class="campo">1ª viagem</span><span class="peso"><span data-peso><!-- peso1:inicio -->520<!-- peso1:fim --></span> <small>MiB</small></span></p>
-      <div class="volumes antes" role="img" aria-label="Volumes que chegaram antes da queda"><!-- volumes1:inicio --><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><!-- volumes1:fim --></div>
-      <p class="pe">Ctrl-C na metade. Estes volumes ficam no destino, no arquivo parcial.</p>
-    </div>
-    <div class="canhoto">
-      <div class="linha alto">
-        <p><span class="campo">Destino</span><span class="conteudo">recebidos/</span></p>
-        <p class="carimbo" data-estado="conferido">Conferido</p>
+      <p class="stamp">Conferido</p>
+    </header>
+
+    <dl class="fields">
+      <div><dt><span class="number">1</span> Remetente</dt><dd>este terminal</dd><dd class="note">roda <code>filehaul enviar</code></dd></div>
+      <div><dt><span class="number">2</span> Destinatário</dt><dd>recebidos/</dd><dd class="note">roda <code>filehaul receber</code></dd></div>
+      <div><dt><span class="number">3</span> Conteúdo</dt><dd>video.mkv</dd><dd class="note">256 volumes de 4 MiB</dd></div>
+      <div class="weight-field">
+        <dt><span class="number">4</span> Peso total</dt>
+        <dd class="weight">1 GiB</dd>
+        <dd class="scale" style="--load: 1">
+          <svg viewBox="0 0 144 80" aria-hidden="true"><path class="arc" d="M10 72a62 62 0 0 1 124 0"/><path class="ticks" d="M10 72h11M28.2 28.2l7.7 7.7M72 10v11M115.8 28.2l-7.7 7.7M134 72h-11"/><path class="needle" d="M69 72L72 20L75 72z"/><circle class="hub" cx="72" cy="72" r="6"/></svg>
+          <span><b data-load>1024</b> MiB <span class="place">no destino</span></span>
+        </dd>
       </div>
-      <p><span class="campo">2ª viagem, mesmo comando</span><span class="peso"><span data-peso><!-- peso2:inicio -->504<!-- peso2:fim --></span> <small>MiB</small></span></p>
-      <div class="volumes" role="img" aria-label="Volumes enviados depois da queda"><!-- volumes2:inicio --><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><!-- volumes2:fim --></div>
-      <div class="pe lacre"><!-- lacre:inicio --><span class="campo">Lacre: a raiz do arquivo</span><svg viewBox="0 0 301 40" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0h2v40h-2zM6 0h2v40h-2zM11 0h2v40h-2zM15 0h4v40h-4zM23 0h4v40h-4zM31 0h4v40h-4zM37 0h2v40h-2zM43 0h1v40h-1zM48 0h3v40h-3zM52 0h2v40h-2zM55 0h2v40h-2zM58 0h3v40h-3zM62 0h3v40h-3zM69 0h1v40h-1zM71 0h1v40h-1zM73 0h2v40h-2zM78 0h2v40h-2zM81 0h1v40h-1zM83 0h4v40h-4zM91 0h3v40h-3zM96 0h4v40h-4zM104 0h4v40h-4zM112 0h1v40h-1zM116 0h3v40h-3zM121 0h1v40h-1zM126 0h2v40h-2zM132 0h1v40h-1zM137 0h2v40h-2zM140 0h1v40h-1zM143 0h4v40h-4zM148 0h2v40h-2zM152 0h4v40h-4zM159 0h3v40h-3zM164 0h3v40h-3zM169 0h4v40h-4zM177 0h1v40h-1zM179 0h3v40h-3zM185 0h1v40h-1zM187 0h2v40h-2zM191 0h4v40h-4zM197 0h2v40h-2zM201 0h2v40h-2zM205 0h4v40h-4zM211 0h4v40h-4zM217 0h1v40h-1zM221 0h4v40h-4zM226 0h2v40h-2zM230 0h3v40h-3zM235 0h2v40h-2zM238 0h2v40h-2zM241 0h2v40h-2zM244 0h3v40h-3zM249 0h1v40h-1zM251 0h3v40h-3zM255 0h1v40h-1zM258 0h4v40h-4zM264 0h4v40h-4zM269 0h1v40h-1zM273 0h1v40h-1zM276 0h3v40h-3zM281 0h3v40h-3zM286 0h3v40h-3zM292 0h2v40h-2zM297 0h4v40h-4z"/></svg><code>765ffd738448b00640f9ff2937341c5e99f0a05d55dd2c594449081dc2199a6d</code><!-- lacre:fim --></div>
+    </dl>
+
+    <div class="trips">
+      <h2 class="field-name"><span class="number">5</span> Viagens</h2>
+      <ol>
+        <li class="trip" data-state="interrupted" style="--done: 1">
+          <span class="trip-name">1ª viagem</span>
+          <span class="rail"><span class="run"><i></i></span></span>
+          <p class="load"><b><span data-weight><!-- weight1:start -->520<!-- weight1:end --></span> MiB</b> <span class="after-trip">Ctrl-C na metade. O que chegou fica no destino.</span></p>
+        </li>
+        <li class="trip second" data-state="verified" style="--done: 1">
+          <span class="trip-name">2ª viagem</span>
+          <span class="rail"><span class="run"><i></i></span></span>
+          <p class="load"><b><span data-weight><!-- weight2:start -->504<!-- weight2:end --></span> MiB</b> <span class="after-trip">O mesmo comando leva só o resto.</span></p>
+        </li>
+      </ol>
+      <p class="ruler" aria-hidden="true"><span>0</span><span>512 MiB</span><span>1 GiB</span></p>
     </div>
+
+    <div class="seal"><!-- seal:start --><h2 class="field-name">Lacre: a raiz do arquivo</h2><svg viewBox="0 0 301 40" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0h2v40h-2zM6 0h2v40h-2zM11 0h2v40h-2zM15 0h4v40h-4zM23 0h4v40h-4zM31 0h4v40h-4zM37 0h2v40h-2zM43 0h1v40h-1zM48 0h3v40h-3zM52 0h2v40h-2zM55 0h2v40h-2zM58 0h3v40h-3zM62 0h3v40h-3zM69 0h1v40h-1zM71 0h1v40h-1zM73 0h2v40h-2zM78 0h2v40h-2zM81 0h1v40h-1zM83 0h4v40h-4zM91 0h3v40h-3zM96 0h4v40h-4zM104 0h4v40h-4zM112 0h1v40h-1zM116 0h3v40h-3zM121 0h1v40h-1zM126 0h2v40h-2zM132 0h1v40h-1zM137 0h2v40h-2zM140 0h1v40h-1zM143 0h4v40h-4zM148 0h2v40h-2zM152 0h4v40h-4zM159 0h3v40h-3zM164 0h3v40h-3zM169 0h4v40h-4zM177 0h1v40h-1zM179 0h3v40h-3zM185 0h1v40h-1zM187 0h2v40h-2zM191 0h4v40h-4zM197 0h2v40h-2zM201 0h2v40h-2zM205 0h4v40h-4zM211 0h4v40h-4zM217 0h1v40h-1zM221 0h4v40h-4zM226 0h2v40h-2zM230 0h3v40h-3zM235 0h2v40h-2zM238 0h2v40h-2zM241 0h2v40h-2zM244 0h3v40h-3zM249 0h1v40h-1zM251 0h3v40h-3zM255 0h1v40h-1zM258 0h4v40h-4zM264 0h4v40h-4zM269 0h1v40h-1zM273 0h1v40h-1zM276 0h3v40h-3zM281 0h3v40h-3zM286 0h3v40h-3zM292 0h2v40h-2zM297 0h4v40h-4z"/></svg><code>765ffd738448b00640f9ff2937341c5e99f0a05d55dd2c594449081dc2199a6d</code><!-- seal:end --></div>
   </div>
 
-  <div class="terminal">
-    <pre tabindex="0" role="region" aria-label="Sessão gravada no terminal"><code><!-- sessao:inicio --><span data-estado="enviando">$ filehaul enviar - video.mkv --limite 50M &lt; bilhete.txt</span>
-<span data-estado="enviando" data-quadros="[[0.0, &quot;  0%  8.0 MiB de 1.0 GiB  19.9 MiB/s  resta 0:00:52&quot;], [0.2, &quot;  1%  20.0 MiB de 1.0 GiB  39.6 MiB/s  resta 0:00:26&quot;], [0.4, &quot;  2%  28.0 MiB de 1.0 GiB  39.6 MiB/s  resta 0:00:26&quot;], [0.61, &quot;  3%  40.0 MiB de 1.0 GiB  44.5 MiB/s  resta 0:00:23&quot;], [0.81, &quot;  4%  48.0 MiB de 1.0 GiB  43.4 MiB/s  resta 0:00:23&quot;], [1.02, &quot;  5%  60.0 MiB de 1.0 GiB  46.0 MiB/s  resta 0:00:21&quot;], [1.22, &quot;  7%  72.0 MiB de 1.0 GiB  47.8 MiB/s  resta 0:00:20&quot;], [1.42, &quot;  7%  80.0 MiB de 1.0 GiB  46.8 MiB/s  resta 0:00:21&quot;], [1.63, &quot;  8%  92.0 MiB de 1.0 GiB  48.2 MiB/s  resta 0:00:20&quot;], [1.83, &quot;  9%  100.0 MiB de 1.0 GiB  47.3 MiB/s  resta 0:00:20&quot;], [2.03, &quot; 10%  112.0 MiB de 1.0 GiB  48.4 MiB/s  resta 0:00:19&quot;], [2.24, &quot; 11%  120.0 MiB de 1.0 GiB  47.6 MiB/s  resta 0:00:19&quot;], [2.44, &quot; 12%  132.0 MiB de 1.0 GiB  48.5 MiB/s  resta 0:00:19&quot;], [2.64, &quot; 13%  140.0 MiB de 1.0 GiB  47.8 MiB/s  resta 0:00:19&quot;], [2.85, &quot; 14%  152.0 MiB de 1.0 GiB  48.6 MiB/s  resta 0:00:18&quot;], [3.05, &quot; 15%  160.0 MiB de 1.0 GiB  47.9 MiB/s  resta 0:00:19&quot;], [3.25, &quot; 16%  172.0 MiB de 1.0 GiB  48.6 MiB/s  resta 0:00:18&quot;], [3.46, &quot; 17%  180.0 MiB de 1.0 GiB  48.1 MiB/s  resta 0:00:18&quot;], [3.66, &quot; 18%  192.0 MiB de 1.0 GiB  48.7 MiB/s  resta 0:00:18&quot;], [3.87, &quot; 19%  204.0 MiB de 1.0 GiB  49.2 MiB/s  resta 0:00:17&quot;], [4.07, &quot; 20%  212.0 MiB de 1.0 GiB  48.7 MiB/s  resta 0:00:17&quot;], [4.27, &quot; 21%  224.0 MiB de 1.0 GiB  49.2 MiB/s  resta 0:00:17&quot;], [4.48, &quot; 22%  232.0 MiB de 1.0 GiB  48.7 MiB/s  resta 0:00:17&quot;], [4.68, &quot; 23%  244.0 MiB de 1.0 GiB  49.2 MiB/s  resta 0:00:16&quot;], [4.89, &quot; 24%  252.0 MiB de 1.0 GiB  48.8 MiB/s  resta 0:00:16&quot;], [5.09, &quot; 25%  264.0 MiB de 1.0 GiB  49.1 MiB/s  resta 0:00:16&quot;], [5.29, &quot; 26%  272.0 MiB de 1.0 GiB  48.8 MiB/s  resta 0:00:16&quot;], [5.49, &quot; 27%  284.0 MiB de 1.0 GiB  49.2 MiB/s  resta 0:00:16&quot;], [5.69, &quot; 28%  296.0 MiB de 1.0 GiB  49.5 MiB/s  resta 0:00:15&quot;], [5.9, &quot; 29%  304.0 MiB de 1.0 GiB  49.2 MiB/s  resta 0:00:15&quot;], [6.1, &quot; 30%  316.0 MiB de 1.0 GiB  49.5 MiB/s  resta 0:00:15&quot;], [6.31, &quot; 31%  324.0 MiB de 1.0 GiB  49.2 MiB/s  resta 0:00:15&quot;], [6.51, &quot; 32%  336.0 MiB de 1.0 GiB  49.5 MiB/s  resta 0:00:14&quot;], [6.71, &quot; 33%  344.0 MiB de 1.0 GiB  49.2 MiB/s  resta 0:00:14&quot;], [6.92, &quot; 34%  356.0 MiB de 1.0 GiB  49.5 MiB/s  resta 0:00:14&quot;], [7.12, &quot; 35%  364.0 MiB de 1.0 GiB  49.2 MiB/s  resta 0:00:14&quot;], [7.33, &quot; 36%  376.0 MiB de 1.0 GiB  49.4 MiB/s  resta 0:00:14&quot;], [7.53, &quot; 37%  384.0 MiB de 1.0 GiB  49.2 MiB/s  resta 0:00:14&quot;], [7.74, &quot; 38%  396.0 MiB de 1.0 GiB  49.4 MiB/s  resta 0:00:13&quot;], [7.94, &quot; 39%  404.0 MiB de 1.0 GiB  49.1 MiB/s  resta 0:00:13&quot;], [8.15, &quot; 40%  416.0 MiB de 1.0 GiB  49.4 MiB/s  resta 0:00:13&quot;], [8.35, &quot; 41%  428.0 MiB de 1.0 GiB  49.6 MiB/s  resta 0:00:13&quot;], [8.58, &quot; 42%  436.0 MiB de 1.0 GiB  49.4 MiB/s  resta 0:00:12&quot;], [8.78, &quot; 43%  448.0 MiB de 1.0 GiB  49.4 MiB/s  resta 0:00:12&quot;], [8.98, &quot; 44%  460.0 MiB de 1.0 GiB  49.6 MiB/s  resta 0:00:12&quot;], [9.18, &quot; 45%  468.0 MiB de 1.0 GiB  49.4 MiB/s  resta 0:00:12&quot;], [9.39, &quot; 46%  480.0 MiB de 1.0 GiB  49.6 MiB/s  resta 0:00:11&quot;], [9.59, &quot; 47%  488.0 MiB de 1.0 GiB  49.4 MiB/s  resta 0:00:11&quot;], [9.79, &quot; 48%  500.0 MiB de 1.0 GiB  49.6 MiB/s  resta 0:00:11&quot;], [10.0, &quot; 49%  508.0 MiB de 1.0 GiB  49.4 MiB/s  resta 0:00:11&quot;], [10.0, &quot; 50%  520.0 MiB de 1.0 GiB  49.6 MiB/s  resta 0:00:11           ^C&quot;]]"> 50%  520.0 MiB de 1.0 GiB  49.6 MiB/s  resta 0:00:11           ^C</span>
-<span data-estado="retomando">$ filehaul enviar - video.mkv --limite 50M &lt; bilhete.txt</span>
-<span data-estado="retomando" data-quadros="[[0.0, &quot;  0%  0 B de 1.0 GiB  conferindo o destino&quot;], [0.2, &quot;  0%  0 B de 1.0 GiB  conferindo o destino&quot;], [0.4, &quot; 41%  424.0 MiB de 1.0 GiB&quot;], [0.6, &quot; 51%  528.0 MiB de 1.0 GiB  19.9 MiB/s  resta 0:00:25&quot;], [0.81, &quot; 52%  540.0 MiB de 1.0 GiB  39.8 MiB/s  resta 0:00:13&quot;], [1.01, &quot; 53%  548.0 MiB de 1.0 GiB  39.6 MiB/s  resta 0:00:13&quot;], [1.22, &quot; 54%  560.0 MiB de 1.0 GiB  44.4 MiB/s  resta 0:00:11&quot;], [1.42, &quot; 55%  568.0 MiB de 1.0 GiB  43.3 MiB/s  resta 0:00:11&quot;], [1.62, &quot; 56%  580.0 MiB de 1.0 GiB  46.0 MiB/s  resta 0:00:10&quot;], [1.83, &quot; 57%  588.0 MiB de 1.0 GiB  45.0 MiB/s  resta 0:00:10&quot;], [2.03, &quot; 58%  600.0 MiB de 1.0 GiB  46.7 MiB/s  resta 0:00:10&quot;], [2.24, &quot; 59%  612.0 MiB de 1.0 GiB  48.1 MiB/s  resta 0:00:09&quot;], [2.44, &quot; 60%  620.0 MiB de 1.0 GiB  47.2 MiB/s  resta 0:00:09&quot;], [2.64, &quot; 61%  632.0 MiB de 1.0 GiB  48.2 MiB/s  resta 0:00:09&quot;], [2.85, &quot; 62%  640.0 MiB de 1.0 GiB  47.5 MiB/s  resta 0:00:09&quot;], [3.05, &quot; 63%  652.0 MiB de 1.0 GiB  48.4 MiB/s  resta 0:00:08&quot;], [3.25, &quot; 64%  660.0 MiB de 1.0 GiB  47.7 MiB/s  resta 0:00:08&quot;], [3.45, &quot; 65%  672.0 MiB de 1.0 GiB  48.5 MiB/s  resta 0:00:08&quot;], [3.66, &quot; 66%  680.0 MiB de 1.0 GiB  47.9 MiB/s  resta 0:00:08&quot;], [3.86, &quot; 67%  692.0 MiB de 1.0 GiB  48.6 MiB/s  resta 0:00:07&quot;], [4.06, &quot; 68%  700.0 MiB de 1.0 GiB  48.1 MiB/s  resta 0:00:07&quot;], [4.27, &quot; 69%  712.0 MiB de 1.0 GiB  48.7 MiB/s  resta 0:00:07&quot;], [4.47, &quot; 70%  720.0 MiB de 1.0 GiB  48.2 MiB/s  resta 0:00:07&quot;], [4.68, &quot; 71%  732.0 MiB de 1.0 GiB  48.7 MiB/s  resta 0:00:06&quot;], [4.88, &quot; 72%  744.0 MiB de 1.0 GiB  49.2 MiB/s  resta 0:00:06&quot;], [5.08, &quot; 73%  752.0 MiB de 1.0 GiB  48.7 MiB/s  resta 0:00:06&quot;], [5.29, &quot; 74%  764.0 MiB de 1.0 GiB  49.1 MiB/s  resta 0:00:06&quot;], [5.49, &quot; 75%  772.0 MiB de 1.0 GiB  48.7 MiB/s  resta 0:00:06&quot;], [5.7, &quot; 76%  784.0 MiB de 1.0 GiB  49.1 MiB/s  resta 0:00:05&quot;], [5.91, &quot; 77%  792.0 MiB de 1.0 GiB  48.8 MiB/s  resta 0:00:05&quot;], [6.11, &quot; 78%  804.0 MiB de 1.0 GiB  49.1 MiB/s  resta 0:00:05&quot;], [6.31, &quot; 79%  812.0 MiB de 1.0 GiB  48.8 MiB/s  resta 0:00:05&quot;], [6.51, &quot; 80%  824.0 MiB de 1.0 GiB  49.1 MiB/s  resta 0:00:05&quot;], [6.71, &quot; 81%  836.0 MiB de 1.0 GiB  49.4 MiB/s  resta 0:00:04&quot;], [6.92, &quot; 82%  844.0 MiB de 1.0 GiB  49.1 MiB/s  resta 0:00:04&quot;], [7.13, &quot; 83%  856.0 MiB de 1.0 GiB  49.4 MiB/s  resta 0:00:04&quot;], [7.33, &quot; 84%  864.0 MiB de 1.0 GiB  49.1 MiB/s  resta 0:00:04&quot;], [7.53, &quot; 85%  876.0 MiB de 1.0 GiB  49.4 MiB/s  resta 0:00:03&quot;], [7.73, &quot; 86%  884.0 MiB de 1.0 GiB  49.1 MiB/s  resta 0:00:03&quot;], [7.94, &quot; 87%  896.0 MiB de 1.0 GiB  49.4 MiB/s  resta 0:00:03&quot;], [8.14, &quot; 88%  904.0 MiB de 1.0 GiB  49.1 MiB/s  resta 0:00:03&quot;], [8.34, &quot; 89%  916.0 MiB de 1.0 GiB  49.4 MiB/s  resta 0:00:03&quot;], [8.54, &quot; 90%  924.0 MiB de 1.0 GiB  49.2 MiB/s  resta 0:00:03&quot;], [8.74, &quot; 91%  936.0 MiB de 1.0 GiB  49.4 MiB/s  resta 0:00:02&quot;], [8.95, &quot; 92%  944.0 MiB de 1.0 GiB  49.2 MiB/s  resta 0:00:02&quot;], [9.16, &quot; 93%  956.0 MiB de 1.0 GiB  49.4 MiB/s  resta 0:00:02&quot;], [9.36, &quot; 94%  964.0 MiB de 1.0 GiB  49.1 MiB/s  resta 0:00:02&quot;], [9.56, &quot; 95%  976.0 MiB de 1.0 GiB  49.4 MiB/s  resta 0:00:01&quot;], [9.76, &quot; 96%  988.0 MiB de 1.0 GiB  49.6 MiB/s  resta 0:00:01&quot;], [9.97, &quot; 97%  996.0 MiB de 1.0 GiB  49.4 MiB/s  resta 0:00:01&quot;], [10.21, &quot; 98%  1008.0 MiB de 1.0 GiB  49.6 MiB/s  resta 0:00:01&quot;], [10.38, &quot; 99%  1016.0 MiB de 1.0 GiB  49.3 MiB/s  resta 0:00:01&quot;], [10.57, &quot;100%  1.0 GiB de 1.0 GiB  esperando o destino conferir&quot;], [10.6, &quot;100%  1.0 GiB de 1.0 GiB  esperando o destino conferir&quot;]]">concluido nome=video.mkv bytes=1073741824 enviados=528482304 reaproveitados=545259520 segundos=10.999 raiz=765ffd738448b00640f9ff2937341c5e99f0a05d55dd2c594449081dc2199a6d</span>
-<span data-estado="conferido">$ filehaul raiz recebidos/video.mkv</span>
-<span data-estado="conferido">765ffd738448b00640f9ff2937341c5e99f0a05d55dd2c594449081dc2199a6d</span>
-<span data-estado="conferido">$</span><!-- sessao:fim --></code></pre>
-    <div class="lado">
-      <button class="botao" type="button" hidden>Repetir a sessão</button>
-      <p>Sessão real gravada, com 1 GiB limitado a 50 MiB/s e as duas pontas no mesmo computador. A repetição passa três vezes mais rápido.</p>
+  <div class="stub">
+    <div class="command-row">
+      <pre class="command"><span class="prompt" aria-hidden="true">$ </span><code>filehaul enviar - video.mkv &lt; bilhete.txt</code></pre>
+      <button class="button solid" type="button" data-copy="filehaul enviar - video.mkv &lt; bilhete.txt" hidden>Copiar</button>
+    </div>
+    <p class="output" data-output><!-- output:start -->concluido nome=video.mkv bytes=1073741824 enviados=528482304 reaproveitados=545259520 segundos=10.999<!-- output:end --></p>
+    <div class="stub-foot">
+      <a class="go" href="#uso">Instalar e enviar o primeiro arquivo</a>
+      <p>Sessão real gravada: 1 GiB limitado a 50 MiB/s, com as duas pontas no mesmo computador. Aqui ela passa três vezes mais rápido.</p>
+      <button class="button" type="button" data-play hidden>Repetir</button>
     </div>
   </div>
+</article>
 </div>
-</div>
 
-<section id="comparacao" class="faixa-marinho" aria-labelledby="t-comparacao">
-  <h2 id="t-comparacao">Quanto falta depois da queda</h2>
-  <p class="abre">Envio de 2 GiB cortado em 50% e repetido. O tempo vai da queda até concluir, com todos limitados a 50 MiB/s.</p>
-  <ul class="tempos" style="--maior: 54.39">
-    <li class="nosso">
-      <span class="nome">filehaul <small>leva só a metade que faltava</small></span>
-      <span class="tempo"><span data-medido>21,85</span> <small>s</small></span>
-      <span class="pista" style="--v: 21.85"><span></span></span>
-    </li>
-    <li>
-      <span class="nome">rsync <span class="junto">--partial</span> <span class="junto">--append</span> <small>leva só a metade que faltava</small></span>
-      <span class="tempo"><span data-medido>26,72</span> <small>s</small></span>
-      <span class="pista" style="--v: 26.72"><span></span></span>
-    </li>
-    <li>
-      <span class="nome">scp <small>leva os 2 GiB de novo</small></span>
-      <span class="tempo"><span data-medido>54,39</span> <small>s</small></span>
-      <span class="pista" style="--v: 54.39"><span></span></span>
-    </li>
-  </ul>
+<section id="uso" class="band" aria-labelledby="t-uso">
+  <h2 id="t-uso"><span class="number">1</span> Dois terminais, um bilhete</h2>
+  <p class="lead">O destino mostra um bilhete de uma linha e a origem envia com ele. As duas máquinas precisam se alcançar por rede: LAN, VPN ou IP com porta aberta.</p>
 
-  <table>
-    <caption>Os mesmos 2 GiB sem queda e sem limite</caption>
-    <thead><tr><th scope="col">Ferramenta</th><th scope="col">Tempo</th><th scope="col">Vazão</th></tr></thead>
-    <tbody>
-      <tr class="nosso"><th scope="row">filehaul</th><td class="numero"><span data-medido>2,70</span> <small>s</small></td><td class="numero"><span data-medido>759</span> <small>MiB/s</small></td></tr>
-      <tr><th scope="row">scp</th><td class="numero"><span data-medido>12,94</span> <small>s</small></td><td class="numero"><span data-medido>158</span> <small>MiB/s</small></td></tr>
-      <tr><th scope="row">rsync</th><td class="numero"><span data-medido>17,45</span> <small>s</small></td><td class="numero"><span data-medido>117</span> <small>MiB/s</small></td></tr>
-    </tbody>
-  </table>
-
-  <p class="miudo">Mediana de 5 rodadas num Apple M2 com macOS <span data-medido>27.2.1</span>, em <span data-medido>2026-12-23</span>, tudo em <code>127.0.0.1</code> e com a máquina dividida com outros trabalhos. Isso mede processador, disco e o custo do protocolo, não a rede: numa rede mais lenta, a diferença sem queda tende a sumir. O tempo do filehaul inclui o <code>fsync</code> no destino; <code>scp</code> e <code>rsync</code> não fazem por padrão.</p>
-  <p><a href="https://github.com/edsuuu/filehaul/blob/main/docs/comparacao.md">Método, versões e faixa entre rodadas</a></p>
-</section>
-
-<section id="uso" aria-labelledby="t-uso">
-  <h2 id="t-uso">Dois terminais, um bilhete</h2>
-  <p class="abre">O destino mostra um bilhete de uma linha e a origem envia com ele. As duas máquinas precisam se alcançar por rede: LAN, VPN ou IP com porta aberta.</p>
-
-  <div class="etiqueta">
+  <div class="label">
     <div>
       <h3>Para</h3>
       <p>Comece pela máquina que recebe</p>
-      <pre class="comando">filehaul receber ~/recebidos</pre>
-      <p>Mostra o bilhete e fica no ar, gravando um envio depois do outro, até <span class="junto">Ctrl-C</span>.</p>
+      <pre class="command">filehaul receber ~/recebidos</pre>
+      <p>Mostra o bilhete e fica no ar, gravando um envio depois do outro, até <span class="keep">Ctrl-C</span>.</p>
     </div>
     <div>
       <h3>De</h3>
       <p>Depois, na máquina que envia</p>
-      <pre class="comando">filehaul enviar 'filehaul1://…' video.mkv</pre>
+      <pre class="command">filehaul enviar 'filehaul1://…' video.mkv</pre>
       <p>Mostra porcentagem, vazão e tempo restante. No fim, os dois lados imprimem a mesma raiz.</p>
     </div>
-    <div class="bilhete">
-      <span class="campo">O bilhete</span>
-      <dl class="partes">
+    <div class="ticket">
+      <h4>O bilhete</h4>
+      <dl class="parts">
         <div><dt>filehaul1://192.0.2.10:4210/</dt><dd>onde o destino escuta</dd></div>
         <div><dt>9f3c…64 dígitos…a1</dt><dd>a impressão do certificado dele</dd></div>
         <div><dt>77e0…32 dígitos…5b</dt><dd>o token que autoriza gravar</dd></div>
@@ -134,42 +117,59 @@
     </div>
   </div>
 
-  <div class="instalar">
+  <div class="install">
     <div>
       <h3>Instalar nas duas máquinas</h3>
       <p>Precisa de Rust 1.91 ou mais novo e de um compilador C.</p>
     </div>
-    <pre class="comando">git clone https://github.com/edsuuu/filehaul
+    <pre class="command">git clone https://github.com/edsuuu/filehaul
 cd filehaul
 cargo install --path . --locked</pre>
   </div>
 </section>
 
-<section id="retomada" aria-labelledby="t-retomada">
-  <h2 id="t-retomada">Só vai o que falta</h2>
-  <p class="abre">Não existe diário nem arquivo de estado. O que está no disco do destino é conferido pelo conteúdo, volume por volume.</p>
+<section id="seguranca" aria-labelledby="t-seguranca">
+  <h2 id="t-seguranca"><span class="number">2</span> Quem tenta o quê, e o que impede</h2>
+  <p class="lead">O bilhete é um segredo: quem o tem grava arquivos novos na pasta do destino.</p>
+  <dl class="defenses">
+    <div><dt>Ler o arquivo na rede</dt>
+    <dd>TLS 1.3, e só ele: versões anteriores nem são compiladas.</dd></div>
+    <div><dt>Passar-se pelo destino</dt>
+    <dd>A origem só fala com o certificado cuja impressão está no bilhete, e exige a assinatura feita com a chave dele.</dd></div>
+    <div><dt>Gravar sem o bilhete</dt>
+    <dd>Antes do token, o destino só aceita um quadro de 16 bytes e não cria arquivo. Há teto de conexões e prazo para se identificar.</dd></div>
+    <div><dt>Copiar o bilhete da máquina</dt>
+    <dd><code>filehaul enviar - video.mkv</code> lê o bilhete da entrada padrão, fora do <code>ps</code> e do histórico. <code class="keep">--novo-bilhete</code> invalida o anterior.</dd></div>
+    <div><dt>Escapar da pasta</dt>
+    <dd>Nome com caminho é recusado, link simbólico não é seguido e arquivo existente não é sobrescrito sem <code class="keep">--sobrescrever</code>.</dd></div>
+  </dl>
+  <figure class="print refusal">
+    <a href="media/recusa.png"><img src="media/recusa.png" width="1536" height="464" loading="lazy" alt="Terminal em que o envio com o nome ../.zshrc é recusado e a pasta de destino só tem video.mkv"></a>
+    <figcaption>Um nome que tenta sair da pasta, recusado antes de conectar.</figcaption>
+  </figure>
+</section>
 
-  <div class="esquema">
+<section id="retomada" class="plain" aria-labelledby="t-retomada">
+  <h2 id="t-retomada"><span class="number">3</span> Só vai o que falta</h2>
+  <p class="lead">Não existe diário nem arquivo de estado. O que está no disco do destino é conferido pelo conteúdo, em volumes de 4 MiB.</p>
+
+  <div class="diagram">
     <h3>No disco do destino, depois da queda</h3>
-    <div class="volumes" role="img" aria-label="Esquema: quinze dos 32 volumes chegaram, um deles estragado; os outros 17 faltam">
-      <i class="antes"></i><i class="antes"></i><i class="antes"></i><i class="antes"></i><i class="antes"></i><i class="antes"></i><i class="antes"></i><i class="antes"></i><i class="estragado"></i><i class="antes"></i><i class="antes"></i><i class="antes"></i><i class="antes"></i><i class="antes"></i><i class="antes"></i><i class="vazio"></i><i class="vazio"></i><i class="vazio"></i><i class="vazio"></i><i class="vazio"></i><i class="vazio"></i><i class="vazio"></i><i class="vazio"></i><i class="vazio"></i><i class="vazio"></i><i class="vazio"></i><i class="vazio"></i><i class="vazio"></i><i class="vazio"></i><i class="vazio"></i><i class="vazio"></i><i class="vazio"></i>
-    </div>
+    <div class="strip" role="img" aria-label="Esquema: quase metade do arquivo está no destino, com um volume estragado no meio; o resto falta"><i class="kept" style="--n: 8"></i><i class="damaged" style="--n: 1"></i><i class="kept" style="--n: 6"></i><i class="none" style="--n: 17"></i></div>
     <h3>O que atravessa a rede quando você repete</h3>
-    <div class="volumes" role="img" aria-label="Esquema: atravessam a rede só o volume estragado e os 17 que faltavam">
-      <i class="vazio"></i><i class="vazio"></i><i class="vazio"></i><i class="vazio"></i><i class="vazio"></i><i class="vazio"></i><i class="vazio"></i><i class="vazio"></i><i></i><i class="vazio"></i><i class="vazio"></i><i class="vazio"></i><i class="vazio"></i><i class="vazio"></i><i class="vazio"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
-    </div>
-    <ul class="legenda">
-      <li><span class="volumes" aria-hidden="true"><i class="antes"></i></span>íntegro no destino</li>
-      <li><span class="volumes" aria-hidden="true"><i class="estragado"></i></span>estragado</li>
-      <li><span class="volumes" aria-hidden="true"><i></i></span>enviado</li>
-      <li><span class="volumes" aria-hidden="true"><i class="vazio"></i></span>nada a fazer ou ainda por chegar</li>
+    <div class="strip" role="img" aria-label="Esquema: atravessam a rede só o volume estragado e a parte que faltava"><i class="none" style="--n: 8"></i><i class="sent" style="--n: 1"></i><i class="none" style="--n: 6"></i><i class="sent" style="--n: 17"></i></div>
+    <ul class="legend">
+      <li><span class="strip" aria-hidden="true"><i class="kept"></i></span>íntegro no destino</li>
+      <li><span class="strip" aria-hidden="true"><i class="damaged"></i></span>estragado</li>
+      <li><span class="strip" aria-hidden="true"><i class="sent"></i></span>enviado</li>
+      <li><span class="strip" aria-hidden="true"><i class="none"></i></span>nada a fazer ou ainda por chegar</li>
     </ul>
   </div>
 
-  <ol class="passos">
+  <ol class="steps">
     <li>
       <h3>Caiu</h3>
-      <p>O que chegou fica em <code>video.mkv<wbr><span class="junto">.filehaul-parcial</span></code>. O nome final ainda não existe.</p>
+      <p>O que chegou fica em <code>video.mkv<wbr><span class="keep">.filehaul-parcial</span></code>. O nome final ainda não existe.</p>
     </li>
     <li>
       <h3>Confere</h3>
@@ -182,52 +182,72 @@ cargo install --path . --locked</pre>
   </ol>
 </section>
 
-<section id="gravacao" aria-labelledby="t-gravacao" class="faixa-marinho">
-  <h2 id="t-gravacao">A queda, gravada</h2>
-  <p class="abre">Envio, Ctrl-C na metade, o mesmo comando de novo e a raiz conferida no destino.</p>
+<section id="comparacao" class="band" aria-labelledby="t-comparacao">
+  <h2 id="t-comparacao"><span class="number">4</span> Quanto falta depois da queda</h2>
+  <p class="lead">Envio de 2 GiB cortado em 50% e repetido. O tempo vai da queda até concluir, com todos limitados a 50 MiB/s.</p>
+  <ul class="times" style="--longest: 54.39">
+    <li class="ours">
+      <span class="name">filehaul <small>leva só a metade que faltava</small></span>
+      <span class="time"><span data-medido>21,85</span> <small>s</small></span>
+      <span class="track" style="--v: 21.85"><span></span></span>
+    </li>
+    <li>
+      <span class="name">rsync <span class="keep">--partial</span> <span class="keep">--append</span> <small>leva só a metade que faltava</small></span>
+      <span class="time"><span data-medido>26,72</span> <small>s</small></span>
+      <span class="track" style="--v: 26.72"><span></span></span>
+    </li>
+    <li>
+      <span class="name">scp <small>leva os 2 GiB de novo</small></span>
+      <span class="time"><span data-medido>54,39</span> <small>s</small></span>
+      <span class="track" style="--v: 54.39"><span></span></span>
+    </li>
+  </ul>
+
+  <table>
+    <caption>Os mesmos 2 <span class="unit">GiB</span> sem queda e sem limite</caption>
+    <thead><tr><th scope="col">Ferramenta</th><th scope="col">Tempo</th><th scope="col">Vazão</th></tr></thead>
+    <tbody>
+      <tr class="ours"><th scope="row">filehaul</th><td class="figure"><span data-medido>2,70</span> <small>s</small></td><td class="figure"><span data-medido>759</span> <small>MiB/s</small></td></tr>
+      <tr><th scope="row">scp</th><td class="figure"><span data-medido>12,94</span> <small>s</small></td><td class="figure"><span data-medido>158</span> <small>MiB/s</small></td></tr>
+      <tr><th scope="row">rsync</th><td class="figure"><span data-medido>17,45</span> <small>s</small></td><td class="figure"><span data-medido>117</span> <small>MiB/s</small></td></tr>
+    </tbody>
+  </table>
+
+  <p class="fine">Mediana de 5 rodadas num Apple M2 com macOS <span data-medido>27.2.1</span>, em <span data-medido>2026-12-23</span>, tudo em <code>127.0.0.1</code> e com a máquina dividida com outros trabalhos. Isso mede processador, disco e o custo do protocolo, não a rede: numa rede mais lenta, a diferença sem queda tende a sumir. O tempo do filehaul inclui o <code>fsync</code> no destino; <code>scp</code> e <code>rsync</code> não fazem por padrão.</p>
+  <p><a class="go" href="https://github.com/edsuuu/filehaul/blob/main/docs/comparacao.md">Método, versões e faixa entre rodadas</a></p>
+</section>
+
+<section id="gravacao" aria-labelledby="t-gravacao">
+  <h2 id="t-gravacao"><span class="number">5</span> A queda, gravada</h2>
+  <p class="lead">Envio, Ctrl-C na metade, o mesmo comando de novo e a raiz conferida no destino.</p>
   <div class="video">
-    <video controls preload="none" poster="midia/conferido.png" width="1280" height="720" aria-label="Vídeo da sessão: envio interrompido e retomado">
-      <source src="midia/demo.mp4" type="video/mp4">
-      <a href="midia/demo.mp4">Baixar o vídeo</a>
+    <video controls preload="none" poster="media/conferido.png" width="1280" height="720" aria-label="Vídeo da sessão: envio interrompido e retomado">
+      <source src="media/demo.mp4" type="video/mp4">
+      <a href="media/demo.mp4">Baixar o vídeo</a>
     </video>
   </div>
   <div class="prints">
     <figure class="print">
-      <a href="midia/queda.png"><img src="midia/queda.png" width="1536" height="500" loading="lazy" alt="Terminal com o envio interrompido por Ctrl-C na metade e os volumes que já chegaram em amarelo"></a>
+      <a href="media/queda.png"><img src="media/queda.png" width="1536" height="500" loading="lazy" alt="Terminal com o envio interrompido por Ctrl-C na metade e os volumes que já chegaram em amarelo"></a>
       <figcaption>Interrompido na metade.</figcaption>
     </figure>
     <figure class="print">
-      <a href="midia/retomada.png"><img src="midia/retomada.png" width="1536" height="596" loading="lazy" alt="Terminal retomando o envio com o mesmo comando, com os volumes novos em branco"></a>
+      <a href="media/retomada.png"><img src="media/retomada.png" width="1536" height="596" loading="lazy" alt="Terminal retomando o envio com o mesmo comando, com os volumes novos em branco"></a>
       <figcaption>O mesmo comando, continuando.</figcaption>
     </figure>
   </div>
-  <p><a href="midia/demo.cast" download>Baixar a gravação em formato asciinema</a></p>
+  <h3>A mesma sessão em texto</h3>
+  <pre class="command transcript" data-transcript><code><!-- session:start --><span data-state="sending">$ filehaul enviar - video.mkv --limite 50M &lt; bilhete.txt</span>
+<span data-state="sending" data-frames="[[0.0, &quot;  0%  8.0 MiB de 1.0 GiB  19.9 MiB/s  resta 0:00:52&quot;], [0.2, &quot;  1%  20.0 MiB de 1.0 GiB  39.6 MiB/s  resta 0:00:26&quot;], [0.4, &quot;  2%  28.0 MiB de 1.0 GiB  39.6 MiB/s  resta 0:00:26&quot;], [0.61, &quot;  3%  40.0 MiB de 1.0 GiB  44.5 MiB/s  resta 0:00:23&quot;], [0.81, &quot;  4%  48.0 MiB de 1.0 GiB  43.4 MiB/s  resta 0:00:23&quot;], [1.02, &quot;  5%  60.0 MiB de 1.0 GiB  46.0 MiB/s  resta 0:00:21&quot;], [1.22, &quot;  7%  72.0 MiB de 1.0 GiB  47.8 MiB/s  resta 0:00:20&quot;], [1.42, &quot;  7%  80.0 MiB de 1.0 GiB  46.8 MiB/s  resta 0:00:21&quot;], [1.63, &quot;  8%  92.0 MiB de 1.0 GiB  48.2 MiB/s  resta 0:00:20&quot;], [1.83, &quot;  9%  100.0 MiB de 1.0 GiB  47.3 MiB/s  resta 0:00:20&quot;], [2.03, &quot; 10%  112.0 MiB de 1.0 GiB  48.4 MiB/s  resta 0:00:19&quot;], [2.24, &quot; 11%  120.0 MiB de 1.0 GiB  47.6 MiB/s  resta 0:00:19&quot;], [2.44, &quot; 12%  132.0 MiB de 1.0 GiB  48.5 MiB/s  resta 0:00:19&quot;], [2.64, &quot; 13%  140.0 MiB de 1.0 GiB  47.8 MiB/s  resta 0:00:19&quot;], [2.85, &quot; 14%  152.0 MiB de 1.0 GiB  48.6 MiB/s  resta 0:00:18&quot;], [3.05, &quot; 15%  160.0 MiB de 1.0 GiB  47.9 MiB/s  resta 0:00:19&quot;], [3.25, &quot; 16%  172.0 MiB de 1.0 GiB  48.6 MiB/s  resta 0:00:18&quot;], [3.46, &quot; 17%  180.0 MiB de 1.0 GiB  48.1 MiB/s  resta 0:00:18&quot;], [3.66, &quot; 18%  192.0 MiB de 1.0 GiB  48.7 MiB/s  resta 0:00:18&quot;], [3.87, &quot; 19%  204.0 MiB de 1.0 GiB  49.2 MiB/s  resta 0:00:17&quot;], [4.07, &quot; 20%  212.0 MiB de 1.0 GiB  48.7 MiB/s  resta 0:00:17&quot;], [4.27, &quot; 21%  224.0 MiB de 1.0 GiB  49.2 MiB/s  resta 0:00:17&quot;], [4.48, &quot; 22%  232.0 MiB de 1.0 GiB  48.7 MiB/s  resta 0:00:17&quot;], [4.68, &quot; 23%  244.0 MiB de 1.0 GiB  49.2 MiB/s  resta 0:00:16&quot;], [4.89, &quot; 24%  252.0 MiB de 1.0 GiB  48.8 MiB/s  resta 0:00:16&quot;], [5.09, &quot; 25%  264.0 MiB de 1.0 GiB  49.1 MiB/s  resta 0:00:16&quot;], [5.29, &quot; 26%  272.0 MiB de 1.0 GiB  48.8 MiB/s  resta 0:00:16&quot;], [5.49, &quot; 27%  284.0 MiB de 1.0 GiB  49.2 MiB/s  resta 0:00:16&quot;], [5.69, &quot; 28%  296.0 MiB de 1.0 GiB  49.5 MiB/s  resta 0:00:15&quot;], [5.9, &quot; 29%  304.0 MiB de 1.0 GiB  49.2 MiB/s  resta 0:00:15&quot;], [6.1, &quot; 30%  316.0 MiB de 1.0 GiB  49.5 MiB/s  resta 0:00:15&quot;], [6.31, &quot; 31%  324.0 MiB de 1.0 GiB  49.2 MiB/s  resta 0:00:15&quot;], [6.51, &quot; 32%  336.0 MiB de 1.0 GiB  49.5 MiB/s  resta 0:00:14&quot;], [6.71, &quot; 33%  344.0 MiB de 1.0 GiB  49.2 MiB/s  resta 0:00:14&quot;], [6.92, &quot; 34%  356.0 MiB de 1.0 GiB  49.5 MiB/s  resta 0:00:14&quot;], [7.12, &quot; 35%  364.0 MiB de 1.0 GiB  49.2 MiB/s  resta 0:00:14&quot;], [7.33, &quot; 36%  376.0 MiB de 1.0 GiB  49.4 MiB/s  resta 0:00:14&quot;], [7.53, &quot; 37%  384.0 MiB de 1.0 GiB  49.2 MiB/s  resta 0:00:14&quot;], [7.74, &quot; 38%  396.0 MiB de 1.0 GiB  49.4 MiB/s  resta 0:00:13&quot;], [7.94, &quot; 39%  404.0 MiB de 1.0 GiB  49.1 MiB/s  resta 0:00:13&quot;], [8.15, &quot; 40%  416.0 MiB de 1.0 GiB  49.4 MiB/s  resta 0:00:13&quot;], [8.35, &quot; 41%  428.0 MiB de 1.0 GiB  49.6 MiB/s  resta 0:00:13&quot;], [8.58, &quot; 42%  436.0 MiB de 1.0 GiB  49.4 MiB/s  resta 0:00:12&quot;], [8.78, &quot; 43%  448.0 MiB de 1.0 GiB  49.4 MiB/s  resta 0:00:12&quot;], [8.98, &quot; 44%  460.0 MiB de 1.0 GiB  49.6 MiB/s  resta 0:00:12&quot;], [9.18, &quot; 45%  468.0 MiB de 1.0 GiB  49.4 MiB/s  resta 0:00:12&quot;], [9.39, &quot; 46%  480.0 MiB de 1.0 GiB  49.6 MiB/s  resta 0:00:11&quot;], [9.59, &quot; 47%  488.0 MiB de 1.0 GiB  49.4 MiB/s  resta 0:00:11&quot;], [9.79, &quot; 48%  500.0 MiB de 1.0 GiB  49.6 MiB/s  resta 0:00:11&quot;], [10.0, &quot; 49%  508.0 MiB de 1.0 GiB  49.4 MiB/s  resta 0:00:11&quot;], [10.0, &quot; 50%  520.0 MiB de 1.0 GiB  49.6 MiB/s  resta 0:00:11           ^C&quot;]]"> 50%  520.0 MiB de 1.0 GiB  49.6 MiB/s  resta 0:00:11           ^C</span>
+<span data-state="resumed">$ filehaul enviar - video.mkv --limite 50M &lt; bilhete.txt</span>
+<span data-state="resumed" data-frames="[[0.0, &quot;  0%  0 B de 1.0 GiB  conferindo o destino&quot;], [0.2, &quot;  0%  0 B de 1.0 GiB  conferindo o destino&quot;], [0.4, &quot; 41%  424.0 MiB de 1.0 GiB&quot;], [0.6, &quot; 51%  528.0 MiB de 1.0 GiB  19.9 MiB/s  resta 0:00:25&quot;], [0.81, &quot; 52%  540.0 MiB de 1.0 GiB  39.8 MiB/s  resta 0:00:13&quot;], [1.01, &quot; 53%  548.0 MiB de 1.0 GiB  39.6 MiB/s  resta 0:00:13&quot;], [1.22, &quot; 54%  560.0 MiB de 1.0 GiB  44.4 MiB/s  resta 0:00:11&quot;], [1.42, &quot; 55%  568.0 MiB de 1.0 GiB  43.3 MiB/s  resta 0:00:11&quot;], [1.62, &quot; 56%  580.0 MiB de 1.0 GiB  46.0 MiB/s  resta 0:00:10&quot;], [1.83, &quot; 57%  588.0 MiB de 1.0 GiB  45.0 MiB/s  resta 0:00:10&quot;], [2.03, &quot; 58%  600.0 MiB de 1.0 GiB  46.7 MiB/s  resta 0:00:10&quot;], [2.24, &quot; 59%  612.0 MiB de 1.0 GiB  48.1 MiB/s  resta 0:00:09&quot;], [2.44, &quot; 60%  620.0 MiB de 1.0 GiB  47.2 MiB/s  resta 0:00:09&quot;], [2.64, &quot; 61%  632.0 MiB de 1.0 GiB  48.2 MiB/s  resta 0:00:09&quot;], [2.85, &quot; 62%  640.0 MiB de 1.0 GiB  47.5 MiB/s  resta 0:00:09&quot;], [3.05, &quot; 63%  652.0 MiB de 1.0 GiB  48.4 MiB/s  resta 0:00:08&quot;], [3.25, &quot; 64%  660.0 MiB de 1.0 GiB  47.7 MiB/s  resta 0:00:08&quot;], [3.45, &quot; 65%  672.0 MiB de 1.0 GiB  48.5 MiB/s  resta 0:00:08&quot;], [3.66, &quot; 66%  680.0 MiB de 1.0 GiB  47.9 MiB/s  resta 0:00:08&quot;], [3.86, &quot; 67%  692.0 MiB de 1.0 GiB  48.6 MiB/s  resta 0:00:07&quot;], [4.06, &quot; 68%  700.0 MiB de 1.0 GiB  48.1 MiB/s  resta 0:00:07&quot;], [4.27, &quot; 69%  712.0 MiB de 1.0 GiB  48.7 MiB/s  resta 0:00:07&quot;], [4.47, &quot; 70%  720.0 MiB de 1.0 GiB  48.2 MiB/s  resta 0:00:07&quot;], [4.68, &quot; 71%  732.0 MiB de 1.0 GiB  48.7 MiB/s  resta 0:00:06&quot;], [4.88, &quot; 72%  744.0 MiB de 1.0 GiB  49.2 MiB/s  resta 0:00:06&quot;], [5.08, &quot; 73%  752.0 MiB de 1.0 GiB  48.7 MiB/s  resta 0:00:06&quot;], [5.29, &quot; 74%  764.0 MiB de 1.0 GiB  49.1 MiB/s  resta 0:00:06&quot;], [5.49, &quot; 75%  772.0 MiB de 1.0 GiB  48.7 MiB/s  resta 0:00:06&quot;], [5.7, &quot; 76%  784.0 MiB de 1.0 GiB  49.1 MiB/s  resta 0:00:05&quot;], [5.91, &quot; 77%  792.0 MiB de 1.0 GiB  48.8 MiB/s  resta 0:00:05&quot;], [6.11, &quot; 78%  804.0 MiB de 1.0 GiB  49.1 MiB/s  resta 0:00:05&quot;], [6.31, &quot; 79%  812.0 MiB de 1.0 GiB  48.8 MiB/s  resta 0:00:05&quot;], [6.51, &quot; 80%  824.0 MiB de 1.0 GiB  49.1 MiB/s  resta 0:00:05&quot;], [6.71, &quot; 81%  836.0 MiB de 1.0 GiB  49.4 MiB/s  resta 0:00:04&quot;], [6.92, &quot; 82%  844.0 MiB de 1.0 GiB  49.1 MiB/s  resta 0:00:04&quot;], [7.13, &quot; 83%  856.0 MiB de 1.0 GiB  49.4 MiB/s  resta 0:00:04&quot;], [7.33, &quot; 84%  864.0 MiB de 1.0 GiB  49.1 MiB/s  resta 0:00:04&quot;], [7.53, &quot; 85%  876.0 MiB de 1.0 GiB  49.4 MiB/s  resta 0:00:03&quot;], [7.73, &quot; 86%  884.0 MiB de 1.0 GiB  49.1 MiB/s  resta 0:00:03&quot;], [7.94, &quot; 87%  896.0 MiB de 1.0 GiB  49.4 MiB/s  resta 0:00:03&quot;], [8.14, &quot; 88%  904.0 MiB de 1.0 GiB  49.1 MiB/s  resta 0:00:03&quot;], [8.34, &quot; 89%  916.0 MiB de 1.0 GiB  49.4 MiB/s  resta 0:00:03&quot;], [8.54, &quot; 90%  924.0 MiB de 1.0 GiB  49.2 MiB/s  resta 0:00:03&quot;], [8.74, &quot; 91%  936.0 MiB de 1.0 GiB  49.4 MiB/s  resta 0:00:02&quot;], [8.95, &quot; 92%  944.0 MiB de 1.0 GiB  49.2 MiB/s  resta 0:00:02&quot;], [9.16, &quot; 93%  956.0 MiB de 1.0 GiB  49.4 MiB/s  resta 0:00:02&quot;], [9.36, &quot; 94%  964.0 MiB de 1.0 GiB  49.1 MiB/s  resta 0:00:02&quot;], [9.56, &quot; 95%  976.0 MiB de 1.0 GiB  49.4 MiB/s  resta 0:00:01&quot;], [9.76, &quot; 96%  988.0 MiB de 1.0 GiB  49.6 MiB/s  resta 0:00:01&quot;], [9.97, &quot; 97%  996.0 MiB de 1.0 GiB  49.4 MiB/s  resta 0:00:01&quot;], [10.21, &quot; 98%  1008.0 MiB de 1.0 GiB  49.6 MiB/s  resta 0:00:01&quot;], [10.38, &quot; 99%  1016.0 MiB de 1.0 GiB  49.3 MiB/s  resta 0:00:01&quot;], [10.57, &quot;100%  1.0 GiB de 1.0 GiB  esperando o destino conferir&quot;], [10.6, &quot;100%  1.0 GiB de 1.0 GiB  esperando o destino conferir&quot;]]">concluido nome=video.mkv bytes=1073741824 enviados=528482304 reaproveitados=545259520 segundos=10.999 raiz=765ffd738448b00640f9ff2937341c5e99f0a05d55dd2c594449081dc2199a6d</span>
+<span data-state="verified">$ filehaul raiz recebidos/video.mkv</span>
+<span data-state="verified">765ffd738448b00640f9ff2937341c5e99f0a05d55dd2c594449081dc2199a6d</span>
+<span data-state="verified">$</span><!-- session:end --></code></pre>
+  <p><a class="go" href="media/demo.cast" download>Baixar a gravação em formato asciinema</a></p>
 </section>
 
-<section id="seguranca" aria-labelledby="t-seguranca">
-  <h2 id="t-seguranca">Quem tenta o quê, e o que impede</h2>
-  <p class="abre">O bilhete é um segredo: quem o tem grava arquivos novos na pasta do destino.</p>
-  <dl class="defesas">
-    <dt>Ler o arquivo na rede</dt>
-    <dd>TLS 1.3, e só ele: versões anteriores nem são compiladas.</dd>
-    <dt>Passar-se pelo destino</dt>
-    <dd>A origem só fala com o certificado cuja impressão está no bilhete, e exige a assinatura feita com a chave dele.</dd>
-    <dt>Gravar sem o bilhete</dt>
-    <dd>Antes do token, o destino só aceita um quadro de 16 bytes e não cria arquivo. Há teto de conexões e prazo para se identificar.</dd>
-    <dt>Copiar o bilhete da máquina</dt>
-    <dd><code>filehaul enviar - video.mkv</code> lê o bilhete da entrada padrão, fora do <code>ps</code> e do histórico. <code class="junto">--novo-bilhete</code> invalida o anterior.</dd>
-    <dt>Escapar da pasta</dt>
-    <dd>Nome com caminho é recusado, link simbólico não é seguido e arquivo existente não é sobrescrito sem <code class="junto">--sobrescrever</code>.</dd>
-  </dl>
-  <div class="recusa">
-    <figure class="print">
-      <a href="midia/recusa.png"><img src="midia/recusa.png" width="1536" height="464" loading="lazy" alt="Terminal em que o envio com o nome ../.zshrc é recusado e a pasta de destino só tem video.mkv"></a>
-      <figcaption>Um nome que tenta sair da pasta, recusado antes de conectar.</figcaption>
-    </figure>
-  </div>
-</section>
-
-<section class="fim">
+<section class="closing plain">
   <div>
     <h2 id="t-limites">Antes de usar</h2>
     <ul>
@@ -235,14 +255,14 @@ cargo install --path . --locked</pre>
       <li>Não atravessa NAT nem descobre máquinas na rede.</li>
       <li>Windows não é suportado.</li>
       <li>Retomar relê, nos dois lados, o que já foi transferido.</li>
-      <li>Em volume exFAT ou FAT o destino precisa de <code class="junto">--sobrescrever</code>.</li>
+      <li>Em volume exFAT ou FAT o destino precisa de <code class="keep">--sobrescrever</code>.</li>
       <li>Fora do modelo de segurança: máquina já comprometida, análise de tráfego, inundação de rede e bilhete vazado.</li>
     </ul>
-    <p><a href="https://github.com/edsuuu/filehaul/blob/main/README.md#limites-conhecidos">Todos os limites conhecidos</a></p>
+    <p><a class="go" href="https://github.com/edsuuu/filehaul/blob/main/README.md#limites-conhecidos">Todos os limites conhecidos</a></p>
   </div>
   <div>
     <h2 id="t-aberto">Protocolo aberto</h2>
-    <dl class="quadro">
+    <dl class="frame">
       <div><dt>tipo</dt><dd>u8</dd></div>
       <div><dt>comprimento</dt><dd>u32</dd></div>
       <div><dt>corpo</dt><dd>até o limite do momento</dd></div>
@@ -253,117 +273,12 @@ cargo install --path . --locked</pre>
 </section>
 </main>
 
-<footer class="rodape faixa-marinho">
-  <a class="marca" href="#conteudo"><svg class="simbolo" viewBox="0 0 32 32" aria-hidden="true"><path class="antes" d="M4 4h5v20H4zM11 4h3v20h-3z"/><path class="depois" d="M18 8h3v20h-3zM23 8h5v20h-5z"/></svg>filehaul</a>
+<footer class="foot band">
+  <a class="brand" href="#conteudo"><svg class="symbol" viewBox="0 0 32 32" aria-hidden="true"><path class="before" d="M4 4h5v20H4zM11 4h3v20h-3z"/><path class="after" d="M18 8h3v20h-3zM23 8h5v20h-5z"/></svg>filehaul</a>
   <p>Licença <a href="https://github.com/edsuuu/filehaul/blob/main/LICENSE">Apache-2.0</a>.</p>
-  <p>Fonte Big Shoulders, <a href="fontes/OFL.txt">SIL OFL 1.1</a>.</p>
+  <p>Fonte Big Shoulders, <a href="fonts/OFL.txt">SIL OFL 1.1</a>.</p>
 </footer>
 
-<script>
-// Repete a sessão gravada. Sem JavaScript ou com movimento reduzido, a página já mostra o estado final.
-(() => {
-  const movimento = matchMedia('(prefers-reduced-motion: reduce)');
-  if (movimento.matches) return;
-
-  // Cada barra enche no tempo que foi medido, em escala.
-  const tempos = document.querySelector('.tempos');
-  tempos.classList.add('parada');
-  new IntersectionObserver((vistos, olheiro) => {
-    if (!vistos.some((visto) => visto.isIntersecting)) return;
-    tempos.classList.remove('parada');
-    olheiro.disconnect();
-  }, { threshold: 0.4 }).observe(tempos);
-
-  const linhas = [...document.querySelectorAll('.terminal pre span')];
-  if (!linhas.length) return;
-  const VELOCIDADE = 3;
-  const MIB_POR_VOLUME = 4;
-  const rotulos = { enviando: 'Enviando', interrompido: 'Interrompido', retomando: 'Retomando', conferido: 'Conferido' };
-  const guia = document.querySelector('.guia');
-  const carimbo = guia.querySelector('.carimbo');
-  const lacre = guia.querySelector('.lacre');
-  const botao = document.querySelector('.terminal button');
-  const viagens = [...guia.querySelectorAll('.canhoto')].map((canhoto) => ({
-    volumes: [...canhoto.querySelectorAll('.volumes i')],
-    peso: canhoto.querySelector('[data-peso]'),
-  }));
-  const finais = linhas.map((linha) => linha.textContent);
-  let vez = 0;
-
-  const esperar = (segundos) => new Promise((pronto) => setTimeout(pronto, (segundos * 1000) / VELOCIDADE));
-
-  function carimbar(estado) {
-    if (carimbo.dataset.estado === estado) return;
-    carimbo.dataset.estado = estado;
-    carimbo.textContent = rotulos[estado];
-    carimbo.classList.remove('bateu');
-    void carimbo.offsetWidth;
-    carimbo.classList.add('bateu');
-    guia.classList.toggle('rasgada', estado === 'interrompido');
-    lacre.classList.toggle('aberto', estado !== 'conferido');
-  }
-
-  function carregar(viagem, volumes) {
-    const cabem = Math.max(0, Math.min(volumes, viagem.volumes.length));
-    viagem.volumes.forEach((volume, i) => volume.classList.toggle('vazio', i >= cabem));
-    viagem.peso.textContent = cabem * MIB_POR_VOLUME;
-  }
-
-  function mostrarTudo() {
-    vez++;
-    linhas.forEach((linha, i) => {
-      linha.textContent = finais[i];
-      linha.classList.remove('por-vir');
-    });
-    viagens.forEach((viagem) => carregar(viagem, Infinity));
-    carimbar('conferido');
-    botao.textContent = 'Repetir a sessão';
-  }
-
-  async function repetir() {
-    const esta = ++vez;
-    botao.textContent = 'Parar';
-    viagens.forEach((viagem) => carregar(viagem, 0));
-    linhas.forEach((linha) => linha.classList.add('por-vir'));
-    for (const [i, linha] of linhas.entries()) {
-      const { estado } = linha.dataset;
-      carimbar(estado);
-      let anterior = 0;
-      for (const [segundos, texto] of JSON.parse(linha.dataset.quadros || '[]')) {
-        await esperar(segundos - anterior);
-        if (esta !== vez) return;
-        anterior = segundos;
-        linha.textContent = texto;
-        linha.classList.remove('por-vir');
-        const entregue = texto.match(/([\d.]+) MiB de/);
-        if (!entregue) continue;
-        const volumes = Math.round(entregue[1] / MIB_POR_VOLUME);
-        carregar(viagens[0], estado === 'enviando' ? volumes : Infinity);
-        carregar(viagens[1], estado === 'enviando' ? 0 : volumes - viagens[0].volumes.length);
-      }
-      linha.textContent = finais[i];
-      linha.classList.remove('por-vir');
-      let pausa = 1.5;
-      if (finais[i].endsWith('^C')) {
-        carimbar('interrompido');
-        pausa = 6;
-      } else if (finais[i].startsWith('concluido')) {
-        carregar(viagens[1], Infinity);
-        carimbar('conferido');
-      }
-      await esperar(pausa);
-      if (esta !== vez) return;
-    }
-    mostrarTudo();
-  }
-
-  const tela = document.querySelector('.terminal pre');
-  tela.style.minHeight = tela.offsetHeight + 'px';
-  botao.hidden = false;
-  botao.addEventListener('click', () => (botao.textContent === 'Parar' ? mostrarTudo() : repetir()));
-  movimento.addEventListener('change', mostrarTudo);
-  repetir();
-})();
-</script>
+<script src="waybill.js"></script>
 </body>
 </html>

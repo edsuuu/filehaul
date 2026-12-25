@@ -5,10 +5,11 @@
     python3 tools/midia.py
 
 Sobe um receptor em 127.0.0.1:4569 numa pasta temporária, envia 1 GiB a 50 MiB/s por um pty, aperta Ctrl-C na
-metade, repete o comando e confere a raiz. Grava site/midia/demo.cast (asciinema v2), desenha as telas num Chrome sem
+metade, repete o comando e confere a raiz. Grava site/media/demo.cast (asciinema v2), desenha as telas num Chrome sem
 janela (uma execução só), monta demo.mp4 e os PNG, e escreve a mesma sessão em texto dentro de site/index.html.
+Com --indice, só reescreve a página a partir do demo.cast que já existe.
 
-A guia de remessa da página (volumes, peso de cada viagem e lacre) sai da mesma sessão. Fora do vídeo, grava o print da
+A guia de remessa da página (ponto da queda, peso de cada viagem, saída do canhoto e lacre) sai da mesma sessão. Fora do vídeo, grava o print da
 recusa de um nome hostil.
 """
 import base64
@@ -29,7 +30,7 @@ import time
 from pathlib import Path
 
 PROJETO = Path(__file__).resolve().parent.parent
-MIDIA = PROJETO / "site" / "midia"
+MIDIA = PROJETO / "site" / "media"
 INDICE = PROJETO / "site" / "index.html"
 FILEHAUL = PROJETO / "target" / "release" / "filehaul"
 CHROME = "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
@@ -37,6 +38,8 @@ PORTA = 4569
 TAMANHO = 1 << 30
 VOLUME = 4 << 20
 COLUNAS, LINHAS = 100, 30
+# Estado da gravação e o nome dele na página.
+ESTADOS = {"enviando": "sending", "interrompido": "interrupted", "retomando": "resumed", "conferido": "verified"}
 
 
 class Gravacao:
@@ -200,11 +203,11 @@ def em_html(eventos):
         texto = linha["texto"].rstrip()
         if not texto:
             continue
-        atributos = f' data-estado="{linha["estado"]}"'
+        atributos = f' data-state="{ESTADOS[linha["estado"]]}"'
         if linha["antes"]:
             base = linha["antes"][0][0]
             estados = [[round(s - base, 2), t] for s, t in linha["antes"] if t]
-            atributos += f' data-quadros="{html.escape(json.dumps(estados, ensure_ascii=False))}"'
+            atributos += f' data-frames="{html.escape(json.dumps(estados, ensure_ascii=False))}"'
         linhas.append(f"<span{atributos}>{html.escape(texto)}</span>")
     return "\n".join(linhas)
 
@@ -228,23 +231,19 @@ def escrever_no_indice(eventos):
         raise RuntimeError("a sessão não tem a linha concluido do arquivo inteiro")
     enviados, reaproveitados, raiz = int(resumo[2]), int(resumo[3]), resumo[4]
     partes = {
-        "sessao": sessao,
-        "peso1": str(reaproveitados >> 20),
-        "volumes1": "<i></i>" * (reaproveitados // VOLUME),
-        "peso2": str(enviados >> 20),
-        "volumes2": "<i></i>" * (enviados // VOLUME),
-        "lacre": f'<span class="campo">Lacre: a raiz do arquivo</span>{codigo_de_barras(raiz)}<code>{raiz}</code>',
+        "session": sessao,
+        "weight1": str(reaproveitados >> 20),
+        "weight2": str(enviados >> 20),
+        "output": resumo[0].split(" raiz=")[0],
+        "seal": f'<h2 class="field-name">Lacre: a raiz do arquivo</h2>{codigo_de_barras(raiz)}<code>{raiz}</code>',
     }
     pagina = INDICE.read_text(encoding="utf-8")
-    for nome, conteudo in partes.items():
-        pagina, trocas = re.subn(
-            rf"(<!-- {nome}:inicio -->).*?(<!-- {nome}:fim -->)",
-            lambda m: m[1] + conteudo + m[2],
-            pagina,
-            flags=re.S,
-        )
+    trocas_esperadas = [(rf"(<!-- {nome}:start -->).*?(<!-- {nome}:end -->)", conteudo) for nome, conteudo in partes.items()]
+    trocas_esperadas.append((r"(--cut: )[\d.]+()", f"{reaproveitados / TAMANHO:.4f}"))
+    for padrao, conteudo in trocas_esperadas:
+        pagina, trocas = re.subn(padrao, lambda m: m[1] + conteudo + m[2], pagina, flags=re.S)
         if trocas != 1:
-            raise RuntimeError(f"site/index.html precisa de um par <!-- {nome}:inicio --> e <!-- {nome}:fim -->")
+            raise RuntimeError(f"site/index.html precisa ter {padrao} uma vez")
     INDICE.write_text(pagina, encoding="utf-8")
 
 
@@ -387,7 +386,7 @@ def desenhar(eventos, recusa, temporaria):
     """Os PNG do site e o vídeo, com uma execução do Chrome."""
     telas = quadros(eventos)
     modelo = temporaria / "quadro.html"
-    fonte = (PROJETO / "site/fontes/big-shoulders-display-800.woff2").as_uri()
+    fonte = (PROJETO / "site/fonts/big-shoulders-display-800.woff2").as_uri()
     modelo.write_text(QUADRO.replace("FONTE", fonte).replace("TOTAL", str(TAMANHO // VOLUME)), encoding="utf-8")
     interrompido = next(tela for tela in telas if tela[1] == "interrompido")
     retomando = [tela for tela in telas if tela[1] == "retomando" and tela[2].count("%") == 2]
@@ -442,6 +441,10 @@ def conferir_tela():
 def main():
     conferir_tela()
     if sys.argv[1:] == ["--conferir"]:
+        return
+    if sys.argv[1:] == ["--indice"]:
+        linhas = (MIDIA / "demo.cast").read_text(encoding="utf-8").splitlines()[1:]
+        escrever_no_indice([json.loads(linha) for linha in linhas])
         return
     if not FILEHAUL.is_file():
         sys.exit("falta o binário: rode cargo build --release --locked")
