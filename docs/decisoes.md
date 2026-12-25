@@ -294,3 +294,4 @@ O dono pediu que cada projeto tenha um design próprio, e não o mesmo com outra
 - O vídeo e os três prints do terminal são os de antes e ainda mostram os volumes em grade: regravar o vídeo ficou fora do pedido. `tools/midia.py --indice` reescreve a página a partir do `demo.cast`, sem rodar o programa.
 - `site/estilo.css`, `site/fontes/` e `site/midia/` passaram a `style.css`, `fonts/` e `media/`, com classes, tokens e JavaScript em inglês. As âncoras continuam em português, porque são endereço. As ferramentas em Python e os nomes de pasta em `docs/` ficaram como estavam.
 - `@playwright/test` 1.66.1 entrou só em `qa/`, para o teste de tela que o dono pediu. A página continua sem dependência.
+- A faixa do comando declara o próprio destaque, amarelo. O anel de foco fica 2 px fora do botão e, com a tinta da folha, sumia no fundo escuro da faixa. Descartado: uma regra só para o Copiar, porque qualquer outro controle na faixa teria o mesmo defeito.

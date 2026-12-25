@@ -77,14 +77,15 @@ Os prints foram olhados um a um, e o vídeo por quadros a cada 3 s: só o nome n
 
 ## Página
 
-Refeita em 2026-12-25. A rodada final foi `npx playwright test --workers=1`, na pasta `qa/`, num Mac: 312 passaram e nenhum falhou, 104 em cada navegador (Chromium, Firefox e WebKit do Playwright 1.66.1). Imagens em [evidencias/design](evidencias/design/), olhadas uma a uma nas dobras de 320, 375, 768, 1440 e 1920 px.
+Refeita em 2026-12-25. A rodada final foi `npx playwright test --workers=1`, na pasta `qa/`, num Mac: 333 passaram e nenhum falhou, 111 em cada navegador (Chromium, Firefox e WebKit do Playwright 1.66.1). Imagens em [evidencias/design](evidencias/design/), olhadas uma a uma nas dobras de 320, 375, 768, 1440 e 1920 px.
 
 - Página e design system em 320, 375, 768, 1024, 1440 e 1920 px, claro e escuro, com e sem movimento, e em oito tamanhos entre eles. Sem rolagem lateral, texto cortado, partido ou sobreposto, controle coberto, imagem quebrada, erro no console, texto abaixo de AA nem traço abaixo de 3:1. Alvo de 24 px ou mais, e de 44 px até 767 px.
 - Os quatro estados da guia em oito larguras, com a guia sempre da mesma altura.
 - A sessão roda uma vez, pausa, continua, para quando a pessoa mexe na guia e repete pelo teclado.
-- Copiar o comando com a área de transferência liberada e negada; Tab em todos os controles com foco à vista; página sem JavaScript; movimento reduzido.
+- Copiar o comando com a área de transferência liberada e negada; página sem JavaScript; movimento reduzido.
+- Tab em todos os controles da página e do design system, em 375 e 1440 px, claro e escuro: o anel de foco tem 3:1 ou mais sobre o que está pintado em volta. Antes da correção, os oito casos do Chromium falhavam no Copiar, com 1,14:1. No vídeo o teste só confere que o Tab chega.
 - Onze estragos plantados no CSS e uma imagem quebrada: a conferência acusa os doze.
-- Com `TEXT_FONT=Verdana`, no lugar da fonte do sistema: 246 casos de tamanho, tema e estado nos três navegadores, todos passaram. Há também um teste fixo com a letra 6% mais aberta.
+- Com `TEXT_FONT=Verdana`, no lugar da fonte do sistema: a suíte inteira nos três navegadores, 333 passaram e nenhum falhou. Há também um teste fixo com a letra 6% mais aberta.
 - Primeira dobra em cinza e em cinza invertido, a 480 px, ao lado das 17 dobras de 24/12: nenhuma tem o mesmo esqueleto. Quem comparou foi quem desenhou; a prova por outra pessoa ainda falta.
 - O job `page` da CI ainda não rodou: nada foi enviado ao GitHub.
 
