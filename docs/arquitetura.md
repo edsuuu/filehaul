@@ -346,23 +346,24 @@ Regras para quem implementa
 
 ## Direção visual
 
-O produto é uma linha de comando; a tela é o terminal e a página em `site/`. Identidade: transporte de carga, em marinho, amarelo e branco neutro (pedido do dono). A página é a guia de remessa do próprio arquivo, com conteúdo, peso, volumes de 4 MiB e lacre. O estado da transferência é um carimbo:
+O produto é uma linha de comando; a tela é o terminal e a página em `site/`. Identidade: transporte de carga, em marinho, amarelo e branco neutro (pedido do dono). A página é a guia de remessa do próprio arquivo, com o título dentro: remetente, destinatário, conteúdo, peso, viagens, lacre e um canhoto com o comando. Os números dos cinco campos são o índice da página. O que ainda não aconteceu fica tracejado. O estado da transferência é um carimbo:
 
 | Carimbo | A guia |
 |---|---|
-| Enviando | A primeira parte enche de volumes amarelos |
-| Interrompido | A segunda parte se solta no picote |
-| Retomando | As partes se juntam e a segunda enche |
-| Conferido | O lacre, desenhado a partir da raiz, aparece inteiro |
+| Enviando | O traço da primeira viagem anda, amarelo, e a agulha da balança sobe |
+| Interrompido | A primeira viagem termina num X |
+| Retomando | A segunda viagem, marinho, sai do ponto em que a primeira caiu |
+| Conferido | O carimbo cai e o lacre, desenhado a partir da raiz, aparece inteiro |
 
 Terminal
 
 - Uma linha de progresso no stderr, sem cor e sem sequência `ESC`. Sem terminal no stderr, nenhuma sequência de controle.
 
-Página (`site/`, HTML e CSS sem build, sem requisição externa)
+Página (`site/`, HTML, CSS e JavaScript próprios, sem build e sem requisição externa)
 
-- Os tokens estão no começo de `site/estilo.css`, e `docs/design-system.html` mostra cada um e cada componente.
-- Título em Big Shoulders 800 (SIL OFL 1.1, em `site/fontes/`); texto na fonte do sistema; terminal e nomes em monoespaçada.
+- Os tokens estão no começo de `site/style.css`, e `docs/design-system.html` mostra cada um e cada componente.
+- Título em Big Shoulders 800 (SIL OFL 1.1, em `site/fonts/`); texto na fonte do sistema; terminal e nomes em monoespaçada.
 - Cor de texto só nos pares listados em `tools/conferir_site.py`, todos com 4,5:1 ou mais nos temas claro e escuro.
 - Tudo alcançável por teclado, foco visível. `prefers-reduced-motion` e página sem JavaScript mostram a sessão gravada inteira, sem animação.
+- `qa/page.spec.ts` abre a página e o design system no Chromium, no Firefox e no WebKit.
 - A saída do terminal na página é texto real, selecionável, escrito por `tools/midia.py` a partir de uma execução gravada.

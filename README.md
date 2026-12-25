@@ -2,6 +2,8 @@
 
 Envia um arquivo grande de uma máquina para outra pelo terminal, sem conta SSH no destino e sem serviço de terceiros.
 
+![Guia de remessa de um arquivo de 1 GiB: a primeira viagem parou em 520 MiB e a segunda levou os 504 MiB que faltavam](docs/evidencias/design/fold-light-1440.jpg)
+
 - Canal TLS 1.3, autenticado pelo bilhete que o destino mostra.
 - Cada bloco e o arquivo inteiro são conferidos. O nome final só aparece no destino depois da conferência.
 - Se a rede cair, a máquina desligar ou você apertar Ctrl-C, repita o mesmo comando: continua de onde parou.
@@ -117,5 +119,6 @@ Sem `--sobrescrever`, em qualquer volume, arquivo de mesmo nome com outro conte�
 - Protocolo, para implementar em outra linguagem: [spec/filehaul-1.md](spec/filehaul-1.md), com vetores de teste em `spec/vetores/`.
 - Comparação com `scp` e `rsync`, com método e limites: [docs/comparacao.md](docs/comparacao.md). Para medir na sua máquina: `cargo build --release --locked && python3 bench/comparar.py`.
 - Como é por dentro: [docs/arquitetura.md](docs/arquitetura.md).
+- A [página](https://edsuuu.github.io/filehaul/), no [celular](docs/evidencias/design/fold-light-375.jpg) e no [tema escuro](docs/evidencias/design/fold-dark-1440.jpg), e o [design system](docs/design-system.html).
 
 Licença Apache-2.0.
