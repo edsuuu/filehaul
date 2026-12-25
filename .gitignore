@@ -1,1 +1,4 @@
 target/
+qa/node_modules/
+qa/.firefox/
+qa/results/

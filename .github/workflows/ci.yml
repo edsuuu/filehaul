@@ -30,3 +30,17 @@ jobs:
       - run: cargo test --locked
       - run: python3 spec/conferir.py
       - run: python3 tools/conferir_site.py
+
+  page:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    defaults:
+      run:
+        working-directory: qa
+    steps:
+      - uses: actions/checkout@93cb6efe18208431cddfb8368fd83d5badbf9bfd # v5.0.1
+        with:
+          persist-credentials: false
+      - run: npm ci --no-audit --no-fund
+      - run: npx playwright install --with-deps
+      - run: npm test
