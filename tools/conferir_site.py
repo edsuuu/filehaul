@@ -14,7 +14,7 @@ PARES = [
     ("ink", "paper"), ("ink-soft", "paper"), ("paper", "ink"), ("ink", "yellow"),
     ("band-text", "band"), ("band-soft", "band"), ("yellow", "band"),
     ("plain-text", "plain"), ("plain-soft", "plain"), ("plain-accent", "plain"),
-    ("screen-text", "screen"), ("screen-soft", "screen"),
+    ("screen-text", "screen"), ("screen-soft", "screen"), ("yellow", "screen"),
 ]
 REPOSITORIO = "https://github.com/edsuuu/filehaul/"
 # Atributos que fazem o navegador buscar alguma coisa.

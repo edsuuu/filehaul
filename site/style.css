@@ -71,6 +71,8 @@ body { --surface: var(--ground); --text: var(--ground-text); --soft: var(--groun
   --rule: var(--band-soft); }
 .plain { --surface: var(--plain); --text: var(--plain-text); --soft: var(--plain-soft); --accent: var(--plain-accent);
   --rule: var(--plain-soft); }
+/* A faixa do comando é escura dentro da folha clara: sem destaque próprio, o anel de foco do Copiar some nela. */
+.command-row { --accent: var(--yellow); }
 .sheet, .stub, .label, .diagram, .band, .plain, body { background: var(--surface); color: var(--text); }
 
 /* ---------- base ---------- */
