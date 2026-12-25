@@ -133,6 +133,7 @@ class Waybill {
     }
 
     this.button.hidden = false;
+    this.root.querySelector('[data-speed]').hidden = false;
     // A última saída é a mais comprida: o lugar dela fica guardado e a página não anda durante a cena.
     this.output.style.minHeight = `${this.output.offsetHeight}px`;
     this.button.addEventListener('click', () => (this.isPlaying ? this.pause() : this.play()));
