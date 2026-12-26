@@ -519,7 +519,7 @@ for n in 13 14; do
 done
 
 echo "== Fim"
-echo "Critério 17 (CI): não testado, depende de publicar o repositório."
+echo "Critério 17 (CI): este script não confere. A prova está no GitHub Actions, citada em docs/validacao.md."
 if [ -n "$FALHAS" ]; then
     echo "FALHARAM:$FALHAS"
     exit 1

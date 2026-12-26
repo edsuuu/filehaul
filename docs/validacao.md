@@ -87,7 +87,7 @@ Refeita em 2026-12-25. A rodada final foi `npx playwright test --workers=1`, na 
 - Onze estragos plantados no CSS e uma imagem quebrada: a conferência acusa os doze.
 - Com `TEXT_FONT=Verdana`, no lugar da fonte do sistema: a suíte inteira nos três navegadores, 333 passaram e nenhum falhou. Há também um teste fixo com a letra 6% mais aberta.
 - Primeira dobra em cinza e em cinza invertido, a 480 px, ao lado das 17 dobras de 24/12: nenhuma tem o mesmo esqueleto. Quem comparou foi quem desenhou; a prova por outra pessoa ainda falta.
-- O job `page` da CI ainda não rodou: nada foi enviado ao GitHub.
+- O job `page` da CI passou no Ubuntu, com 333 testes: execução [51794161236](https://github.com/edsuuu/filehaul/actions/runs/51794161236), que também passou em Ubuntu e macOS no job `conferir`.
 
 ## Não testado
 

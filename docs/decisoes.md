@@ -1,5 +1,7 @@
 # filehaul: decisões
 
+> **Nota de 26/12/2026.** Cada entrada vale para a data dela. O que elas dizem não ter rodado por falta de publicação já rodou: CI em Linux e macOS ([51794161236](https://github.com/edsuuu/filehaul/actions/runs/51794161236)) e Pages ([51794161316](https://github.com/edsuuu/filehaul/actions/runs/51794161316)). O estado atual está em [validacao.md](validacao.md).
+
 Registro em ordem de data. Quem decide algo fora do plano escreve aqui: data, decisão, motivo e o que foi executado para sustentar.
 
 ## 2026-12-22, planejamento
