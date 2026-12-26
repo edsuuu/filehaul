@@ -60,7 +60,7 @@ Especificação e uso
 
 15. `spec/filehaul-1.md` declara a versão do protocolo, e `cargo test --locked --test vetores` passa lendo `spec/vetores/*.json`. O decodificador de quadros não entra em pânico nem aloca acima do limite com 100 mil entradas pseudoaleatórias.
 16. Uma pessoa que só leu o README instala com `cargo install --path . --locked` e transfere um arquivo entre dois terminais sem consultar outra fonte.
-17. A CI roda build e testes em `ubuntu-latest` e `macos-latest`. Depende do dono: a evidência só existe depois de publicar o repositório.
+17. A CI roda build e testes em `ubuntu-latest` e `macos-latest`. Evidência: execução [51794161236](https://github.com/edsuuu/filehaul/actions/runs/51794161236).
 
 ## Fora da v1
 
