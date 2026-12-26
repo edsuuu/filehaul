@@ -116,6 +116,5 @@ Tudo em série. É um crate só, e T3 e T4 editam `src/receptor.rs` e `src/desti
 
 ## Depende do dono
 
-- Publicar em `edsuuu/filehaul` e ligar o GitHub Pages; só então a CI roda e o critério 17 tem evidência.
-- Confirmar o nome antes de publicar (disponibilidade no GitHub e no crates.io não foi consultada).
+- Confirmar o nome antes de publicar no crates.io (a disponibilidade lá não foi consultada). No GitHub o projeto já está em `edsuuu/filehaul`.
 - Comparação entre duas máquinas reais, com rede de verdade, incluindo queda de Wi-Fi no meio de um envio.
